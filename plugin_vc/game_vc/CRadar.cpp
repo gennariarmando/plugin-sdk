@@ -167,7 +167,7 @@ void CRadar::Initialise() {
 float CRadar::LimitRadarPoint(CVector2D& point) {
     float dist = point.Magnitude();
 
-    if (FrontEndMenuManager.m_bDrawRadarOrMap)
+    if (FrontEndMenuManager.m_bMenuMapActive)
         return dist;
 
     if (dist > 1.0f) {
@@ -256,7 +256,7 @@ void CRadar::TransformRadarPointToRealWorldSpace(CVector2D& out, CVector2D const
 }
 
 void CRadar::TransformRadarPointToScreenSpace(CVector2D& out, CVector2D const& in) {
-    if (FrontEndMenuManager.m_bDrawRadarOrMap) {
+    if (FrontEndMenuManager.m_bMenuMapActive) {
         out.x = (*(float*)0x68FD0C * *(float*)0x869670 * in.x + *(float*)0x68FD10 * *(float*)0x869670 + *(float*)0x869674);
         out.x *= ((float)RsGlobal.screenWidth * *(float*)0x68FD14);
 

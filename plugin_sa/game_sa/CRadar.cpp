@@ -6,27 +6,27 @@
 */
 #include "CRadar.h"
 
-unsigned int MAX_RADAR_SPRITES = 64;
-unsigned int MAX_RADAR_TRACES = 175;
-unsigned int MAX_AIRSTRIP_INFOS = 4;
-unsigned int MAX_RADAR_WIDTH_TILES = 12;
-unsigned int MAX_RADAR_HEIGHT_TILES = 12;
+UInt32 MAX_RADAR_SPRITES = 64;
+UInt32 MAX_RADAR_TRACES = 175;
+UInt32 MAX_AIRSTRIP_INFOS = 4;
+UInt32 MAX_RADAR_WIDTH_TILES = 12;
+UInt32 MAX_RADAR_HEIGHT_TILES = 12;
 
 float &CRadar::cachedCos = *(float*)0xBA8308;
 float &CRadar::cachedSin = *(float*)0xBA830C;
 float &CRadar::m_fRadarOrientation = *(float *)0xBA8310;
 float &CRadar::m_radarRange = *(float *)0xBA8314;
-unsigned short *CRadar::MapLegendList = (unsigned short *)0xBA8318;
-unsigned short &CRadar::MapLegendCounter = *(unsigned short *)0xBA86B8;
+UInt16 *CRadar::MapLegendList = (UInt16 *)0xBA8318;
+UInt16 &CRadar::MapLegendCounter = *(UInt16 *)0xBA86B8;
 CRGBA *CRadar::ArrowBlipColour = (CRGBA *)0xBA86D4;
 tRadarTrace *CRadar::ms_RadarTrace = (tRadarTrace *)0xBA86F0;
 CVector2D &CRadar::vec2DRadarOrigin = *(CVector2D *)0xBAA248;
 CSprite2d *CRadar::RadarBlipSprites = (CSprite2d *)0xBAA250;
 CRect &CRadar::m_radarRect = *(CRect *)0x8D0920;
-unsigned char &CRadar::airstrip_location = *(unsigned char *)0xBA8300;
-int &CRadar::airstrip_blip = *(int *)0xBA8304;
+UInt8 &CRadar::airstrip_location = *(UInt8 *)0xBA8300;
+Int32 &CRadar::airstrip_blip = *(Int32 *)0xBA8304;
 airstrip_info *airstrip_table = (airstrip_info *)0x8D06E0;
-int *gRadarTxdIds = (int *)0xBA8478;
+Int32 *gRadarTxdIds = (Int32 *)0xBA8478;
 
 // Converted from cdecl void CRadar::LoadTextures(void) 0x5827D0
 void CRadar::LoadTextures()
@@ -34,22 +34,22 @@ void CRadar::LoadTextures()
 	((void (__cdecl *)())0x5827D0)();
 }
 
-// Converted from cdecl int CRadar::GetNewUniqueBlipIndex(int blipArrId) 0x582820
-int CRadar::GetNewUniqueBlipIndex(int blipArrId)
+// Converted from cdecl Int32 CRadar::GetNewUniqueBlipIndex(Int32 blipArrId) 0x582820
+Int32 CRadar::GetNewUniqueBlipIndex(Int32 blipArrId)
 {
-	return ((int (__cdecl *)(int))0x582820)(blipArrId);
+	return ((Int32 (__cdecl *)(Int32))0x582820)(blipArrId);
 }
 
-// Converted from cdecl int CRadar::GetActualBlipArrayIndex(int blipIndex) 0x582870
-int CRadar::GetActualBlipArrayIndex(int blipIndex)
+// Converted from cdecl Int32 CRadar::GetActualBlipArrayIndex(Int32 blipIndex) 0x582870
+Int32 CRadar::GetActualBlipArrayIndex(Int32 blipIndex)
 {
-	return ((int (__cdecl *)(int))0x582870)(blipIndex);
+	return ((Int32 (__cdecl *)(Int32))0x582870)(blipIndex);
 }
 
-// Converted from cdecl void CRadar::DrawLegend(int x,int y,int blipType) 0x5828A0
-void CRadar::DrawLegend(int x, int y, int blipType)
+// Converted from cdecl void CRadar::DrawLegend(Int32 x,Int32 y,Int32 blipType) 0x5828A0
+void CRadar::DrawLegend(Int32 x, Int32 y, Int32 blipType)
 {
-	((void (__cdecl *)(int, int, int))0x5828A0)(x, y, blipType);
+	((void (__cdecl *)(Int32, Int32, Int32))0x5828A0)(x, y, blipType);
 }
 
 // Converted from cdecl float CRadar::LimitRadarPoint(CVector2D &point) 0x5832F0
@@ -65,9 +65,9 @@ void CRadar::LimitToMap(float* pX, float* pY)
 }
 
 // Converted from cdecl uchar CRadar::CalculateBlipAlpha(float distance) 0x583420
-unsigned char CRadar::CalculateBlipAlpha(float distance)
+UInt8 CRadar::CalculateBlipAlpha(float distance)
 {
-	return ((unsigned char (__cdecl *)(float))0x583420)(distance);
+	return ((UInt8 (__cdecl *)(float))0x583420)(distance);
 }
 
 // Converted from cdecl void CRadar::TransformRadarPointToScreenSpace(CVector2D &out,CVector2D const&in) 0x583480
@@ -88,10 +88,10 @@ void CRadar::TransformRadarPointToRealWorldSpace(CVector2D& out, CVector2D const
 	((void (__cdecl *)(CVector2D&, CVector2D const&))0x5835A0)(out, in);
 }
 
-// Converted from cdecl void CRadar::TransformRealWorldToTexCoordSpace(CVector2D &out,CVector2D const&in,int,int) 0x583600
-void CRadar::TransformRealWorldToTexCoordSpace(CVector2D& out, CVector2D const& in, int arg2, int arg3)
+// Converted from cdecl void CRadar::TransformRealWorldToTexCoordSpace(CVector2D &out,CVector2D const&in,Int32,Int32) 0x583600
+void CRadar::TransformRealWorldToTexCoordSpace(CVector2D& out, CVector2D const& in, Int32 arg2, Int32 arg3)
 {
-	((void (__cdecl *)(CVector2D&, CVector2D const&, int, int))0x583600)(out, in, arg2, arg3);
+	((void (__cdecl *)(CVector2D&, CVector2D const&, Int32, Int32))0x583600)(out, in, arg2, arg3);
 }
 
 // Converted from cdecl void CRadar::CalculateCachedSinCos(void) 0x583670
@@ -100,124 +100,124 @@ void CRadar::CalculateCachedSinCos()
 	((void (__cdecl *)())0x583670)();
 }
 
-// Converted from cdecl int CRadar::SetCoordBlip(eBlipType type,CVector posn,uint,eBlipDisplay blipDisplay, char* scriptName) 0x583820
-int CRadar::SetCoordBlip(eBlipType type, CVector posn, _IGNORED_ unsigned int arg2, eBlipDisplay blipDisplay, _IGNORED_ char* scriptName)
+// Converted from cdecl Int32 CRadar::SetCoordBlip(eBlipType type,CVector posn,uint,eBlipDisplay blipDisplay, char* scriptName) 0x583820
+Int32 CRadar::SetCoordBlip(eBlipType type, CVector posn, _IGNORED_ UInt32 arg2, eBlipDisplay blipDisplay, _IGNORED_ char* scriptName)
 {
-	return ((int (__cdecl *)(eBlipType, CVector, unsigned int, eBlipDisplay, char*))0x583820)(type, posn, arg2, blipDisplay, scriptName);
+	return ((Int32 (__cdecl *)(eBlipType, CVector, UInt32, eBlipDisplay, char*))0x583820)(type, posn, arg2, blipDisplay, scriptName);
 }
 
-// Converted from cdecl int CRadar::SetShortRangeCoordBlip(eBlipType type,CVector posn,uint,eBlipDisplay blipDisplay, char* scriptName) 0x583920
-int CRadar::SetShortRangeCoordBlip(eBlipType type, CVector posn, unsigned int arg2, eBlipDisplay blipDisplay, char* scriptName)
+// Converted from cdecl Int32 CRadar::SetShortRangeCoordBlip(eBlipType type,CVector posn,uint,eBlipDisplay blipDisplay, char* scriptName) 0x583920
+Int32 CRadar::SetShortRangeCoordBlip(eBlipType type, CVector posn, UInt32 arg2, eBlipDisplay blipDisplay, char* scriptName)
 {
-	return ((int (__cdecl *)(eBlipType, CVector, unsigned int, eBlipDisplay, char*))0x583920)(type, posn, arg2, blipDisplay, scriptName);
+	return ((Int32 (__cdecl *)(eBlipType, CVector, UInt32, eBlipDisplay, char*))0x583920)(type, posn, arg2, blipDisplay, scriptName);
 }
 
-// Converted from cdecl int CRadar::SetEntityBlip(eBlipType type,int entityHandle,uint,eBlipDisplay blipDisplay) 0x5839A0
-int CRadar::SetEntityBlip(eBlipType type, int entityHandle, unsigned int arg2, eBlipDisplay blipDisplay)
+// Converted from cdecl Int32 CRadar::SetEntityBlip(eBlipType type,Int32 entityHandle,uint,eBlipDisplay blipDisplay) 0x5839A0
+Int32 CRadar::SetEntityBlip(eBlipType type, Int32 entityHandle, UInt32 arg2, eBlipDisplay blipDisplay)
 {
-	return ((int (__cdecl *)(eBlipType, int, unsigned int, eBlipDisplay))0x5839A0)(type, entityHandle, arg2, blipDisplay);
+	return ((Int32 (__cdecl *)(eBlipType, Int32, UInt32, eBlipDisplay))0x5839A0)(type, entityHandle, arg2, blipDisplay);
 }
 
-// Converted from cdecl void CRadar::ChangeBlipColour(int blipIndex,uint color) 0x583AB0
-void CRadar::ChangeBlipColour(int blipIndex, unsigned int color)
+// Converted from cdecl void CRadar::ChangeBlipColour(Int32 blipIndex,uint color) 0x583AB0
+void CRadar::ChangeBlipColour(Int32 blipIndex, UInt32 color)
 {
-	((void (__cdecl *)(int, unsigned int))0x583AB0)(blipIndex, color);
+	((void (__cdecl *)(Int32, UInt32))0x583AB0)(blipIndex, color);
 }
 
-// Converted from cdecl bool CRadar::HasThisBlipBeenRevealed(int blipArrId) 0x583AF0
-bool CRadar::HasThisBlipBeenRevealed(int blipArrId)
+// Converted from cdecl Bool8 CRadar::HasThisBlipBeenRevealed(Int32 blipArrId) 0x583AF0
+Bool8 CRadar::HasThisBlipBeenRevealed(Int32 blipArrId)
 {
-	return ((bool (__cdecl *)(int))0x583AF0)(blipArrId);
+	return ((Bool8 (__cdecl *)(Int32))0x583AF0)(blipArrId);
 }
 
-// Converted from cdecl bool CRadar::DisplayThisBlip(int spriteId,signed char priority) 0x583B40
-bool CRadar::DisplayThisBlip(int spriteId, char priority)
+// Converted from cdecl Bool8 CRadar::DisplayThisBlip(Int32 spriteId,Int8 priority) 0x583B40
+Bool8 CRadar::DisplayThisBlip(Int32 spriteId, Int8 priority)
 {
-	return ((bool (__cdecl *)(int, signed))0x583B40)(spriteId, priority);
+	return ((Bool8 (__cdecl *)(Int32, signed))0x583B40)(spriteId, priority);
 }
 
-// Converted from cdecl void CRadar::ChangeBlipBrightness(int blipIndex,int brightness) 0x583C70
-void CRadar::ChangeBlipBrightness(int blipIndex, int brightness)
+// Converted from cdecl void CRadar::ChangeBlipBrightness(Int32 blipIndex,Int32 brightness) 0x583C70
+void CRadar::ChangeBlipBrightness(Int32 blipIndex, Int32 brightness)
 {
-	((void (__cdecl *)(int, int))0x583C70)(blipIndex, brightness);
+	((void (__cdecl *)(Int32, Int32))0x583C70)(blipIndex, brightness);
 }
 
-// Converted from cdecl void CRadar::ChangeBlipScale(int blipIndex,int size) 0x583CC0
-void CRadar::ChangeBlipScale(int blipIndex, int size)
+// Converted from cdecl void CRadar::ChangeBlipScale(Int32 blipIndex,Int32 size) 0x583CC0
+void CRadar::ChangeBlipScale(Int32 blipIndex, Int32 size)
 {
-	((void (__cdecl *)(int, int))0x583CC0)(blipIndex, size);
+	((void (__cdecl *)(Int32, Int32))0x583CC0)(blipIndex, size);
 }
 
-// Converted from cdecl void CRadar::ChangeBlipDisplay(int blipIndex,eBlipDisplay blipDisplay) 0x583D20
-void CRadar::ChangeBlipDisplay(int blipIndex, eBlipDisplay blipDisplay)
+// Converted from cdecl void CRadar::ChangeBlipDisplay(Int32 blipIndex,eBlipDisplay blipDisplay) 0x583D20
+void CRadar::ChangeBlipDisplay(Int32 blipIndex, eBlipDisplay blipDisplay)
 {
-	((void (__cdecl *)(int, eBlipDisplay))0x583D20)(blipIndex, blipDisplay);
+	((void (__cdecl *)(Int32, eBlipDisplay))0x583D20)(blipIndex, blipDisplay);
 }
 
-// Converted from cdecl void CRadar::SetBlipSprite(int blipIndex,int spriteId) 0x583D70
-void CRadar::SetBlipSprite(int blipIndex, int spriteId)
+// Converted from cdecl void CRadar::SetBlipSprite(Int32 blipIndex,Int32 spriteId) 0x583D70
+void CRadar::SetBlipSprite(Int32 blipIndex, Int32 spriteId)
 {
-	((void (__cdecl *)(int, int))0x583D70)(blipIndex, spriteId);
+	((void (__cdecl *)(Int32, Int32))0x583D70)(blipIndex, spriteId);
 }
 
-// Converted from cdecl void CRadar::SetBlipAlwaysDisplayInZoom(int blipIndex,uchar display) 0x583DB0
-void CRadar::SetBlipAlwaysDisplayInZoom(int blipIndex, unsigned char display)
+// Converted from cdecl void CRadar::SetBlipAlwaysDisplayInZoom(Int32 blipIndex,uchar display) 0x583DB0
+void CRadar::SetBlipAlwaysDisplayInZoom(Int32 blipIndex, Bool8 display)
 {
-	((void (__cdecl *)(int, unsigned char))0x583DB0)(blipIndex, display);
+	((void (__cdecl *)(Int32, UInt8))0x583DB0)(blipIndex, display);
 }
 
-// Converted from cdecl void CRadar::SetBlipFade(int blipIndex,uchar fade) 0x583E00
-void CRadar::SetBlipFade(int blipIndex, unsigned char fade)
+// Converted from cdecl void CRadar::SetBlipFade(Int32 blipIndex,uchar fade) 0x583E00
+void CRadar::SetBlipFade(Int32 blipIndex, Bool8 fade)
 {
-	((void (__cdecl *)(int, unsigned char))0x583E00)(blipIndex, fade);
+	((void (__cdecl *)(Int32, UInt8))0x583E00)(blipIndex, fade);
 }
 
-// Converted from cdecl void CRadar::SetCoordBlipAppearance(int blipIndex,uchar appearance) 0x583E50
-void CRadar::SetCoordBlipAppearance(int blipIndex, unsigned char appearance)
+// Converted from cdecl void CRadar::SetCoordBlipAppearance(Int32 blipIndex,uchar appearance) 0x583E50
+void CRadar::SetCoordBlipAppearance(Int32 blipIndex, UInt8 appearance)
 {
-	((void (__cdecl *)(int, unsigned char))0x583E50)(blipIndex, appearance);
+	((void (__cdecl *)(Int32, UInt8))0x583E50)(blipIndex, appearance);
 }
 
-// Converted from cdecl void CRadar::SetBlipFriendly(int blipIndex,uchar friendly) 0x583EB0
-void CRadar::SetBlipFriendly(int blipIndex, unsigned char friendly)
+// Converted from cdecl void CRadar::SetBlipFriendly(Int32 blipIndex,uchar friendly) 0x583EB0
+void CRadar::SetBlipFriendly(Int32 blipIndex, Bool8 friendly)
 {
-	((void (__cdecl *)(int, unsigned char))0x583EB0)(blipIndex, friendly);
+	((void (__cdecl *)(Int32, UInt8))0x583EB0)(blipIndex, friendly);
 }
 
-// Converted from cdecl void CRadar::SetBlipEntryExit(int blipIndex,CEntryExit *enex) 0x583F00
-void CRadar::SetBlipEntryExit(int blipIndex, CEntryExit* enex)
+// Converted from cdecl void CRadar::SetBlipEntryExit(Int32 blipIndex,CEntryExit *enex) 0x583F00
+void CRadar::SetBlipEntryExit(Int32 blipIndex, CEntryExit* enex)
 {
-	((void (__cdecl *)(int, CEntryExit*))0x583F00)(blipIndex, enex);
+	((void (__cdecl *)(Int32, CEntryExit*))0x583F00)(blipIndex, enex);
 }
 
 // Converted from cdecl void CRadar::ShowRadarTrace(float x,float y,uint size,uchar red,uchar green,uchar blue,uchar alpha) 0x583F40
-void CRadar::ShowRadarTrace(float x, float y, unsigned int size, unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha)
+void CRadar::ShowRadarTrace(float x, float y, UInt32 size, UInt8 red, UInt8 green, UInt8 blue, UInt8 alpha)
 {
-	((void (__cdecl *)(float, float, unsigned int, unsigned char, unsigned char, unsigned char, unsigned char))0x583F40)(x, y, size, red, green, blue, alpha);
+	((void (__cdecl *)(float, float, UInt32, UInt8, UInt8, UInt8, UInt8))0x583F40)(x, y, size, red, green, blue, alpha);
 }
 
 // Converted from cdecl void CRadar::ShowRadarTraceWithHeight(float x,float y,uint size,uchar red,uchar green,uchar blue,uchar alpha,uchar type) 0x584070
-void CRadar::ShowRadarTraceWithHeight(float x, float y, unsigned int size, unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha, unsigned char type)
+void CRadar::ShowRadarTraceWithHeight(float x, float y, UInt32 size, UInt8 red, UInt8 green, UInt8 blue, UInt8 alpha, UInt8 type)
 {
-	((void (__cdecl *)(float, float, unsigned int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char))0x584070)(x, y, size, red, green, blue, alpha, type);
+	((void (__cdecl *)(float, float, UInt32, UInt8, UInt8, UInt8, UInt8, UInt8))0x584070)(x, y, size, red, green, blue, alpha, type);
 }
 
 // Converted from cdecl void CRadar::ShowRadarMarker(CVector posn,uint color,float radius) 0x584480
-void CRadar::ShowRadarMarker(CVector posn, unsigned int color, float radius)
+void CRadar::ShowRadarMarker(CVector posn, UInt32 color, float radius)
 {
-	((void (__cdecl *)(CVector, unsigned int, float))0x584480)(posn, color, radius);
+	((void (__cdecl *)(CVector, UInt32, float))0x584480)(posn, color, radius);
 }
 
 // Converted from cdecl uint CRadar::GetRadarTraceColour(uint color,uchar bright, uchar friendly) 0x584770
-unsigned int CRadar::GetRadarTraceColour(unsigned int color, unsigned char bright, unsigned char friendly)
+UInt32 CRadar::GetRadarTraceColour(UInt32 color, Bool8 bright, Bool8 friendly)
 {
-	return ((unsigned int (__cdecl *)(unsigned int, unsigned char, unsigned char))0x584770)(color, bright, friendly);
+	return ((UInt32 (__cdecl *)(UInt32, UInt8, UInt8))0x584770)(color, bright, friendly);
 }
 
 // Converted from cdecl void CRadar::DrawRotatingRadarSprite(CSprite2d *sprite,float x,float y,float angle,uint width, uint height, CRGBA const&color) 0x584850
-void CRadar::DrawRotatingRadarSprite(CSprite2d* sprite, float x, float y, float angle, unsigned int width, unsigned int height, CRGBA color)
+void CRadar::DrawRotatingRadarSprite(CSprite2d* sprite, float x, float y, float angle, UInt32 width, UInt32 height, CRGBA color)
 {
-	((void (__cdecl *)(CSprite2d*, float, float, float, unsigned int, unsigned int, CRGBA))0x584850)(sprite, x, y, angle, width, height, color);
+	((void (__cdecl *)(CSprite2d*, float, float, float, UInt32, UInt32, CRGBA))0x584850)(sprite, x, y, angle, width, height, color);
 }
 
 // Converted from cdecl void CRadar::DrawYouAreHereSprite(float x,float y) 0x584960
@@ -226,28 +226,28 @@ void CRadar::DrawYouAreHereSprite(float x, float y)
 	((void (__cdecl *)(float, float))0x584960)(x, y);
 }
 
-// Converted from cdecl void CRadar::SetupRadarRect(int x,int y) 0x584A80
-void CRadar::SetupRadarRect(int x, int y)
+// Converted from cdecl void CRadar::SetupRadarRect(Int32 x,Int32 y) 0x584A80
+void CRadar::SetupRadarRect(Int32 x, Int32 y)
 {
-	((void (__cdecl *)(int, int))0x584A80)(x, y);
+	((void (__cdecl *)(Int32, Int32))0x584A80)(x, y);
 }
 
-// Converted from cdecl bool ClipRadarTileCoords(int &x,int &y) 0x584B00
-bool ClipRadarTileCoords(int& x, int& y)
+// Converted from cdecl Bool8 ClipRadarTileCoords(Int32 &x,Int32 &y) 0x584B00
+Bool8 ClipRadarTileCoords(Int32& x, Int32& y)
 {
-	return ((bool (__cdecl *)(int&, int&))0x584B00)(x, y);
+	return ((Bool8 (__cdecl *)(Int32&, Int32&))0x584B00)(x, y);
 }
 
-// Converted from cdecl void CRadar::RequestMapSection(int x,int y) 0x584B50
-void CRadar::RequestMapSection(int x, int y)
+// Converted from cdecl void CRadar::RequestMapSection(Int32 x,Int32 y) 0x584B50
+void CRadar::RequestMapSection(Int32 x, Int32 y)
 {
-	((void (__cdecl *)(int, int))0x584B50)(x, y);
+	((void (__cdecl *)(Int32, Int32))0x584B50)(x, y);
 }
 
-// Converted from cdecl void CRadar::RemoveMapSection(int x,int y) 0x584BB0
-void CRadar::RemoveMapSection(int x, int y)
+// Converted from cdecl void CRadar::RemoveMapSection(Int32 x,Int32 y) 0x584BB0
+void CRadar::RemoveMapSection(Int32 x, Int32 y)
 {
-	((void (__cdecl *)(int, int))0x584BB0)(x, y);
+	((void (__cdecl *)(Int32, Int32))0x584BB0)(x, y);
 }
 
 // Converted from cdecl void CRadar::RemoveRadarSections(void) 0x584BF0
@@ -256,40 +256,40 @@ void CRadar::RemoveRadarSections()
 	((void (__cdecl *)())0x584BF0)();
 }
 
-// Converted from cdecl void CRadar::StreamRadarSections(int x,int y) 0x584C50
-void CRadar::StreamRadarSections(int x, int y)
+// Converted from cdecl void CRadar::StreamRadarSections(Int32 x,Int32 y) 0x584C50
+void CRadar::StreamRadarSections(Int32 x, Int32 y)
 {
-	((void (__cdecl *)(int, int))0x584C50)(x, y);
+	((void (__cdecl *)(Int32, Int32))0x584C50)(x, y);
 }
 
-// Converted from cdecl bool IsPointInsideRadar(CVector2D const&point) 0x584D40
-bool IsPointInsideRadar(CVector2D const& point)
+// Converted from cdecl Bool8 IsPointInsideRadar(CVector2D const&point) 0x584D40
+Bool8 IsPointInsideRadar(CVector2D const& point)
 {
-	return ((bool (__cdecl *)(CVector2D const&))0x584D40)(point);
+	return ((Bool8 (__cdecl *)(CVector2D const&))0x584D40)(point);
 }
 
-// Converted from cdecl void GetTextureCorners(int x,int y,CVector2D *corners) 0x584D90
-void GetTextureCorners(int x, int y, CVector2D* corners)
+// Converted from cdecl void GetTextureCorners(Int32 x,Int32 y,CVector2D *corners) 0x584D90
+void GetTextureCorners(Int32 x, Int32 y, CVector2D* corners)
 {
-	((void (__cdecl *)(int, int, CVector2D*))0x584D90)(x, y, corners);
+	((void (__cdecl *)(Int32, Int32, CVector2D*))0x584D90)(x, y, corners);
 }
 
-// Converted from cdecl int LineRadarBoxCollision(CVector2D &result,CVector2D const&lineStart,CVector2D const&lineEnd) 0x584E00
-int LineRadarBoxCollision(CVector2D& result, CVector2D const& lineStart, CVector2D const& lineEnd)
+// Converted from cdecl Int32 LineRadarBoxCollision(CVector2D &result,CVector2D const&lineStart,CVector2D const&lineEnd) 0x584E00
+Int32 LineRadarBoxCollision(CVector2D& result, CVector2D const& lineStart, CVector2D const& lineEnd)
 {
-	return ((int (__cdecl *)(CVector2D&, CVector2D const&, CVector2D const&))0x584E00)(result, lineStart, lineEnd);
+	return ((Int32 (__cdecl *)(CVector2D&, CVector2D const&, CVector2D const&))0x584E00)(result, lineStart, lineEnd);
 }
 
-// Converted from cdecl int CRadar::ClipRadarPoly(CVector2D *out,CVector2D const*in) 0x585040
-int CRadar::ClipRadarPoly(CVector2D* out, CVector2D const* in)
+// Converted from cdecl Int32 CRadar::ClipRadarPoly(CVector2D *out,CVector2D const*in) 0x585040
+Int32 CRadar::ClipRadarPoly(CVector2D* out, CVector2D const* in)
 {
-	return ((int (__cdecl *)(CVector2D*, CVector2D const*))0x585040)(out, in);
+	return ((Int32 (__cdecl *)(CVector2D*, CVector2D const*))0x585040)(out, in);
 }
 
-// Converted from cdecl void CRadar::DrawAreaOnRadar(CRect const&rect,CRGBA const&color,bool inMenu) 0x5853D0
-void CRadar::DrawAreaOnRadar(CRect const& rect, CRGBA const& color, bool inMenu)
+// Converted from cdecl void CRadar::DrawAreaOnRadar(CRect const&rect,CRGBA const&color,Bool8 inMenu) 0x5853D0
+void CRadar::DrawAreaOnRadar(CRect const& rect, CRGBA const& color, Bool8 inMenu)
 {
-	((void (__cdecl *)(CRect const&, CRGBA const&, bool))0x5853D0)(rect, color, inMenu);
+	((void (__cdecl *)(CRect const&, CRGBA const&, Bool8))0x5853D0)(rect, color, inMenu);
 }
 
 // Converted from cdecl void CRadar::DrawRadarMask(void) 0x585700
@@ -316,10 +316,10 @@ void CRadar::InitFrontEndMap()
 	((void (__cdecl *)())0x585960)();
 }
 
-// Converted from cdecl void CRadar::AddBlipToLegendList(uchar,int blipArrId) 0x5859F0
-void CRadar::AddBlipToLegendList(unsigned char arg0, int blipArrId)
+// Converted from cdecl void CRadar::AddBlipToLegendList(uchar,Int32 blipArrId) 0x5859F0
+void CRadar::AddBlipToLegendList(UInt8 arg0, Int32 blipArrId)
 {
-	((void (__cdecl *)(unsigned char, int))0x5859F0)(arg0, blipArrId);
+	((void (__cdecl *)(UInt8, Int32))0x5859F0)(arg0, blipArrId);
 }
 
 // Converted from cdecl void CRadar::SetMapCentreToPlayerCoords(void) 0x585B20
@@ -334,34 +334,34 @@ void CRadar::Draw3dMarkers()
 	((void (__cdecl *)())0x585BF0)();
 }
 
-// Converted from cdecl void CRadar::SetRadarMarkerState(int,uchar) 0x585FE0
-void CRadar::SetRadarMarkerState(int arg0, unsigned char arg1)
+// Converted from cdecl void CRadar::SetRadarMarkerState(Int32,uchar) 0x585FE0
+void CRadar::SetRadarMarkerState(Int32 arg0, UInt8 arg1)
 {
-	((void (__cdecl *)(int, unsigned char))0x585FE0)(arg0, arg1);
+	((void (__cdecl *)(Int32, UInt8))0x585FE0)(arg0, arg1);
 }
 
 // Converted from cdecl void CRadar::DrawRadarSprite(ushort spriteId,float x,float y,uchar alpha) 0x585FF0
-void CRadar::DrawRadarSprite(unsigned short spriteId, float x, float y, unsigned char alpha)
+void CRadar::DrawRadarSprite(UInt16 spriteId, float x, float y, UInt8 alpha)
 {
-	((void (__cdecl *)(unsigned short, float, float, unsigned char))0x585FF0)(spriteId, x, y, alpha);
+	((void (__cdecl *)(UInt16, float, float, UInt8))0x585FF0)(spriteId, x, y, alpha);
 }
 
-// Converted from cdecl void CRadar::DrawRadarSection(int x,int y) 0x586110
-void CRadar::DrawRadarSection(int x, int y)
+// Converted from cdecl void CRadar::DrawRadarSection(Int32 x,Int32 y) 0x586110
+void CRadar::DrawRadarSection(Int32 x, Int32 y)
 {
-	((void (__cdecl *)(int, int))0x586110)(x, y);
+	((void (__cdecl *)(Int32, Int32))0x586110)(x, y);
 }
 
-// Converted from cdecl void CRadar::DrawRadarSectionMap(int x,int y,CRect rect) 0x586520
-void CRadar::DrawRadarSectionMap(int x, int y, CRect rect)
+// Converted from cdecl void CRadar::DrawRadarSectionMap(Int32 x,Int32 y,CRect rect) 0x586520
+void CRadar::DrawRadarSectionMap(Int32 x, Int32 y, CRect rect)
 {
-	((void (__cdecl *)(int, int, CRect))0x586520)(x, y, rect);
+	((void (__cdecl *)(Int32, Int32, CRect))0x586520)(x, y, rect);
 }
 
-// Converted from cdecl void CRadar::DrawRadarGangOverlay(bool inMenu) 0x586650
-void CRadar::DrawRadarGangOverlay(bool inMenu)
+// Converted from cdecl void CRadar::DrawRadarGangOverlay(Bool8 inMenu) 0x586650
+void CRadar::DrawRadarGangOverlay(Bool8 inMenu)
 {
-	((void (__cdecl *)(bool))0x586650)(inMenu);
+	((void (__cdecl *)(Bool8))0x586650)(inMenu);
 }
 
 // Converted from cdecl void CRadar::DrawRadarMap(void) 0x586880
@@ -376,34 +376,34 @@ void CRadar::DrawMap()
 	((void (__cdecl *)())0x586B00)();
 }
 
-// Converted from cdecl void CRadar::DrawCoordBlip(int blipArrId,uchar isSprite) 0x586D60
-void CRadar::DrawCoordBlip(int blipArrId, unsigned char isSprite)
+// Converted from cdecl void CRadar::DrawCoordBlip(Int32 blipArrId,uchar isSprite) 0x586D60
+void CRadar::DrawCoordBlip(Int32 blipArrId, UInt8 isSprite)
 {
-	((void (__cdecl *)(int, unsigned char))0x586D60)(blipArrId, isSprite);
+	((void (__cdecl *)(Int32, UInt8))0x586D60)(blipArrId, isSprite);
 }
 
-// Converted from cdecl void CRadar::DrawEntityBlip(int blipArrId,uchar) 0x587000
-void CRadar::DrawEntityBlip(int blipArrId, unsigned char arg1)
+// Converted from cdecl void CRadar::DrawEntityBlip(Int32 blipArrId,uchar) 0x587000
+void CRadar::DrawEntityBlip(Int32 blipArrId, UInt8 arg1)
 {
-	((void (__cdecl *)(int, unsigned char))0x587000)(blipArrId, arg1);
+	((void (__cdecl *)(Int32, UInt8))0x587000)(blipArrId, arg1);
 }
 
-// Converted from cdecl void CRadar::ClearActualBlip(int blipArrId) 0x587C10
-void CRadar::ClearActualBlip(int blipArrId)
+// Converted from cdecl void CRadar::ClearActualBlip(Int32 blipArrId) 0x587C10
+void CRadar::ClearActualBlip(Int32 blipArrId)
 {
-	((void (__cdecl *)(int))0x587C10)(blipArrId);
+	((void (__cdecl *)(Int32))0x587C10)(blipArrId);
 }
 
-// Converted from cdecl void CRadar::ClearBlipForEntity(eBlipType blipType,int entityHandle) 0x587C60
-void CRadar::ClearBlipForEntity(eBlipType blipType, int entityHandle)
+// Converted from cdecl void CRadar::ClearBlipForEntity(eBlipType blipType,Int32 entityHandle) 0x587C60
+void CRadar::ClearBlipForEntity(eBlipType blipType, Int32 entityHandle)
 {
-	((void (__cdecl *)(eBlipType, int))0x587C60)(blipType, entityHandle);
+	((void (__cdecl *)(eBlipType, Int32))0x587C60)(blipType, entityHandle);
 }
 
-// Converted from cdecl void CRadar::ClearBlip(int blipIndex) 0x587CE0
-void CRadar::ClearBlip(int blipIndex)
+// Converted from cdecl void CRadar::ClearBlip(Int32 blipIndex) 0x587CE0
+void CRadar::ClearBlip(Int32 blipIndex)
 {
-	((void (__cdecl *)(int))0x587CE0)(blipIndex);
+	((void (__cdecl *)(Int32))0x587CE0)(blipIndex);
 }
 
 // Converted from cdecl void CRadar::SetupAirstripBlips(void) 0x587D20

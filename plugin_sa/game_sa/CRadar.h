@@ -125,8 +125,8 @@ enum eRadarTraceHeight {
 };
 
 struct tBlipHandle {
-    unsigned short arrayIndex;
-    unsigned short number;
+    UInt16 arrayIndex;
+    UInt16 number;
 };
 VALIDATE_OFFSET(tBlipHandle, arrayIndex, 0x0);
 VALIDATE_OFFSET(tBlipHandle, number, 0x2);
@@ -146,23 +146,23 @@ VALIDATE_SIZE(airstrip_info, 0x10);
 
 
 struct tRadarTrace {
-    unsigned int   m_nColour; // see eBlipColour
-    unsigned int   m_nEntityHandle;
+    UInt32   m_nColour; // see eBlipColour
+    UInt32   m_nEntityHandle;
     CVector        m_vecPos;
-    unsigned short m_nCounter;
+    UInt16 m_nCounter;
     float          m_fSphereRadius;
-    unsigned short m_nBlipSize;
+    UInt16 m_nBlipSize;
     class CEntryExit *m_pEntryExit;
-    unsigned char  m_nRadarSprite; // see eRadarSprite
-    unsigned char  m_bBright : 1; // It makes use of bright colors. Always set.
-    unsigned char  m_bInUse : 1; // It is available.
-    unsigned char  m_bShortRange : 1; // It doesn't show permanently on the radar.
-    unsigned char  m_bFriendly : 1; // It is affected by BLIP_COLOUR_THREAT.   
-    unsigned char  m_bBlipRemain : 1; // It has the priority over the entity (it will still appear after the entity's deletion).
-    unsigned char  m_bBlipFade : 1; // Possibly a leftover. Always unset (unused).
-    unsigned char  m_nCoordBlipAppearance : 2; // see eBlipAppearance
-    unsigned char  m_nBlipDisplay : 2; // see eBlipDisplay
-    unsigned char  m_nBlipType : 4; // see eBlipType
+    UInt8  m_nRadarSprite; // see eRadarSprite
+    UInt8  m_bBright : 1; // It makes use of bright colors. Always set.
+    UInt8  m_bInUse : 1; // It is available.
+    UInt8  m_bShortRange : 1; // It doesn't show permanently on the radar.
+    UInt8  m_bFriendly : 1; // It is affected by BLIP_COLOUR_THREAT.   
+    UInt8  m_bBlipRemain : 1; // It has the priority over the entity (it will still appear after the entity's deletion).
+    UInt8  m_bBlipFade : 1; // Possibly a leftover. Always unset (unused).
+    UInt8  m_nCoordBlipAppearance : 2; // see eBlipAppearance
+    UInt8  m_nBlipDisplay : 2; // see eBlipDisplay
+    UInt8  m_nBlipType : 4; // see eBlipType
 };
 VALIDATE_OFFSET(tRadarTrace, m_nColour, 0x0);
 VALIDATE_OFFSET(tRadarTrace, m_nEntityHandle, 0x4);
@@ -174,8 +174,8 @@ VALIDATE_OFFSET(tRadarTrace, m_pEntryExit, 0x20);
 VALIDATE_OFFSET(tRadarTrace, m_nRadarSprite, 0x24);
 VALIDATE_SIZE(tRadarTrace, 0x28);
 
-extern unsigned int MAX_RADAR_SPRITES;
-extern unsigned int MAX_RADAR_TRACES;
+extern UInt32 MAX_RADAR_SPRITES;
+extern UInt32 MAX_RADAR_TRACES;
 
 class CRadar {
 public:
@@ -185,10 +185,10 @@ public:
 
     // 2990.0 by default
     static float &m_radarRange;
-    // static unsigned short MapLegendList[175];
-    static unsigned short *MapLegendList;
+    // static UInt16 MapLegendList[175];
+    static UInt16 *MapLegendList;
     // num icons in legend
-    static unsigned short &MapLegendCounter;
+    static UInt16 &MapLegendCounter;
     // static CRGBA ArrowBlipColours[6];
     static CRGBA *ArrowBlipColour;
     // static tRadarTrace ms_RadarTrace[175];
@@ -200,71 +200,71 @@ public:
     // 
     static CRect &m_radarRect;
     // current airstrip index in airstrip_table
-    static unsigned char &airstrip_location;
+    static UInt8 &airstrip_location;
     // blip handle
-    static int &airstrip_blip;
+    static Int32 &airstrip_blip;
 
     static void LoadTextures();
-    static int GetNewUniqueBlipIndex(int blipArrId);
-    static int GetActualBlipArrayIndex(int blipIndex);
-    static void DrawLegend(int x, int y, int blipType);
+    static Int32 GetNewUniqueBlipIndex(Int32 blipArrId);
+    static Int32 GetActualBlipArrayIndex(Int32 blipIndex);
+    static void DrawLegend(Int32 x, Int32 y, Int32 blipType);
     static float LimitRadarPoint(CVector2D& point);
     static void LimitToMap(float* pX, float* pY);
-    static unsigned char CalculateBlipAlpha(float distance);
+    static UInt8 CalculateBlipAlpha(float distance);
     static void TransformRadarPointToScreenSpace(CVector2D& out, CVector2D const& in);
     static void TransformRealWorldPointToRadarSpace(CVector2D& out, CVector2D const& in);
     static void TransformRadarPointToRealWorldSpace(CVector2D& out, CVector2D const& in);
-    static void TransformRealWorldToTexCoordSpace(CVector2D& out, CVector2D const& in, int arg2, int arg3);
+    static void TransformRealWorldToTexCoordSpace(CVector2D& out, CVector2D const& in, Int32 arg2, Int32 arg3);
     static void CalculateCachedSinCos();
-    static int SetCoordBlip(eBlipType type, CVector posn, _IGNORED_ unsigned int arg2 , eBlipDisplay blipDisplay, _IGNORED_ char* scriptName );
-    static int SetShortRangeCoordBlip(eBlipType type, CVector posn, unsigned int arg2, eBlipDisplay blipDisplay, char* scriptName);
-    static int SetEntityBlip(eBlipType type, int entityHandle, unsigned int arg2, eBlipDisplay blipDisplay);
-    static void ChangeBlipColour(int blipIndex, unsigned int color);
-    static bool HasThisBlipBeenRevealed(int blipArrId);
-    static bool DisplayThisBlip(int spriteId, char priority);
-    static void ChangeBlipBrightness(int blipIndex, int brightness);
-    static void ChangeBlipScale(int blipIndex, int size);
-    static void ChangeBlipDisplay(int blipIndex, eBlipDisplay blipDisplay);
-    static void SetBlipSprite(int blipIndex, int spriteId);
-    static void SetBlipAlwaysDisplayInZoom(int blipIndex, unsigned char display);
-    static void SetBlipFade(int blipIndex, unsigned char fade);
-    static void SetCoordBlipAppearance(int blipIndex, unsigned char appearance);
-    static void SetBlipFriendly(int blipIndex, unsigned char friendly);
-    static void SetBlipEntryExit(int blipIndex, CEntryExit* enex);
-    static void ShowRadarTrace(float x, float y, unsigned int size, unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha);
+    static Int32 SetCoordBlip(eBlipType type, CVector posn, _IGNORED_ UInt32 arg2 , eBlipDisplay blipDisplay, _IGNORED_ char* scriptName );
+    static Int32 SetShortRangeCoordBlip(eBlipType type, CVector posn, UInt32 arg2, eBlipDisplay blipDisplay, char* scriptName);
+    static Int32 SetEntityBlip(eBlipType type, Int32 entityHandle, UInt32 arg2, eBlipDisplay blipDisplay);
+    static void ChangeBlipColour(Int32 blipIndex, UInt32 color);
+    static Bool8 HasThisBlipBeenRevealed(Int32 blipArrId);
+    static Bool8 DisplayThisBlip(Int32 spriteId, Int8 priority);
+    static void ChangeBlipBrightness(Int32 blipIndex, Int32 brightness);
+    static void ChangeBlipScale(Int32 blipIndex, Int32 size);
+    static void ChangeBlipDisplay(Int32 blipIndex, eBlipDisplay blipDisplay);
+    static void SetBlipSprite(Int32 blipIndex, Int32 spriteId);
+    static void SetBlipAlwaysDisplayInZoom(Int32 blipIndex, Bool8 display);
+    static void SetBlipFade(Int32 blipIndex, Bool8 fade);
+    static void SetCoordBlipAppearance(Int32 blipIndex, UInt8 appearance);
+    static void SetBlipFriendly(Int32 blipIndex, Bool8 friendly);
+    static void SetBlipEntryExit(Int32 blipIndex, CEntryExit* enex);
+    static void ShowRadarTrace(float x, float y, UInt32 size, UInt8 red, UInt8 green, UInt8 blue, UInt8 alpha);
     // type 2 - box, 0,1 - triangles
-    static void ShowRadarTraceWithHeight(float x, float y, unsigned int size, unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha, unsigned char type);
+    static void ShowRadarTraceWithHeight(float x, float y, UInt32 size, UInt8 red, UInt8 green, UInt8 blue, UInt8 alpha, UInt8 type);
     // show debug line at this position
-    static void ShowRadarMarker(CVector posn, unsigned int color, float radius);
-    static unsigned int GetRadarTraceColour(unsigned int color, unsigned char bright, unsigned char friendly);
-    static void DrawRotatingRadarSprite(CSprite2d* sprite, float x, float y, float angle, unsigned int width, unsigned int height, CRGBA color);
+    static void ShowRadarMarker(CVector posn, UInt32 color, float radius);
+    static UInt32 GetRadarTraceColour(UInt32 color, Bool8 bright, Bool8 friendly);
+    static void DrawRotatingRadarSprite(CSprite2d* sprite, float x, float y, float angle, UInt32 width, UInt32 height, CRGBA color);
     static void DrawYouAreHereSprite(float x, float y);
-    static void SetupRadarRect(int x, int y);
-    static void RequestMapSection(int x, int y);
-    static void RemoveMapSection(int x, int y);
+    static void SetupRadarRect(Int32 x, Int32 y);
+    static void RequestMapSection(Int32 x, Int32 y);
+    static void RemoveMapSection(Int32 x, Int32 y);
     static void RemoveRadarSections();
-    static void StreamRadarSections(int x, int y);
-    static int ClipRadarPoly(CVector2D* out, CVector2D const* in);
-    static void DrawAreaOnRadar(CRect const& rect, CRGBA const& color, bool inMenu);
+    static void StreamRadarSections(Int32 x, Int32 y);
+    static Int32 ClipRadarPoly(CVector2D* out, CVector2D const* in);
+    static void DrawAreaOnRadar(CRect const& rect, CRGBA const& color, Bool8 inMenu);
     static void DrawRadarMask();
     static void StreamRadarSections(CVector const& worldPosn);
     static void Shutdown();
     static void InitFrontEndMap();
-    static void AddBlipToLegendList(unsigned char arg0, int blipArrId);
+    static void AddBlipToLegendList(UInt8 arg0, Int32 blipArrId);
     static void SetMapCentreToPlayerCoords();
     static void Draw3dMarkers();
-    static void SetRadarMarkerState(int arg0, unsigned char arg1);
-    static void DrawRadarSprite(unsigned short spriteId, float x, float y, unsigned char alpha);
-    static void DrawRadarSection(int x, int y);
-    static void DrawRadarSectionMap(int x, int y, CRect rect);
-    static void DrawRadarGangOverlay(bool inMenu);
+    static void SetRadarMarkerState(Int32 arg0, UInt8 arg1);
+    static void DrawRadarSprite(UInt16 spriteId, float x, float y, UInt8 alpha);
+    static void DrawRadarSection(Int32 x, Int32 y);
+    static void DrawRadarSectionMap(Int32 x, Int32 y, CRect rect);
+    static void DrawRadarGangOverlay(Bool8 inMenu);
     static void DrawRadarMap();
     static void DrawMap();
-    static void DrawCoordBlip(int blipArrId, unsigned char isSprite);
-    static void DrawEntityBlip(int blipArrId, unsigned char arg1);
-    static void ClearActualBlip(int blipArrId);
-    static void ClearBlipForEntity(eBlipType blipType, int entityHandle);
-    static void ClearBlip(int blipIndex);
+    static void DrawCoordBlip(Int32 blipArrId, UInt8 isSprite);
+    static void DrawEntityBlip(Int32 blipArrId, UInt8 arg1);
+    static void ClearActualBlip(Int32 blipArrId);
+    static void ClearBlipForEntity(eBlipType blipType, Int32 entityHandle);
+    static void ClearBlip(Int32 blipIndex);
     static void SetupAirstripBlips();
     static void Initialise();
     static void DrawBlips();
@@ -277,15 +277,15 @@ VALIDATE_SIZE(CRadar, 0x1);
 
 extern airstrip_info *airstrip_table; // airstrip_info airstrip_table[4]
 
-extern unsigned int MAX_AIRSTRIP_INFOS;
+extern UInt32 MAX_AIRSTRIP_INFOS;
 
-extern int *gRadarTxdIds; // int gRadarTextures[12][12]
+extern Int32 *gRadarTxdIds; // Int32 gRadarTextures[12][12]
 
-extern unsigned int MAX_RADAR_WIDTH_TILES;
-extern unsigned int MAX_RADAR_HEIHGT_TILES;
+extern UInt32 MAX_RADAR_WIDTH_TILES;
+extern UInt32 MAX_RADAR_HEIHGT_TILES;
 
-bool ClipRadarTileCoords(int& x, int& y);
-bool IsPointInsideRadar(CVector2D const& point);
-void GetTextureCorners(int x, int y, CVector2D* corners);
+Bool8 ClipRadarTileCoords(Int32& x, Int32& y);
+Bool8 IsPointInsideRadar(CVector2D const& point);
+void GetTextureCorners(Int32 x, Int32 y, CVector2D* corners);
 // returns number of intersections
-int LineRadarBoxCollision(CVector2D& result, CVector2D const& lineStart, CVector2D const& lineEnd);
+Int32 LineRadarBoxCollision(CVector2D& result, CVector2D const& lineStart, CVector2D const& lineEnd);

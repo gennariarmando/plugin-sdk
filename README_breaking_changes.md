@@ -154,6 +154,10 @@
     *   added the zone state enum (`ZONE_OFF` .. `ZONE_FORCE_ON`)
     *   `GetYPosBasedOnHealth` takes `Int8 offset`; `SetHelpMessage` and `SetHelpMessageWithNumber` take `const char*`
 
+- SA **CRadar** types
+	- Statics, members and function signatures use the shared types (**Int32**, **UInt8**, **UInt16**, **UInt32**, **Bool8**); no layout or name changes.
+	- Parameters that are flags are now **Bool8** (`bool` parameters keep the same size, but the mangled symbol changes, so rebuild against the new lib).
+
 
 ## v.1005 from 2026-08-10
 

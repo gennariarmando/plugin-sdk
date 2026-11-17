@@ -19,8 +19,8 @@ Int32 CMenuManager::FadeIn(Int32 alpha) {
 }
 
 Bool8 CMenuManager::CheckHover(Int32 x1, Int32 x2, Int32 y1, Int32 y2) {
-    Bool8 x = m_nMousePosX > x1 && m_nMousePosX < x2;
-    Bool8 y = m_nMousePosY > y1 && m_nMousePosY < y2;
+    Bool8 x = MousePosX > x1 && MousePosX < x2;
+    Bool8 y = MousePosY > y1 && MousePosY < y2;
     return x && y;
 }
 

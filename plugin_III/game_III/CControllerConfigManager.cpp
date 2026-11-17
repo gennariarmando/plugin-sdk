@@ -118,24 +118,24 @@ void CControllerConfigManager::ClearSimButtonPressCheckers()
     plugin::CallMethodDynGlobal(0x58D220, this);
 }
 
-bool CControllerConfigManager::GetIsKeyboardKeyDown(RsKeyCodes keycode)
+Bool8 CControllerConfigManager::GetIsKeyboardKeyDown(RsKeyCodes keycode)
 {
-    return plugin::CallMethodAndReturnDynGlobal<bool>(0x58D2A0, this, keycode);
+    return plugin::CallMethodAndReturnDynGlobal<Bool8>(0x58D2A0, this, keycode);
 }
 
-bool CControllerConfigManager::GetIsKeyboardKeyJustDown(RsKeyCodes keycode)
+Bool8 CControllerConfigManager::GetIsKeyboardKeyJustDown(RsKeyCodes keycode)
 {
-    return plugin::CallMethodAndReturnDynGlobal<bool>(0x58D8A0, this, keycode);
+    return plugin::CallMethodAndReturnDynGlobal<Bool8>(0x58D8A0, this, keycode);
 }
 
-bool CControllerConfigManager::GetIsMouseButtonDown(RsKeyCodes keycode)
+Bool8 CControllerConfigManager::GetIsMouseButtonDown(RsKeyCodes keycode)
 {
-    return plugin::CallMethodAndReturnDynGlobal<bool>(0x58E280, this, keycode);
+    return plugin::CallMethodAndReturnDynGlobal<Bool8>(0x58E280, this, keycode);
 }
 
-bool CControllerConfigManager::GetIsMouseButtonUp(RsKeyCodes keycode)
+Bool8 CControllerConfigManager::GetIsMouseButtonUp(RsKeyCodes keycode)
 {
-    return plugin::CallMethodAndReturnDynGlobal<bool>(0x58E360, this, keycode);
+    return plugin::CallMethodAndReturnDynGlobal<Bool8>(0x58E360, this, keycode);
 }
 
 void CControllerConfigManager::DeleteMatchingCommonControls(e_ControllerAction action, int32_t key, eControllerType type)
@@ -173,9 +173,9 @@ void CControllerConfigManager::DeleteMatchingActionInitiators(e_ControllerAction
     plugin::CallMethodDynGlobal(0x58E920, this, action, key, type);
 }
 
-bool CControllerConfigManager::GetIsKeyBlank(int32_t key, eControllerType type)
+Bool8 CControllerConfigManager::GetIsKeyBlank(int32_t key, eControllerType type)
 {
-    return plugin::CallMethodAndReturnDynGlobal<bool>(0x58EA70, this, key, type);
+    return plugin::CallMethodAndReturnDynGlobal<Bool8>(0x58EA70, this, key, type);
 }
 
 e_ControllerActionType CControllerConfigManager::GetActionType(e_ControllerAction action)
@@ -228,9 +228,9 @@ void CControllerConfigManager::UpdateJoyButtonState(int32_t padnumber)
     plugin::CallMethodDynGlobal(0x58F5B0, this, padnumber);
 }
 
-bool CControllerConfigManager::GetIsActionAButtonCombo(e_ControllerAction action)
+Bool8 CControllerConfigManager::GetIsActionAButtonCombo(e_ControllerAction action)
 {
-    return plugin::CallMethodAndReturnDynGlobal<bool>(0x58F660, this, action);
+    return plugin::CallMethodAndReturnDynGlobal<Bool8>(0x58F660, this, action);
 }
 
 wchar_t* CControllerConfigManager::GetButtonComboText(e_ControllerAction action)

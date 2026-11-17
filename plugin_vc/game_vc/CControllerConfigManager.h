@@ -65,41 +65,47 @@ enum eControllerType {
 	CONTROLLER_PAD = 3,
 };
 
-class CControllerKey {
+class CControllerConfig {
 public:
-	unsigned int keyCode;
-	unsigned int priority;
+	UInt32 m_uiActionInitiator;
+	UInt32 m_uiSetOrder;
 };
-VALIDATE_OFFSET(CControllerKey, keyCode, 0x0);
-VALIDATE_OFFSET(CControllerKey, priority, 0x4);
-VALIDATE_SIZE(CControllerKey, 0x8);
+VALIDATE_OFFSET(CControllerConfig, m_uiActionInitiator, 0x0);
+VALIDATE_OFFSET(CControllerConfig, m_uiSetOrder, 0x4);
+VALIDATE_SIZE(CControllerConfig, 0x8);
 
 class CControllerAction {
 public:
-	CControllerKey keys[4];
+	CControllerConfig keys[4];
 };
 VALIDATE_OFFSET(CControllerAction, keys, 0x0);
 VALIDATE_SIZE(CControllerAction, 0x20);
 
 class CControllerConfigManager {
 public:
-	bool m_bFirstCapture;
-	DIJOYSTATE2 m_OldState;
-	DIJOYSTATE2 m_NewState;
-	wchar_t m_aActionNames[NUM_CONTROLLER_ACTIONS][40];
-	bool m_aButtonStates[17];
-	CControllerAction m_actions[NUM_CONTROLLER_ACTIONS];
-	bool m_aSimCheckers[4][4];
-	bool m_bMouseAssociated;
+	Bool8 m_bJoyJustInitialised;
+	DIJOYSTATE2 m_OldJoyState;
+	DIJOYSTATE2 m_NewJoyState;
+	wchar_t m_arrControllerActionName[NUM_CONTROLLER_ACTIONS][40];
+	Bool8 m_arrJoyButtonState[17];
+	CControllerAction ConfigurationForAction[NUM_CONTROLLER_ACTIONS];
+	Bool8 m_bStickL_X_Rgh_Lft_MovementBothDown[4];
+	Bool8 m_bStickL_Up_Dwn_MovementBothDown[4];
+	Bool8 m_bStickR_X_Rgh_Lft_MovementBothDown[4];
+	Bool8 m_bStickR_Up_Dwn_MovementBothDown[4];
+	Bool8 MouseFoundInitSet;
 };
-VALIDATE_OFFSET(CControllerConfigManager, m_bFirstCapture, 0x0);
-VALIDATE_OFFSET(CControllerConfigManager, m_OldState, 0x4);
-VALIDATE_OFFSET(CControllerConfigManager, m_NewState, 0x114);
-VALIDATE_OFFSET(CControllerConfigManager, m_aActionNames, 0x224);
-VALIDATE_OFFSET(CControllerConfigManager, m_aButtonStates, 0xFE4);   // Real Game: 0xFE4 (instead of 0xEF4)
-VALIDATE_OFFSET(CControllerConfigManager, m_actions, 0xFF8);          // Real Game: 0xFF8 (instead of 0xF08)
-VALIDATE_OFFSET(CControllerConfigManager, m_aSimCheckers, 0x1578);    // Real Game: 0x1578 (instead of 0x1428)
-VALIDATE_OFFSET(CControllerConfigManager, m_bMouseAssociated, 0x1588); // Real Game: 0x1588 (instead of 0x1438)
+VALIDATE_OFFSET(CControllerConfigManager, m_bJoyJustInitialised, 0x0);
+VALIDATE_OFFSET(CControllerConfigManager, m_OldJoyState, 0x4);
+VALIDATE_OFFSET(CControllerConfigManager, m_NewJoyState, 0x114);
+VALIDATE_OFFSET(CControllerConfigManager, m_arrControllerActionName, 0x224);
+VALIDATE_OFFSET(CControllerConfigManager, m_arrJoyButtonState, 0xFE4);   // Real Game: 0xFE4 (instead of 0xEF4)
+VALIDATE_OFFSET(CControllerConfigManager, ConfigurationForAction, 0xFF8);          // Real Game: 0xFF8 (instead of 0xF08)
+VALIDATE_OFFSET(CControllerConfigManager, m_bStickL_X_Rgh_Lft_MovementBothDown, 0x1578);
+VALIDATE_OFFSET(CControllerConfigManager, m_bStickL_Up_Dwn_MovementBothDown, 0x157C);
+VALIDATE_OFFSET(CControllerConfigManager, m_bStickR_X_Rgh_Lft_MovementBothDown, 0x1580);
+VALIDATE_OFFSET(CControllerConfigManager, m_bStickR_Up_Dwn_MovementBothDown, 0x1584);
+VALIDATE_OFFSET(CControllerConfigManager, MouseFoundInitSet, 0x1588); // Real Game: 0x1588 (instead of 0x1438)
 VALIDATE_SIZE(CControllerConfigManager, 0x158C);                       // Real Game: 0x158C (instead of 0x143C)
 
 extern CControllerConfigManager& ControlsManager;

@@ -146,32 +146,32 @@ VALIDATE_SIZE(airstrip_info, 0x10);
 
 
 struct tRadarTrace {
-    UInt32   m_nColour; // see eBlipColour
-    UInt32   m_nEntityHandle;
-    CVector        m_vecPos;
-    UInt16 m_nCounter;
-    float          m_fSphereRadius;
-    UInt16 m_nBlipSize;
-    class CEntryExit *m_pEntryExit;
-    UInt8  m_nRadarSprite; // see eRadarSprite
-    UInt8  m_bBright : 1; // It makes use of bright colors. Always set.
-    UInt8  m_bInUse : 1; // It is available.
-    UInt8  m_bShortRange : 1; // It doesn't show permanently on the radar.
-    UInt8  m_bFriendly : 1; // It is affected by BLIP_COLOUR_THREAT.   
-    UInt8  m_bBlipRemain : 1; // It has the priority over the entity (it will still appear after the entity's deletion).
-    UInt8  m_bBlipFade : 1; // Possibly a leftover. Always unset (unused).
-    UInt8  m_nCoordBlipAppearance : 2; // see eBlipAppearance
-    UInt8  m_nBlipDisplay : 2; // see eBlipDisplay
-    UInt8  m_nBlipType : 4; // see eBlipType
+    UInt32   nColour; // see eBlipColour
+    UInt32   PoolIndex;
+    CVector        position;
+    UInt16 ReferenceIndex;
+    float          fBlipMarkerScale;
+    UInt16 nBlipScale;
+    class CEntryExit *pEntryExit;
+    UInt8  nBlipSprite; // see eRadarSprite
+    UInt8  bBright : 1; // It makes use of bright colors. Always set.
+    UInt8  bTrackingBlip : 1; // It is available.
+    UInt8  bShortRange : 1; // It doesn't show permanently on the radar.
+    UInt8  bFriendly : 1; // It is affected by BLIP_COLOUR_THREAT.   
+    UInt8  bBlipRemain : 1; // It has the priority over the entity (it will still appear after the entity's deletion).
+    UInt8  bBlipFade : 1; // Possibly a leftover. Always unset (unused).
+    UInt8  nCoordBlipAppearance : 2; // see eBlipAppearance
+    UInt8  nBlipDisplayFlag : 2; // see eBlipDisplay
+    UInt8  BlipType : 4; // see eBlipType
 };
-VALIDATE_OFFSET(tRadarTrace, m_nColour, 0x0);
-VALIDATE_OFFSET(tRadarTrace, m_nEntityHandle, 0x4);
-VALIDATE_OFFSET(tRadarTrace, m_vecPos, 0x8);
-VALIDATE_OFFSET(tRadarTrace, m_nCounter, 0x14);
-VALIDATE_OFFSET(tRadarTrace, m_fSphereRadius, 0x18);
-VALIDATE_OFFSET(tRadarTrace, m_nBlipSize, 0x1C);
-VALIDATE_OFFSET(tRadarTrace, m_pEntryExit, 0x20);
-VALIDATE_OFFSET(tRadarTrace, m_nRadarSprite, 0x24);
+VALIDATE_OFFSET(tRadarTrace, nColour, 0x0);
+VALIDATE_OFFSET(tRadarTrace, PoolIndex, 0x4);
+VALIDATE_OFFSET(tRadarTrace, position, 0x8);
+VALIDATE_OFFSET(tRadarTrace, ReferenceIndex, 0x14);
+VALIDATE_OFFSET(tRadarTrace, fBlipMarkerScale, 0x18);
+VALIDATE_OFFSET(tRadarTrace, nBlipScale, 0x1C);
+VALIDATE_OFFSET(tRadarTrace, pEntryExit, 0x20);
+VALIDATE_OFFSET(tRadarTrace, nBlipSprite, 0x24);
 VALIDATE_SIZE(tRadarTrace, 0x28);
 
 extern UInt32 MAX_RADAR_SPRITES;

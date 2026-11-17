@@ -67,31 +67,31 @@ enum PLUGIN_API eRadarSprite : unsigned short {
 
 class PLUGIN_API tRadarTrace {
 public:
-    unsigned int m_nColour; //!< see eBlipColour
-    unsigned int m_nBlipType; //!< see eBlipType
-    int m_nEntityHandle;
+    unsigned int nColour; //!< see eBlipColour
+    unsigned int BlipType; //!< see eBlipType
+    int PoolIndex;
     CVector2D m_vec2DPos;
-    CVector m_vecPos;
-    unsigned short m_nBlipIndex;
-    bool m_bBright;
-    bool m_bInUse;
-    float m_fSphereRadius;
-    unsigned short m_nBlipSize;
-    unsigned short m_nBlipDisplay; //!< see eBlipDisplay
-    unsigned short m_nRadarSprite; //!< see eRadarSprite
+    CVector position;
+    unsigned short ReferenceIndex;
+    bool bBright;
+    bool bTrackingBlip;
+    float fBlipMarkerScale;
+    unsigned short nBlipScale;
+    unsigned short nBlipDisplayFlag; //!< see eBlipDisplay
+    unsigned short nBlipSprite; //!< see eRadarSprite
 };
-VALIDATE_OFFSET(tRadarTrace, m_nColour, 0x0);
-VALIDATE_OFFSET(tRadarTrace, m_nBlipType, 0x4);
-VALIDATE_OFFSET(tRadarTrace, m_nEntityHandle, 0x8);
+VALIDATE_OFFSET(tRadarTrace, nColour, 0x0);
+VALIDATE_OFFSET(tRadarTrace, BlipType, 0x4);
+VALIDATE_OFFSET(tRadarTrace, PoolIndex, 0x8);
 VALIDATE_OFFSET(tRadarTrace, m_vec2DPos, 0xC);
-VALIDATE_OFFSET(tRadarTrace, m_vecPos, 0x14);
-VALIDATE_OFFSET(tRadarTrace, m_nBlipIndex, 0x20);
-VALIDATE_OFFSET(tRadarTrace, m_bBright, 0x22);
-VALIDATE_OFFSET(tRadarTrace, m_bInUse, 0x23);
-VALIDATE_OFFSET(tRadarTrace, m_fSphereRadius, 0x24);
-VALIDATE_OFFSET(tRadarTrace, m_nBlipSize, 0x28);
-VALIDATE_OFFSET(tRadarTrace, m_nBlipDisplay, 0x2A);
-VALIDATE_OFFSET(tRadarTrace, m_nRadarSprite, 0x2C);
+VALIDATE_OFFSET(tRadarTrace, position, 0x14);
+VALIDATE_OFFSET(tRadarTrace, ReferenceIndex, 0x20);
+VALIDATE_OFFSET(tRadarTrace, bBright, 0x22);
+VALIDATE_OFFSET(tRadarTrace, bTrackingBlip, 0x23);
+VALIDATE_OFFSET(tRadarTrace, fBlipMarkerScale, 0x24);
+VALIDATE_OFFSET(tRadarTrace, nBlipScale, 0x28);
+VALIDATE_OFFSET(tRadarTrace, nBlipDisplayFlag, 0x2A);
+VALIDATE_OFFSET(tRadarTrace, nBlipSprite, 0x2C);
 VALIDATE_SIZE(tRadarTrace, 0x30);
 
 class PLUGIN_API CRadar {

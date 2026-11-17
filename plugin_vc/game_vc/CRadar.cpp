@@ -145,11 +145,11 @@ int CRadar::GetActualBlipArrayIndex(int i) {
 }
 
 int CRadar::GetNewUniqueBlipIndex(int i) {
-    if (ms_RadarTrace[i].m_nBlipIndex >= UINT16_MAX - 1)
-        ms_RadarTrace[i].m_nBlipIndex = 1;
+    if (ms_RadarTrace[i].ReferenceIndex >= UINT16_MAX - 1)
+        ms_RadarTrace[i].ReferenceIndex = 1;
     else
-        ms_RadarTrace[i].m_nBlipIndex++;
-    return i | (ms_RadarTrace[i].m_nBlipIndex << 16);
+        ms_RadarTrace[i].ReferenceIndex++;
+    return i | (ms_RadarTrace[i].ReferenceIndex << 16);
 }
 
 unsigned int CRadar::GetRadarTraceColour(unsigned int colour, bool bright) {
@@ -167,7 +167,7 @@ void CRadar::Initialise() {
 float CRadar::LimitRadarPoint(CVector2D& point) {
     float dist = point.Magnitude();
 
-    if (FrontEndMenuManager.m_bMenuMapActive)
+    if (FrontEndMenuManager.m_bDrawRadarOrMap)
         return dist;
 
     if (dist > 1.0f) {
@@ -211,15 +211,15 @@ int CRadar::SetShortRangeCoordBlip(eBlipType type, CVector const& pos, unsigned 
 
 void CRadar::SetRadarMarkerState(int i, unsigned char flag) {
     CEntity* entity = NULL;
-    switch (ms_RadarTrace[i].m_nBlipType) {
+    switch (ms_RadarTrace[i].BlipType) {
     case BLIP_CAR:
-        entity = CPools::GetVehicle(ms_RadarTrace[i].m_nEntityHandle);
+        entity = CPools::GetVehicle(ms_RadarTrace[i].PoolIndex);
         break;
     case BLIP_CHAR:
-        entity = CPools::GetPed(ms_RadarTrace[i].m_nEntityHandle);
+        entity = CPools::GetPed(ms_RadarTrace[i].PoolIndex);
         break;
     case BLIP_OBJECT:
-        entity = CPools::GetObject(ms_RadarTrace[i].m_nEntityHandle);
+        entity = CPools::GetObject(ms_RadarTrace[i].PoolIndex);
         break;
     }
 
@@ -256,7 +256,7 @@ void CRadar::TransformRadarPointToRealWorldSpace(CVector2D& out, CVector2D const
 }
 
 void CRadar::TransformRadarPointToScreenSpace(CVector2D& out, CVector2D const& in) {
-    if (FrontEndMenuManager.m_bMenuMapActive) {
+    if (FrontEndMenuManager.m_bDrawRadarOrMap) {
         out.x = (*(float*)0x68FD0C * *(float*)0x869670 * in.x + *(float*)0x68FD10 * *(float*)0x869670 + *(float*)0x869674);
         out.x *= ((float)RsGlobal.screenWidth * *(float*)0x68FD14);
 

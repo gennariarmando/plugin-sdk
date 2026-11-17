@@ -8,24 +8,24 @@
 
 CControllerConfigManager &ControlsManager = *(CControllerConfigManager *)0xB70198;
 
-void CControllerConfigManager::SaveSettings(int file)
+void CControllerConfigManager::SaveSettings(Int32 file)
 {
-    plugin::CallMethod <0x52D200, CControllerConfigManager*, int> ( this, file );
+    plugin::CallMethod <0x52D200, CControllerConfigManager*, Int32> ( this, file );
 }
 
-bool CControllerConfigManager::LoadSettings(int file)
+Bool8 CControllerConfigManager::LoadSettings(Int32 file)
 {
-    return plugin::CallMethodAndReturn <bool, 0x530530, CControllerConfigManager*, int> ( this, file );
+    return plugin::CallMethodAndReturn <Bool8, 0x530530, CControllerConfigManager*, Int32> ( this, file );
 }
 
-// Converted from thiscall bool CControllerConfigManager::GetIsKeyboardKeyDown(RsKeyCodes key) 0x52DDB0
-bool CControllerConfigManager::GetIsKeyboardKeyDown(RsKeyCodes key) {
-    return plugin::CallMethodAndReturn<bool, 0x52DDB0, CControllerConfigManager *, RsKeyCodes>(this, key);
+// Converted from thiscall Bool8 CControllerConfigManager::GetIsKeyboardKeyDown(RsKeyCodes key) 0x52DDB0
+Bool8 CControllerConfigManager::GetIsKeyboardKeyDown(RsKeyCodes key) {
+    return plugin::CallMethodAndReturn<Bool8, 0x52DDB0, CControllerConfigManager *, RsKeyCodes>(this, key);
 }
 
-// Converted from thiscall bool CControllerConfigManager::GetIsKeyboardKeyJustDown(RsKeyCodes key) 0x52E450
-bool CControllerConfigManager::GetIsKeyboardKeyJustDown(RsKeyCodes key) {
-    return plugin::CallMethodAndReturn<bool, 0x52E450, CControllerConfigManager *, RsKeyCodes>(this, key);
+// Converted from thiscall Bool8 CControllerConfigManager::GetIsKeyboardKeyJustDown(RsKeyCodes key) 0x52E450
+Bool8 CControllerConfigManager::GetIsKeyboardKeyJustDown(RsKeyCodes key) {
+    return plugin::CallMethodAndReturn<Bool8, 0x52E450, CControllerConfigManager *, RsKeyCodes>(this, key);
 }
 
 void CControllerConfigManager::ResetSettingOrder(e_ControllerAction action) {

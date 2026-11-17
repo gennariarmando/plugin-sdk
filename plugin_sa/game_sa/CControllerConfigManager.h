@@ -77,57 +77,59 @@ enum PLUGIN_API eControllerType {
     CONTROLLER_PAD = 3,
 };
 
-class PLUGIN_API CControllerKey {
+class PLUGIN_API CControllerConfig {
 public:
-    unsigned int keyCode;
-    unsigned int priority;
+    UInt32 m_uiActionInitiator;
+    UInt32 m_uiSetOrder;
 };
-VALIDATE_OFFSET(CControllerKey, keyCode, 0x0);
-VALIDATE_OFFSET(CControllerKey, priority, 0x4);
-VALIDATE_SIZE(CControllerKey, 0x8);
+VALIDATE_OFFSET(CControllerConfig, m_uiActionInitiator, 0x0);
+VALIDATE_OFFSET(CControllerConfig, m_uiSetOrder, 0x4);
+VALIDATE_SIZE(CControllerConfig, 0x8);
 
 class PLUGIN_API CControllerAction {
 public:
-    CControllerKey keys[4];
+    CControllerConfig keys[4];
 };
 VALIDATE_OFFSET(CControllerAction, keys, 0x0);
 VALIDATE_SIZE(CControllerAction, 0x20);
 
 class PLUGIN_API CControllerConfigManager {
 public:
-    char field_0;
-    char field_1;
-    char field_2;
-    char field_3;
-    DIJOYSTATE2       m_prevPadState;
-    DIJOYSTATE2       m_currPadState;
-    char              m_aszEventNames[59][40];
-    char field_B5C[17]; // pad button states
-    char _pad1[3];
-    CControllerAction m_actions[59];
-    char field_12D0[16];
-    char field_12E0;
-    char _pad2[3];
+    Bool8             m_bJoyJustInitialised;
+    Int8              pad_1[3];
+    DIJOYSTATE2       m_OldJoyState;
+    DIJOYSTATE2       m_NewJoyState;
+    char              m_arrControllerActionName[59][40];
+    Bool8             m_arrJoyButtonState[17];
+    Int8              pad_B6D[3];
+    CControllerAction ConfigurationForAction[59];
+    Bool8             m_bStickL_X_Rgh_Lft_MovementBothDown[4];
+    Bool8             m_bStickL_Up_Dwn_MovementBothDown[4];
+    Bool8             m_bStickR_X_Rgh_Lft_MovementBothDown[4];
+    Bool8             m_bStickR_Up_Dwn_MovementBothDown[4];
+    Bool8             MouseFoundInitSet;
+    Int8              pad_12E1[3];
 
-    void SaveSettings(int file);
-    bool LoadSettings(int file);
-    bool GetIsKeyboardKeyDown(RsKeyCodes key);
-    bool GetIsKeyboardKeyJustDown(RsKeyCodes key);
+    void SaveSettings(Int32 file);
+    Bool8 LoadSettings(Int32 file);
+    Bool8 GetIsKeyboardKeyDown(RsKeyCodes key);
+    Bool8 GetIsKeyboardKeyJustDown(RsKeyCodes key);
     void ResetSettingOrder(e_ControllerAction action);
 };
-VALIDATE_OFFSET(CControllerConfigManager, field_0, 0x0);
-VALIDATE_OFFSET(CControllerConfigManager, field_1, 0x1);
-VALIDATE_OFFSET(CControllerConfigManager, field_2, 0x2);
-VALIDATE_OFFSET(CControllerConfigManager, field_3, 0x3);
-VALIDATE_OFFSET(CControllerConfigManager, m_prevPadState, 0x4);
-VALIDATE_OFFSET(CControllerConfigManager, m_currPadState, 0x114);
-VALIDATE_OFFSET(CControllerConfigManager, m_aszEventNames, 0x224);
-VALIDATE_OFFSET(CControllerConfigManager, field_B5C, 0xB5C);
-VALIDATE_OFFSET(CControllerConfigManager, _pad1, 0xB6D);
-VALIDATE_OFFSET(CControllerConfigManager, m_actions, 0xB70);
-VALIDATE_OFFSET(CControllerConfigManager, field_12D0, 0x12D0);
-VALIDATE_OFFSET(CControllerConfigManager, field_12E0, 0x12E0);
-VALIDATE_OFFSET(CControllerConfigManager, _pad2, 0x12E1);
+VALIDATE_OFFSET(CControllerConfigManager, m_bJoyJustInitialised, 0x0);
+VALIDATE_OFFSET(CControllerConfigManager, pad_1, 0x1);
+VALIDATE_OFFSET(CControllerConfigManager, m_OldJoyState, 0x4);
+VALIDATE_OFFSET(CControllerConfigManager, m_NewJoyState, 0x114);
+VALIDATE_OFFSET(CControllerConfigManager, m_arrControllerActionName, 0x224);
+VALIDATE_OFFSET(CControllerConfigManager, m_arrJoyButtonState, 0xB5C);
+VALIDATE_OFFSET(CControllerConfigManager, pad_B6D, 0xB6D);
+VALIDATE_OFFSET(CControllerConfigManager, ConfigurationForAction, 0xB70);
+VALIDATE_OFFSET(CControllerConfigManager, m_bStickL_X_Rgh_Lft_MovementBothDown, 0x12D0);
+VALIDATE_OFFSET(CControllerConfigManager, m_bStickL_Up_Dwn_MovementBothDown, 0x12D4);
+VALIDATE_OFFSET(CControllerConfigManager, m_bStickR_X_Rgh_Lft_MovementBothDown, 0x12D8);
+VALIDATE_OFFSET(CControllerConfigManager, m_bStickR_Up_Dwn_MovementBothDown, 0x12DC);
+VALIDATE_OFFSET(CControllerConfigManager, MouseFoundInitSet, 0x12E0);
+VALIDATE_OFFSET(CControllerConfigManager, pad_12E1, 0x12E1);
 VALIDATE_SIZE(CControllerConfigManager, 0x12E4);
 
 extern PLUGIN_API CControllerConfigManager &ControlsManager;

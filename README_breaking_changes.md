@@ -207,6 +207,12 @@
     *   `SetFontStyle`, `SetDropShadowPosition` and `SetEdge` take `UInt8`/`Int8`; flag parameters are `Bool8`; `PrintChar` takes an `Int16`
     *   added `LoadFontValues`, `FindSubFontCharacter`, `character_code`, `RemapCharacterWithoutGraphic`, `GetCharacterSize`
 
+- SA **CSprite2d**, **CMenuSystem**, **CControllerConfigManager**
+	- Shared types everywhere.
+	- **CSprite2d**: `m_pTexture` renamed to `mpTexture` (Android symbol).
+	- **CMenuSystem**: removed `ActivateOneItem`; it was bound to 0x580750, which is `SwitchOffMenu`, so calling it switched the menu off. `Process` takes an `Int8`.
+	- **CControllerConfigManager** members follow the Android names (offsets unchanged): `field_0` -> `m_bJoyJustInitialised`, `m_prevPadState` -> `m_OldJoyState`, `m_currPadState` -> `m_NewJoyState`, `m_aszEventNames` -> `m_arrControllerActionName`, `field_B5C` -> `m_arrJoyButtonState`, `m_actions` -> `ConfigurationForAction`, `field_12D0[16]` -> `m_bStickL_X_Rgh_Lft_MovementBothDown[4]`, `m_bStickL_Up_Dwn_MovementBothDown[4]`, `m_bStickR_X_Rgh_Lft_MovementBothDown[4]`, `m_bStickR_Up_Dwn_MovementBothDown[4]`, `field_12E0` -> `MouseFoundInitSet`; `CControllerKey` is now `CControllerConfig` (`keyCode` -> `m_uiActionInitiator`, `priority` -> `m_uiSetOrder`).
+
 ## v.1005 from 2026-08-10
 
 - CAERadioTrackManager refector

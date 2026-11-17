@@ -7,8 +7,8 @@
 #include "CSprite2d.h"
 
 // static variables
-unsigned int& CSprite2d::nextBufferIndex = *(unsigned int *)0xC80458;
-unsigned int& CSprite2d::nextBufferVertex = *(unsigned int *)0xC8045C;
+UInt32& CSprite2d::nextBufferIndex = *(UInt32 *)0xC80458;
+UInt32& CSprite2d::nextBufferVertex = *(UInt32 *)0xC8045C;
 float& CSprite2d::NearScreenZ = *(float *)0xC80460;
 float& CSprite2d::RecipNearClip = *(float *)0xC80464;
 RwD3D9Vertex *CSprite2d::maVertices = (RwD3D9Vertex *)0xC80468;
@@ -107,14 +107,14 @@ void CSprite2d::InitPerFrame()
 	((void (__cdecl *)())0x727350)();
 }
 
-bool CSprite2d::IsVertexBufferEmpty()
+Bool8 CSprite2d::IsVertexBufferEmpty()
 {
-	return ((bool (__cdecl *)())0x727390)();
+	return ((Bool8 (__cdecl *)())0x727390)();
 }
 
-bool CSprite2d::IsVertexBufferFull()
+Bool8 CSprite2d::IsVertexBufferFull()
 {
-	return ((bool (__cdecl *)())0x7273A0)();
+	return ((Bool8 (__cdecl *)())0x7273A0)();
 }
 
 void CSprite2d::RenderVertexBuffer()
@@ -138,19 +138,19 @@ void CSprite2d::SetVertices(CRect  const& posn, CRGBA  const& color1, CRGBA  con
 	((void (__cdecl *)(CRect  const&, CRGBA  const&, CRGBA  const&, CRGBA  const&, CRGBA  const&, float, float, float, float, float, float, float, float))0x727710)(posn, color1, color2, color3, color4, u1, v1, u2, v2, u3, v3, u4, v4);
 }
 
-void CSprite2d::SetVertices(int numVerts, float *posn, float *texCoors, CRGBA  const& color)
+void CSprite2d::SetVertices(Int32 numVerts, float *posn, float *texCoors, CRGBA  const& color)
 {
-	((void (__cdecl *)(int, float *, float *, CRGBA  const&))0x727890)(numVerts, posn, texCoors, color);
+	((void (__cdecl *)(Int32, float *, float *, CRGBA  const&))0x727890)(numVerts, posn, texCoors, color);
 }
 
-void CSprite2d::SetVertices(int numVerts, float *posn, CRGBA *color)
+void CSprite2d::SetVertices(Int32 numVerts, float *posn, CRGBA *color)
 {
-	((void (__cdecl *)(int, float *, CRGBA *))0x727920)(numVerts, posn, color);
+	((void (__cdecl *)(Int32, float *, CRGBA *))0x727920)(numVerts, posn, color);
 }
 
-void CSprite2d::SetMaskVertices(int numVerts, float *posn, float depth)
+void CSprite2d::SetMaskVertices(Int32 numVerts, float *posn, float depth)
 {
-	((void (__cdecl *)(int, float *, float))0x7279B0)(numVerts, posn, depth);
+	((void (__cdecl *)(Int32, float *, float))0x7279B0)(numVerts, posn, depth);
 }
 
 void CSprite2d::SetVertices(RwD3D9Vertex *vertices, CRect  const& posn, CRGBA  const& color1, CRGBA  const& color2, CRGBA  const& color3, CRGBA  const& color4, float u1, float v1, float u2, float v2, float u3, float v3, float u4, float v4)
@@ -189,9 +189,9 @@ void CSprite2d::DrawAnyRect(float x1, float y1, float x2, float y2, float x3, fl
 }
 
 // draws a triangle with rotation (degrees)
-void CSprite2d::DrawCircleAtNearClip(CVector2D  const& posn, float size, CRGBA  const& color, int angle)
+void CSprite2d::DrawCircleAtNearClip(CVector2D  const& posn, float size, CRGBA  const& color, Int32 angle)
 {
-	((void (__cdecl *)(CVector2D  const&, float, CRGBA  const&, int))0x727D60)(posn, size, color, angle);
+	((void (__cdecl *)(CVector2D  const&, float, CRGBA  const&, Int32))0x727D60)(posn, size, color, angle);
 }
 
 // this makes some trick with sprite z position (z = NearScreenZ + 0.000001).
@@ -218,18 +218,18 @@ void CSprite2d::Draw2DPolygon(float x1, float y1, float x2, float y2, float x3, 
 }
 
 // draws progress line. Progress is a value in ranges 0 - 100.
-void CSprite2d::DrawBarChart(float x, float y, unsigned short width, unsigned char height, float progress, 
-							signed char progressAdd, unsigned char drawPercentage, unsigned char drawBlackBorder, 
+void CSprite2d::DrawBarChart(float x, float y, UInt16 width, UInt8 height, float progress, 
+							Int8 progressAdd, UInt8 drawPercentage, UInt8 drawBlackBorder, 
 							CRGBA color, CRGBA addColor)
 {
-	((void (__cdecl *)(float, float, unsigned short, unsigned char, float, signed char, unsigned char, 
-		unsigned char, CRGBA, CRGBA))0x728640)(x, y, width, height, progress, progressAdd, drawPercentage, 
+	((void (__cdecl *)(float, float, UInt16, UInt8, float, Int8, UInt8, 
+		UInt8, CRGBA, CRGBA))0x728640)(x, y, width, height, progress, progressAdd, drawPercentage, 
 		drawBlackBorder, color, addColor);
 }
 
 #define DrawBarChart(x, y, width, height, progress, progressAdd, drawPercentage, \
-    drawBlackBorder, color, addColor) ((void (__cdecl *)(float, float, unsigned short,\
-    unsigned char, float, signed char, unsigned char, unsigned char, int, int))0x728640)\
+    drawBlackBorder, color, addColor) ((void (__cdecl *)(float, float, UInt16,\
+    UInt8, float, Int8, UInt8, UInt8, Int32, Int32))0x728640)\
     (x, y, width, height, progress, progressAdd, drawPercentage, drawBlackBorder, color,\
     addColor);
 

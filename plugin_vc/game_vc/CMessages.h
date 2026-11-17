@@ -10,43 +10,43 @@
 
 class CMessages {
 public:
-	static void AddBigMessage(const wchar_t* text, unsigned int time, unsigned short style);
-	static void AddBigMessageQ(const wchar_t* text, unsigned int time, unsigned short style);
-	static void AddBigMessageWithNumber(const wchar_t* text, unsigned int time, unsigned short style, int number, int number2, int number3, int number4, int number5, int number6);
-	static void AddMessage(const wchar_t* text, unsigned int time, unsigned short flag);
-	static void AddMessageJumpQ(const wchar_t* text, unsigned int time, unsigned short flag);
-	static void AddMessageJumpQWithNumber(const wchar_t* text, unsigned int time, unsigned short flag, int number, int number2, int number3, int number4, int number5, int number6);
-	static void AddMessageJumpQWithString(const wchar_t* text, unsigned int time, unsigned short flag, wchar_t* str);
-	static void AddMessageWithNumber(const wchar_t* text, unsigned int time, unsigned short flag, int number, int number1, int number2, int number3, int number4, int number5);
-	static void AddToPreviousBriefArray(wchar_t* text, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, wchar_t* str);
+	static void AddBigMessage(const wchar_t* text, UInt32 time, UInt16 style);
+	static void AddBigMessageQ(const wchar_t* text, UInt32 time, UInt16 style);
+	static void AddBigMessageWithNumber(const wchar_t* text, UInt32 time, UInt16 style, Int32 number, Int32 number2, Int32 number3, Int32 number4, Int32 number5, Int32 number6);
+	static void AddMessage(const wchar_t* text, UInt32 time, UInt16 flag);
+	static void AddMessageJumpQ(const wchar_t* text, UInt32 time, UInt16 flag);
+	static void AddMessageJumpQWithNumber(const wchar_t* text, UInt32 time, UInt16 flag, Int32 number, Int32 number2, Int32 number3, Int32 number4, Int32 number5, Int32 number6);
+	static void AddMessageJumpQWithString(const wchar_t* text, UInt32 time, UInt16 flag, wchar_t* str);
+	static void AddMessageWithNumber(const wchar_t* text, UInt32 time, UInt16 flag, Int32 number, Int32 number1, Int32 number2, Int32 number3, Int32 number4, Int32 number5);
+	static void AddToPreviousBriefArray(wchar_t* text, Int32 arg2, Int32 arg3, Int32 arg4, Int32 arg5, Int32 arg6, Int32 arg7, wchar_t* str);
 	static void ClearAllMessagesDisplayedByGame();
 	static void ClearMessages();
 	static void ClearSmallMessagesOnly();
 	static void ClearThisBigPrint(const wchar_t* text);
 	static void ClearThisPrint(const wchar_t* text);
 	static void Display();
-	static unsigned short GetWideStringLength(const wchar_t* text);
+	static UInt16 GetGxtStringLength(const wchar_t* text);
 	static void Init();
-	static void InsertNumberInString(const wchar_t* text, int number, int number1, int number2, int number3, int number4, int number5, wchar_t* dest);
+	static void InsertNumberInString(const wchar_t* text, Int32 number, Int32 number1, Int32 number2, Int32 number3, Int32 number4, Int32 number5, wchar_t* dest);
 	static void InsertPlayerControlKeysInString(wchar_t* text);
 	static void InsertStringInString(wchar_t* text, const wchar_t* str);
 	static void Process();
-	static bool WideStringCompare(const wchar_t* str1, const wchar_t* str2, unsigned short lengthToCompare);
-	static void WideStringCopy(wchar_t* dest, const wchar_t* src, unsigned short lengthToCopy);
+	static Bool8 GxtStringCompare(const wchar_t* str1, const wchar_t* str2, UInt16 lengthToCompare);
+	static void GxtStringCopy(wchar_t* dest, const wchar_t* src, UInt16 lengthToCopy);
 
 	// automatic conversion to wide characters
-	static void AddBigMessage(const char* text, unsigned int time, unsigned short flag);
-	static void AddBigMessageQ(const char* text, unsigned int time, unsigned short flag);
-	static void AddBigMessageWithNumber(const char* text, unsigned int time, unsigned short flag, int n1, int n2, int n3, int n4, int n5, int n6);
-	static void AddMessage(const char* text, unsigned int time, unsigned short flag);
-	static void AddMessageJumpQ(const char* text, unsigned int time, unsigned short flag);
-	static void AddMessageJumpQWithNumber(const char* text, unsigned int time, unsigned short flag, int n1, int n2, int n3, int n4, int n5, int n6);
-	static void AddMessageJumpQWithString(const char* text, unsigned int time, unsigned short flag, const char* str);
-	static void AddMessageWithNumber(const char* text, unsigned int time, unsigned short flag, int n1, int n2, int n3, int n4, int n5, int n6);
-	static void AddToPreviousBriefArray(const char* text, int n1, int n2, int n3, int n4, int n5, int n6, const char* str);
+	static void AddBigMessage(const char* text, UInt32 time, UInt16 flag);
+	static void AddBigMessageQ(const char* text, UInt32 time, UInt16 flag);
+	static void AddBigMessageWithNumber(const char* text, UInt32 time, UInt16 flag, Int32 n1, Int32 n2, Int32 n3, Int32 n4, Int32 n5, Int32 n6);
+	static void AddMessage(const char* text, UInt32 time, UInt16 flag);
+	static void AddMessageJumpQ(const char* text, UInt32 time, UInt16 flag);
+	static void AddMessageJumpQWithNumber(const char* text, UInt32 time, UInt16 flag, Int32 n1, Int32 n2, Int32 n3, Int32 n4, Int32 n5, Int32 n6);
+	static void AddMessageJumpQWithString(const char* text, UInt32 time, UInt16 flag, const char* str);
+	static void AddMessageWithNumber(const char* text, UInt32 time, UInt16 flag, Int32 n1, Int32 n2, Int32 n3, Int32 n4, Int32 n5, Int32 n6);
+	static void AddToPreviousBriefArray(const char* text, Int32 n1, Int32 n2, Int32 n3, Int32 n4, Int32 n5, Int32 n6, const char* str);
 	static void ClearThisPrint(const char* text);
 	static void ClearThisBigPrint(const char* text);
-	static void InsertNumberInString(const char* src, int n1, int n2, int n3, int n4, int n5, int n6, char* dst);
+	static void InsertNumberInString(const char* src, Int32 n1, Int32 n2, Int32 n3, Int32 n4, Int32 n5, Int32 n6, char* dst);
 	static void InsertPlayerControlKeysInString(char* text);
 	static void InsertStringInString(char* text, const char* str);
 };

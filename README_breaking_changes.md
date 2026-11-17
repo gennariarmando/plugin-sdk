@@ -159,6 +159,37 @@
 	- Parameters that are flags are now **Bool8** (`bool` parameters keep the same size, but the mangled symbol changes, so rebuild against the new lib).
 
 
+- SA **CMessages** refactor
+	- Names follow the Android debug symbols and the PC listing. `tMessage` is now **CQueuedMessage** and `tPreviousBrief` is now **CPreviousMessage**; the `m_` prefixed members and `[6]` number arrays were replaced by the symbol names.
+	- **Init** and **ClearAllMessagesDisplayedByGame** had each other's addresses. `Init()` is 0x69EE00 and `ClearAllMessagesDisplayedByGame(Bool8)` is 0x69EDC0 (it takes a flag). Code that called the old `ClearAllMessagesDisplayedByGame()` was really calling `Init()`.
+
+*   **Structure: `CQueuedMessage` (was `tMessage`)**
+    *   `m_pText` renamed to `pMessage`, `m_wFlag` to `Colour`, `m_dwTime` to `Duration`, `m_dwStartTime` to `WhenStarted`
+    *   `m_dwNumber[6]` replaced with `NumberToInsert`, `NumberToInsert2` .. `NumberToInsert6`
+    *   `m_pString` renamed to `pShortMessage`, `m_bPreviousBrief` to `bAddToPreviousBriefs`
+
+*   **Structure: `CPreviousMessage` (was `tPreviousBrief`)**
+    *   `m_pText` renamed to `pMessage`, `m_nNumber[6]` replaced with `NumberToInsert` .. `NumberToInsert6`, `m_pString` renamed to `pShortMessage`
+
+*   **Functions: `CMessages`**
+    *   `GetStringLength` renamed to `GetGxtStringLength`, `StringCopy` to `GxtStringCopy`, `StringCompare` to `GxtStringCompare`, `ClearThisPrintBigNow` to `ClearThisBigPrintNow`
+    *   `Init` no longer takes a parameter; `ClearAllMessagesDisplayedByGame` takes a `Bool8`
+    *   `CutString` takes and returns `Int16`; text parameters are `char*`; flag parameters are `Bool8`
+
+- SA **CText** refactor
+	- Names follow the Android debug symbols: `CText__TKey` is now **CKeyArray**, `CText__TDat` is **CData**, `CText__TablEntry` is **MissionTextOffset**, `CText__Tabl` is **CMissionTextOffsets**.
+	- `CText::Load` takes the `UInt8` flag the game passes (without it the callee-cleaned stack was unbalanced).
+
+*   **Structure: `CText`**
+    *   `tkeyMain` renamed to `KeyArray`, `tdatMain` to `Data`, `tkeyMission` to `MissionTextKeyArray`, `tdatMission` to `MissionTextData`
+    *   `encoding` renamed to `LanguageCode`, `haveTabl` to `bUsesMultipleTextChunks`, `cderrorInitialized` to `bTextIsLoaded`, `missionTableLoaded` to `bMissionTextIsLoaded`
+    *   `missionTableName` renamed to `LoadedMissionTextName`, `cderrorText[256]` replaced with `LoadedCDErrorText[255]` and `pad_12B`, `tabl` renamed to `MissionTextOffsets`
+    *   `CKeyArray` and `CData`: `data` renamed to `pBuffer`, `size` to `Count`; `MissionTextOffset`: `name` renamed to `KeyStem`, `offset` to `Offset`; `CMissionTextOffsets`: `data` renamed to `OffsetEntries`, `size` to `NumberOfEntries`, `__pad` removed
+
+*   **Functions: `CText`**
+    *   `LoadMissionTable` renamed to `LoadMissionText`, `LoadMpack` to `LoadMissionPackText`, `getMissionTableName` to `GetNameOfLoadedMissionText`
+    *   `Load` now takes a `UInt8` flag
+
 ## v.1005 from 2026-08-10
 
 - CAERadioTrackManager refector

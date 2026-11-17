@@ -6,202 +6,114 @@
 */
 #include "CMessages.h"
 
-#define VAR_CMessages__PreviousBriefs = 0xC1A570
-#define VAR_CMessages__BriefMessages = 0xC1A7F0
-#define VAR_CMessages__BIGMessages = 0xC1A970
-#define FUNC_CMessages__GetStringLength 0x69DB50
-#define FUNC_CMessages__StringCopy 0x69DB70
-#define FUNC_CMessages__StringCompare 0x69DBD0
-#define FUNC_CMessages__CutString 0x69DC50
-#define FUNC_CMessages__ClearMessages 0x69DCD0
-#define FUNC_CMessages__ClearSmallMessagesOnly 0x69DD30
-#define FUNC_CMessages__AddToPreviousBriefArray 0x69DD50
-#define FUNC_CMessages__ClearPreviousBriefArray 0x69DE70
-#define FUNC_CMessages__InsertNumberInString 0x69DE90
-#define FUNC_CMessages__InsertStringInString 0x69E040
-#define FUNC_CMessages__InsertPlayerControlKeysInString 0x69E160
-#define FUNC_CMessages__AddMessageWithNumber 0x69E360
-#define FUNC_CMessages__AddMessageJumpQWithNumber 0x69E4E0
-#define FUNC_CMessages__AddBigMessageWithNumber 0x69E5F0
-#define FUNC_CMessages__AddBigMessageWithNumberQ 0x69E6E0
-#define FUNC_CMessages__AddMessageWithString 0x69E800
-#define FUNC_CMessages__AddMessageJumpQWithString 0x69E950
-#define FUNC_CMessages__ClearThisPrint 0x69EA30
-#define FUNC_CMessages__ClearThisBigPrint 0x69EBE0
-#define FUNC_CMessages__ClearThisPrintBigNow 0x69ED80
-#define FUNC_CMessages__Init 0x69EDC0
-#define FUNC_CMessages__ClearAllMessagesDisplayedByGame 0x69EE00
-#define FUNC_CMessages__Process 0x69EE60
-#define FUNC_CMessages__Display 0x69EFC0
-#define FUNC_CMessages__AddMessage 0x69F0B0
-#define FUNC_CMessages__AddMessageJumpQ 0x69F1E0
-#define FUNC_CMessages__AddBigMessage 0x69F2B0
-#define FUNC_CMessages__AddBigMessageQ 0x69F370
-
-
-// Returns length of a string
-unsigned int CMessages::GetStringLength(const char* text)
-{
-	return ((unsigned int (__cdecl *)(const char*))FUNC_CMessages__GetStringLength)(text);
+UInt32 CMessages::GetGxtStringLength(char* string) {
+    return plugin::CallAndReturn<UInt32, 0x69DB50, char*>(string);
 }
 
-// Copies string src to dest
-void CMessages::StringCopy(char* dest, const char* src, unsigned short len)
-{
-	((void (__cdecl *)(char*, const char*, unsigned short))FUNC_CMessages__StringCopy)(dest, src, len);
+void CMessages::GxtStringCopy(char* dest, char* src, UInt16 len) {
+    plugin::Call<0x69DB70, char*, char*, UInt16>(dest, src, len);
 }
 
-// Compares 2 strings
-unsigned char CMessages::StringCompare(const char* str1, const char* str2, unsigned short len)
-{
-	return ((unsigned char (__cdecl *)(const char*, const char*, unsigned short))FUNC_CMessages__StringCompare)(str1, str2, len);
+Bool8 CMessages::GxtStringCompare(char* str1, char* str2, UInt16 len) {
+    return plugin::CallAndReturn<Bool8, 0x69DBD0, char*, char*, UInt16>(str1, str2, len);
 }
 
-void CMessages::CutString(int count, const char* str, char** dest)
-{
-	((void (__cdecl *)(int, const char*, char**))FUNC_CMessages__CutString)(count, str, dest);
+Int16 CMessages::CutString(Int16 count, char* str, char** dest) {
+    return plugin::CallAndReturn<Int16, 0x69DC50, Int16, char*, char**>(count, str, dest);
 }
 
-// Removes registered messages
-void CMessages::ClearMessages(bool flag)
-{
-	((void (__cdecl *)(bool))FUNC_CMessages__ClearMessages)(flag);
+void CMessages::ClearMessages(Bool8 flag) {
+    plugin::Call<0x69DCD0, Bool8>(flag);
 }
 
-// Removes small messages
-void CMessages::ClearSmallMessagesOnly()
-{
-	((void (__cdecl *)())FUNC_CMessages__ClearSmallMessagesOnly)();
+void CMessages::ClearSmallMessagesOnly() {
+    plugin::Call<0x69DD30>();
 }
 
-// Adds message to previous brief
-void CMessages::AddToPreviousBriefArray(const char* text, int n1, int n2, int n3, int n4, int n5, int n6, const char* string)
-{
-	((void (__cdecl *)(const char*, int, int, int, int, int, int, const char*))FUNC_CMessages__AddToPreviousBriefArray)(text, n1, n2, n3, n4, n5, n6, string);
+void CMessages::AddToPreviousBriefArray(char* text, Int32 n1, Int32 n2, Int32 n3, Int32 n4, Int32 n5, Int32 n6, char* string) {
+    plugin::Call<0x69DD50, char*, Int32, Int32, Int32, Int32, Int32, Int32, char*>(text, n1, n2, n3, n4, n5, n6, string);
 }
 
-// Removes messages from previous brief
-void CMessages::ClearPreviousBriefArray()
-{
-	((void (__cdecl *)())FUNC_CMessages__ClearPreviousBriefArray)();
+void CMessages::ClearPreviousBriefArray() {
+    plugin::Call<0x69DE70>();
 }
 
-// Inserts numbers into string
-void CMessages::InsertNumberInString(const char* src, int n1, int n2, int n3, int n4, int n5, int n6, char* dst)
-{
-	((void (__cdecl *)(const char*, int, int, int, int, int, int, const char*))FUNC_CMessages__InsertNumberInString)(src, n1, n2, n3, n4, n5, n6, dst);
+void CMessages::InsertNumberInString(char* src, Int32 n1, Int32 n2, Int32 n3, Int32 n4, Int32 n5, Int32 n6, char* dest) {
+    plugin::Call<0x69DE90, char*, Int32, Int32, Int32, Int32, Int32, Int32, char*>(src, n1, n2, n3, n4, n5, n6, dest);
 }
 
-// Inserts string into src
-void CMessages::InsertStringInString(char* text, const char* string)
-{
-	((void (__cdecl *)(char*, const char*))FUNC_CMessages__InsertStringInString)(text, string);
+void CMessages::InsertStringInString(char* text, char* string) {
+    plugin::Call<0x69E040, char*, char*>(text, string);
 }
 
-// Inserts key events into string
-void CMessages::InsertPlayerControlKeysInString(char* string)
-{
-	((void (__cdecl *)(char*))FUNC_CMessages__InsertPlayerControlKeysInString)(string);
+void CMessages::InsertPlayerControlKeysInString(char* string) {
+    plugin::Call<0x69E160, char*>(string);
 }
 
-// Adds message with numbers to queue
-void CMessages::AddMessageWithNumber(const char* text, unsigned int time, unsigned short flag, int n1, int n2, int n3, int n4, int n5, int n6, bool bPreviousBrief)
-{
-	((void (__cdecl *)(const char*, unsigned int, unsigned short, int, int, int, int, int, int, bool))FUNC_CMessages__AddMessageWithNumber)(text, time, flag, n1, n2, n3, n4, n5, n6, bPreviousBrief);
+void CMessages::AddMessageWithNumber(char* text, UInt32 time, UInt16 flag, Int32 n1, Int32 n2, Int32 n3, Int32 n4, Int32 n5, Int32 n6, Bool8 addToPreviousBriefs) {
+    plugin::Call<0x69E360, char*, UInt32, UInt16, Int32, Int32, Int32, Int32, Int32, Int32, Bool8>(text, time, flag, n1, n2, n3, n4, n5, n6, addToPreviousBriefs);
 }
 
-// Adds message with numbers and shows it instantly
-void CMessages::AddMessageJumpQWithNumber(const char* text, unsigned int time, unsigned short flag, int n1, int n2, int n3, int n4, int n5, int n6, bool bPreviousBrief)
-{
-	((void (__cdecl *)(const char*, unsigned int, unsigned short, int, int, int, int, int, int, bool))FUNC_CMessages__AddMessageJumpQWithNumber)(text, time, flag, n1, n2, n3, n4, n5, n6, bPreviousBrief);
+void CMessages::AddMessageJumpQWithNumber(char* text, UInt32 time, UInt16 flag, Int32 n1, Int32 n2, Int32 n3, Int32 n4, Int32 n5, Int32 n6, Bool8 addToPreviousBriefs) {
+    plugin::Call<0x69E4E0, char*, UInt32, UInt16, Int32, Int32, Int32, Int32, Int32, Int32, Bool8>(text, time, flag, n1, n2, n3, n4, n5, n6, addToPreviousBriefs);
 }
 
-// Adds big message with numbers and shows it instantly , see eMessageStyle
-void CMessages::AddBigMessageWithNumber(const char* text, unsigned int time, unsigned short style, int n1, int n2, int n3, int n4, int n5, int n6)
-{
-	((void (__cdecl *)(const char*, unsigned int, unsigned short, int, int, int, int, int, int))FUNC_CMessages__AddBigMessageWithNumber)(text, time, style, n1, n2, n3, n4, n5, n6);
+void CMessages::AddBigMessageWithNumber(char* text, UInt32 time, UInt16 style, Int32 n1, Int32 n2, Int32 n3, Int32 n4, Int32 n5, Int32 n6) {
+    plugin::Call<0x69E5F0, char*, UInt32, UInt16, Int32, Int32, Int32, Int32, Int32, Int32>(text, time, style, n1, n2, n3, n4, n5, n6);
 }
 
-// Adds big message with numbers to queue , see eMessageStyle
-void CMessages::AddBigMessageWithNumberQ(const char* text, unsigned int time, unsigned short style, int n1, int n2, int n3, int n4, int n5, int n6)
-{
-	((void (__cdecl *)(const char*, unsigned int, unsigned short, int, int, int, int, int, int))FUNC_CMessages__AddBigMessageWithNumberQ)(text, time, style, n1, n2, n3, n4, n5, n6);
+void CMessages::AddBigMessageWithNumberQ(char* text, UInt32 time, UInt16 style, Int32 n1, Int32 n2, Int32 n3, Int32 n4, Int32 n5, Int32 n6) {
+    plugin::Call<0x69E6E0, char*, UInt32, UInt16, Int32, Int32, Int32, Int32, Int32, Int32>(text, time, style, n1, n2, n3, n4, n5, n6);
 }
 
-// Adds message with string to queue
-void CMessages::AddMessageWithString(const char* text, unsigned int time, unsigned short flag, char* string, char bPreviousBrief)
-{
-	((void (__cdecl *)(const char*, unsigned int, unsigned short, char*, char))FUNC_CMessages__AddMessageWithString)(text, time, flag, string, bPreviousBrief);
+void CMessages::AddMessageWithString(char* text, UInt32 time, UInt16 flag, char* string, Bool8 addToPreviousBriefs) {
+    plugin::Call<0x69E800, char*, UInt32, UInt16, char*, Bool8>(text, time, flag, string, addToPreviousBriefs);
 }
 
-// Adds message with string and shows it instantly
-void CMessages::AddMessageJumpQWithString(const char* text, unsigned int time, unsigned short flag, char* string, char bPreviousBrief)
-{
-	((void (__cdecl *)(const char*, unsigned int, unsigned short, char*, char))FUNC_CMessages__AddMessageJumpQWithString)(text, time, flag, string, bPreviousBrief);
+void CMessages::AddMessageJumpQWithString(char* text, UInt32 time, UInt16 flag, char* string, Bool8 addToPreviousBriefs) {
+    plugin::Call<0x69E950, char*, UInt32, UInt16, char*, Bool8>(text, time, flag, string, addToPreviousBriefs);
 }
 
-// Removes small message with this text
-void CMessages::ClearThisPrint(const char* text)
-{
-	((void (__cdecl *)(const char*))FUNC_CMessages__ClearThisPrint)(text);
+void CMessages::ClearThisPrint(char* text) {
+    plugin::Call<0x69EA30, char*>(text);
 }
 
-// Removes big message with this text
-void CMessages::ClearThisBigPrint(const char* text)
-{
-	((void (__cdecl *)(const char*))FUNC_CMessages__ClearThisBigPrint)(text);
+void CMessages::ClearThisBigPrint(char* text) {
+    plugin::Call<0x69EBE0, char*>(text);
 }
 
-// Removes first big message in messages stack , see eMessageStyle
-void CMessages::ClearThisPrintBigNow(unsigned short style)
-{
-	((void (__cdecl *)(unsigned short))FUNC_CMessages__ClearThisPrintBigNow)(style);
+void CMessages::ClearThisBigPrintNow(UInt32 style) {
+    plugin::Call<0x69ED80, UInt32>(style);
 }
 
-// Initialises messages
-void CMessages::Init(bool flag)
-{
-	((void (__cdecl *)(bool))FUNC_CMessages__Init)(flag);
+void CMessages::ClearAllMessagesDisplayedByGame(Bool8 flag) {
+    plugin::Call<0x69EDC0, Bool8>(flag);
 }
 
-// Removes all displayed messages
-void CMessages::ClearAllMessagesDisplayedByGame()
-{
-	((void (__cdecl *)())FUNC_CMessages__ClearAllMessagesDisplayedByGame)();
+void CMessages::Init() {
+    plugin::Call<0x69EE00>();
 }
 
-// Processing messages. This is called from CWorld::Process
-void CMessages::Process()
-{
-	((void (__cdecl *)())FUNC_CMessages__Process)();
+void CMessages::Process() {
+    plugin::Call<0x69EE60>();
 }
 
-// Displays messages
-void CMessages::Display(bool flag)
-{
-	((void (__cdecl *)(bool))FUNC_CMessages__Display)(flag);
+void CMessages::Display(Bool8 flag) {
+    plugin::Call<0x69EFC0, Bool8>(flag);
 }
 
-// Adds message to queue
-void CMessages::AddMessage(const char* text, unsigned int time, unsigned short flag, bool bPreviousBrief)
-{
-	((void (__cdecl *)(const char*, unsigned int, unsigned short, bool))FUNC_CMessages__AddMessage)(text, time, flag, bPreviousBrief);
+void CMessages::AddMessage(char* text, UInt32 time, UInt16 flag, Bool8 addToPreviousBriefs) {
+    plugin::Call<0x69F0B0, char*, UInt32, UInt16, Bool8>(text, time, flag, addToPreviousBriefs);
 }
 
-// Adds message and shows it instantly
-void CMessages::AddMessageJumpQ(const char* text, unsigned int time, unsigned short flag, bool bPreviousBrief)
-{
-	((void (__cdecl *)(const char*, unsigned int, unsigned short, bool))FUNC_CMessages__AddMessageJumpQ)(text, time, flag, bPreviousBrief);
+void CMessages::AddMessageJumpQ(char* text, UInt32 time, UInt16 flag, Bool8 addToPreviousBriefs) {
+    plugin::Call<0x69F1E0, char*, UInt32, UInt16, Bool8>(text, time, flag, addToPreviousBriefs);
 }
 
-// Adds big message and shows it instantly , see eMessageStyle
-void CMessages::AddBigMessage(const char* text, unsigned int time, unsigned short style)
-{
-	((void (__cdecl *)(const char*, unsigned int, unsigned short))FUNC_CMessages__AddBigMessage)(text, time, style);
+void CMessages::AddBigMessage(char* text, UInt32 time, UInt16 style) {
+    plugin::Call<0x69F2B0, char*, UInt32, UInt16>(text, time, style);
 }
 
-// Adds big message to queue , see eMessageStyle
-void CMessages::AddBigMessageQ(const char* text, unsigned int time, unsigned short style)
-{
-	((void (__cdecl *)(const char*, unsigned int, unsigned short))FUNC_CMessages__AddBigMessageQ)(text, time, style);
+void CMessages::AddBigMessageQ(char* text, UInt32 time, UInt16 style) {
+    plugin::Call<0x69F370, char*, UInt32, UInt16>(text, time, style);
 }

@@ -18,7 +18,7 @@
     *   `m_nStatsScrollDir` renamed to `m_StatsScrollDirection`
     *   `m_fStatsScrollSpeed` renamed to `m_StatsScrollSpeed`
     *   `m_bPrefsUseVibration` renamed to `m_PrefsUseVibration`
-    *   `m_bPrefsShowHud` renamed to `m_PrefsShowHud`
+    *   `m_bPrefsShowHud` renamed to `m_PrefsDisplayHud`
     *   `m_nPrefsRadarMode` renamed to `m_PrefsRadarMode`
     *   `m_nTargetBlipIndex` renamed to `waypoint_blip`
     *   `n_nMenuSystemPanelId` renamed to `CurrentMenuSystem`
@@ -128,7 +128,7 @@
 
 *   **Structure: `CMenuManager` members added or split out of padding**
     *   `m_bStartUpFrontEndRequestedForPads`, `ScreenXOffset`, `ScreenYOffset` (were `field_A0[12]`)
-    *   `m_CurrentGallerySelected`, `m_CurrentMaxGalleryImages`, `m_CurrentMaxRealPhotos`, `m_CurrentSelectedRealPhoto`, `m_ReloadImageTime`, `m_nSelectedRow`
+    *   `CurrentGallerySelected`, `CurrentMaxGalleryImages`, `CurrentMaxRealPhotos`, `CurrentSelectedRealPhoto`, `ReloadImageTime`, `m_nSelectedRow`
 
 *   **Structure: `CMenuEntry` and `CMenuScreen`**
     *   `CMenuScreen::CMenuEntry` moved out of `CMenuScreen` to the global `CMenuEntry`
@@ -155,7 +155,7 @@
     *   `m_nHelpMessageState` renamed to `m_HelpMessageState`
     *   `m_nHelpMessageFadeTimer` renamed to `m_HelpMessageTimer`
     *   `m_nHelpMessageTimer` renamed to `m_HelpMessageQuick`
-    *   `m_bHelpMessageQuick` renamed to `m_bHelpMessageSound`
+    *   `m_bHelpMessageQuick` renamed to `HelpMessageSound`
     *   `m_pHelpMessageToPrint` renamed to `m_HelpMessageToPrint`
     *   `m_pLastHelpMessage` renamed to `m_LastHelpMessage`
     *   `m_pHelpMessage` renamed to `m_HelpMessage`
@@ -222,20 +222,20 @@
 	- **CMenuSystem**: removed `ActivateOneItem`; it was bound to 0x580750, which is `SwitchOffMenu`, so calling it switched the menu off. `Process` takes an `Int8`.
 	- **CControllerConfigManager** members follow the Android names (offsets unchanged): `field_0` -> `m_bJoyJustInitialised`, `m_prevPadState` -> `m_OldJoyState`, `m_currPadState` -> `m_NewJoyState`, `m_aszEventNames` -> `m_arrControllerActionName`, `field_B5C` -> `m_arrJoyButtonState`, `m_actions` -> `ConfigurationForAction`, `field_12D0[16]` -> `m_bStickL_X_Rgh_Lft_MovementBothDown[4]`, `m_bStickL_Up_Dwn_MovementBothDown[4]`, `m_bStickR_X_Rgh_Lft_MovementBothDown[4]`, `m_bStickR_Up_Dwn_MovementBothDown[4]`, `field_12E0` -> `MouseFoundInitSet`; `CControllerKey` is now `CControllerConfig` (`keyCode` -> `m_uiActionInitiator`, `priority` -> `m_uiSetOrder`).
 
-- III **CMenuManager** and VC **CMenuManager** renamed to the re3 / reVC names
-	- Members and statics follow the names in the reversed sources (re3 `Frontend.h`, reVC `Frontend.h`), shared types are used.
+- III **CMenuManager** and VC **CMenuManager** renamed (final names follow the SA Android symbols, see the first entry)
+	- Members and statics were first aligned to re3 and reVC `Frontend.h`; where SA has the same member the SA name is used, shared types are used.
 
 *   **III `CMenuManager`**
-    *   `m_nCurrentMenuPage` -> `m_nCurrScreen`, `m_nCurrentMenuEntry` -> `m_nCurrOption`, `m_nPreviousMenuEntry` -> `m_nOptionMouseHovering`, `m_nPreviousMenuPage` -> `m_nPrevScreen`, `m_nCurrentSaveSlot` -> `m_nCurrSaveSlot`
+    *   `m_nCurrentMenuPage` -> `CurrentScreen`, `m_nCurrentMenuEntry` -> `CurrentOption`, `m_nPreviousMenuEntry` -> `m_nOptionMouseHovering`, `m_nPreviousMenuPage` -> `PreviousScreen`, `m_nCurrentSaveSlot` -> `CurrentSaveSlot`
     *   `m_sSkin` -> `m_pSkinListHead`, `m_nCurrentExSize` -> `m_nTotalListRow`, `m_nCurrentExOption` -> `m_nSelectedListRow`, `m_nCurrentExLayer` -> `m_nCurrExLayer`, `m_nCurrentControlAction` -> `m_CurrCntrlAction`
     *   `field_456` -> `m_bStartWaitingForKeyBind`, `field_520`..`field_524` -> `m_bPressedPgUpOnList`, `m_bPressedPgDnOnList`, `m_bPressedUpOnList`, `m_bPressedDownOnList`, `m_bPressedScrollButton`, `field_530` -> `m_nSelectedContSetupColumn`, `field_534` -> `m_bKeyIsOK`
     *   statics: `m_bPrefsUseVibration`, `m_bDisplayControllerOnFoot`, `m_bPrefsUseWideScreen`, `m_nPrefsRadioStation`, `m_bPrefsVsync`, `m_bPrefsVsyncDisp`, `m_bPrefsFrameLimiter`, `m_bPrefsShowSubtitles`, `m_nPrefsSpeakers`, `m_nControlMethod`, `m_bPrefsDMA`, `m_nPrefsLanguage`, `m_nPrefsBrightness`, `m_fPrefsLOD`, `m_nPrefsMusicVolume`, `m_nPrefsSfxVolume`, `m_nPrefsSkinFile`, `m_nKeyPressedCode`, `m_bPrefsAllowNastyGame` lost their `b`/`n`/`f` Hungarian prefix and the `Prefs` part is now `m_Prefs...` (for example `m_PrefsVsync`, `m_ControlMethod`, `m_KeyPressedCode`)
 
 *   **VC `CMenuManager`**
     *   the same prefix removal for the `Prefs` members (`m_bPrefsUseVibration` -> `m_PrefsUseVibration`, `m_nPrefsBrightness` -> `m_PrefsBrightness`, ...), `m_nStatsScrollDir` -> `m_StatsScrollDirection`, `m_fStatsScrollSpeed` -> `m_StatsScrollSpeed`, `m_nControlMethod` -> `m_ControlMethod`, `m_nKeyPressedCode` -> `m_KeyPressedCode`
-    *   `m_nCurrentMenuPage` -> `m_nCurrScreen`, `m_nPreviousMenuPage` -> `m_nPrevScreen`, `m_nCurrentSaveSlot` -> `m_nCurrSaveSlot`, `m_nCurrentMenuEntry` -> `m_nCurrOption`
-    *   `m_bDrawRadarOrMap` -> `m_bMenuMapActive`, `m_bAllowNavigation` -> `m_AllowNavigation`, `m_bStreamingDone` -> `field_37`, `m_bSaveMenuActive` -> `m_bActivateSaveMenu`, `m_fMapZoom` -> `m_fMapSize`, `m_fMapBaseX` -> `m_fMapCenterX`, `m_fMapBaseY` -> `m_fMapCenterY`
-    *   `m_aMenuSprites` -> `m_aFrontEndSprites`, `m_nMenuFadeAlpha2` -> `m_firstStartCounter`, `m_nRadioIconsLeftPosition` -> `m_LeftMostRadioX`, `m_nScrollRadioOffset` -> `m_ScrollRadioBy`, `field_BC` -> `m_LastScreenSwitch`, `m_nPreviousAudioIndex` -> `m_lastWorking3DAudioProvider`, `m_bOnlySaveMenu` -> `m_OnlySaveMenu`
+    *   `m_nCurrentMenuPage` -> `CurrentScreen`, `m_nPreviousMenuPage` -> `PreviousScreen`, `m_nCurrentSaveSlot` -> `CurrentSaveSlot`, `m_nCurrentMenuEntry` -> `CurrentOption`
+    *   `m_bStreamingDone` -> `field_37`
+    *   `m_aMenuSprites` -> `FrontEndSprites`, `m_nMenuFadeAlpha2` -> `m_firstStartCounter`, `m_nRadioIconsLeftPosition` -> `m_LeftMostRadioX`, `m_nScrollRadioOffset` -> `m_ScrollRadioBy`, `field_BC` -> `m_LastScreenSwitch`, `m_nPreviousAudioIndex` -> `m_lastWorking3DAudioProvider`
     *   `m_bMenuChangeOngoing` -> `bMenuChangeOngoing`, `m_nMouseButtonJustClicked` -> `MouseButtonJustClicked`, `m_nJoyButtonJustClicked` -> `JoyButtonJustClicked`, `m_bDisplayComboButtonErrMsg` -> `DisplayComboButtonErrMsg`, `m_bNoEmptyBinding` -> `m_NoEmptyBinding`, `m_bShowEmptyBindingError` -> `m_ShowEmptyBindingError`, `m_nSelectedCtrlColumn` -> `m_nSelectedContSetupColumn`, `field_158` -> `m_bKeyIsOK`, `m_nPrefsSkinFile` -> `m_PrefsSkinFile`
 
 ## v.1005 from 2026-08-10

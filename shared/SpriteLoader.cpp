@@ -200,7 +200,7 @@ namespace plugin {
         CSprite2d sprite = {};
         auto s = spritesMap.find(name);
         if (s != spritesMap.end())
-            sprite.m_pTexture = s->second;
+            sprite.mpTexture = s->second;
         
         return sprite;
     }
@@ -210,7 +210,7 @@ namespace plugin {
 
         auto s = spritesMapIndex.find(id);
         if (s != spritesMapIndex.end())
-            sprite.m_pTexture = s->second;
+            sprite.mpTexture = s->second;
 
         return sprite;
     }

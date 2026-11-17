@@ -13,6 +13,12 @@
 #if defined(GTA3) || defined(GTAVC) || defined(GTASA) || defined(GTAIV)
 #include "CTxdStore.h"
 
+#ifdef GTASA
+#define SPRITE2D_TEXTURE mpTexture
+#else
+#define SPRITE2D_TEXTURE m_pTexture
+#endif
+
 namespace plugin {
     static int32_t NumSlots = 0;
     static int32_t Index = 0;
@@ -200,7 +206,7 @@ namespace plugin {
         CSprite2d sprite = {};
         auto s = spritesMap.find(name);
         if (s != spritesMap.end())
-            sprite.mpTexture = s->second;
+            sprite.SPRITE2D_TEXTURE = s->second;
         
         return sprite;
     }
@@ -210,7 +216,7 @@ namespace plugin {
 
         auto s = spritesMapIndex.find(id);
         if (s != spritesMapIndex.end())
-            sprite.mpTexture = s->second;
+            sprite.SPRITE2D_TEXTURE = s->second;
 
         return sprite;
     }

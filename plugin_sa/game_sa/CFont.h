@@ -24,13 +24,13 @@ VALIDATE_OFFSET(tFontData, m_spaceValue, 0xD0);
 VALIDATE_OFFSET(tFontData, m_unpropValue, 0xD1);
 VALIDATE_SIZE(tFontData, 0xD2);
 
-enum PLUGIN_API eFontAlignment : unsigned char {
+enum PLUGIN_API eFontAlignment : UInt8 {
     ALIGN_CENTER,
     ALIGN_LEFT,
     ALIGN_RIGHT
 };
 
-enum PLUGIN_API eFontStyle : unsigned char {
+enum PLUGIN_API eFontStyle : UInt8 {
     FONT_GOTHIC,
     FONT_SUBTITLES,
     FONT_MENU,
@@ -39,7 +39,7 @@ enum PLUGIN_API eFontStyle : unsigned char {
 
 class CFontRenderState {
 public:
-    int32_t id;
+    Int32 id;
     float x;
     float y;
     float ScaleX;
@@ -49,11 +49,11 @@ public:
     float Slope;
     float SlopeRefX;
     float SlopeRefY;
-    uint8_t Shadow;
-    uint8_t ExtraFont;
-    uint8_t Proportional;
-    int16_t Style;
-    int8_t EdgeAmount;
+    UInt8 Shadow;
+    UInt8 ExtraFont;
+    UInt8 Proportional;
+    Int16 Style;
+    Int8 EdgeAmount;
 };
 VALIDATE_OFFSET(CFontRenderState, id, 0x0);
 VALIDATE_OFFSET(CFontRenderState, x, 0x4);
@@ -72,103 +72,110 @@ VALIDATE_OFFSET(CFontRenderState, Style, 0x2C);
 VALIDATE_OFFSET(CFontRenderState, EdgeAmount, 0x2E);
 VALIDATE_SIZE(CFontRenderState, 0x30);
 
+struct PLUGIN_API CFontDetails {
+    CRGBA Color;
+    float ScaleX;
+    float ScaleY;
+    float Slope;
+    float SlopeRefX;
+    float SlopeRefY;
+    Bool8 Justify;
+    Bool8 Centre;
+    Bool8 RightJustify;
+    Bool8 Background;
+    Bool8 BackgroundOutline;
+    Bool8 Proportional;
+    Bool8 Shadow;
+    float AlphaFade;
+    CRGBA BGColor;
+    float WrapEnd;
+    float Centrex;
+    float RightJustifyWrap;
+    UInt8 ExtraFont;
+    UInt8 Style;
+    Int8 DropAmount;
+    CRGBA DropColor;
+    Int8 EdgeAmount;
+    Int8 EdgeSpace;
+};
+VALIDATE_OFFSET(CFontDetails, Color, 0x0);
+VALIDATE_OFFSET(CFontDetails, ScaleX, 0x4);
+VALIDATE_OFFSET(CFontDetails, ScaleY, 0x8);
+VALIDATE_OFFSET(CFontDetails, Slope, 0xC);
+VALIDATE_OFFSET(CFontDetails, SlopeRefX, 0x10);
+VALIDATE_OFFSET(CFontDetails, SlopeRefY, 0x14);
+VALIDATE_OFFSET(CFontDetails, Justify, 0x18);
+VALIDATE_OFFSET(CFontDetails, Centre, 0x19);
+VALIDATE_OFFSET(CFontDetails, RightJustify, 0x1A);
+VALIDATE_OFFSET(CFontDetails, Background, 0x1B);
+VALIDATE_OFFSET(CFontDetails, BackgroundOutline, 0x1C);
+VALIDATE_OFFSET(CFontDetails, Proportional, 0x1D);
+VALIDATE_OFFSET(CFontDetails, Shadow, 0x1E);
+VALIDATE_OFFSET(CFontDetails, AlphaFade, 0x20);
+VALIDATE_OFFSET(CFontDetails, BGColor, 0x24);
+VALIDATE_OFFSET(CFontDetails, WrapEnd, 0x28);
+VALIDATE_OFFSET(CFontDetails, Centrex, 0x2C);
+VALIDATE_OFFSET(CFontDetails, RightJustifyWrap, 0x30);
+VALIDATE_OFFSET(CFontDetails, ExtraFont, 0x34);
+VALIDATE_OFFSET(CFontDetails, Style, 0x35);
+VALIDATE_OFFSET(CFontDetails, DropAmount, 0x36);
+VALIDATE_OFFSET(CFontDetails, DropColor, 0x37);
+VALIDATE_OFFSET(CFontDetails, EdgeAmount, 0x3B);
+VALIDATE_OFFSET(CFontDetails, EdgeSpace, 0x3C);
+VALIDATE_SIZE(CFontDetails, 0x40);
+
 class PLUGIN_API CFont {
 public:
-    // static variables
-
-    // font textures array. Num of elements: MAX_FONT_SPRITES (2)
+    static tFontData *Size;
     static CSprite2d *Sprite;
-    // button textures array. Num of elements: MAX_FONT_BUTTON_SPRITES (15)
-    static CSprite2d *ButtonSprite;
-    static unsigned char& m_nExtraFontSymbolId;
-    static bool& m_bNewLine;
-    static CRGBA *m_Color;
-    static CVector2D *m_Scale;
-    static float& m_fSlant;
-    static CVector2D *m_fSlantRefPoint;
-    static bool& m_bFontJustify;
-    static bool& m_bFontCentreAlign;
-    static bool& m_bFontRightAlign;
-    static bool& m_bFontBackground;
-    static bool& m_bEnlargeBackgroundBox;
-    static bool& m_bFontPropOn;
-    static bool& m_bFontIsBlip;
-    static unsigned int m_dwFontAlpha;
-    static CRGBA *m_FontBackgroundColor;
-    static float& m_fWrapx;
-    static float& m_fFontCentreSize;
-    static float& m_fRightJustifyWrap;
-    static unsigned char& m_FontTextureId;
-    static unsigned char& m_FontStyle;
-    static unsigned char& m_nFontShadow;
-    static CRGBA *m_FontDropColor;
-    static unsigned char& m_nFontOutlineSize;
-    static unsigned char& m_nFontOutline;
-
+    static CSprite2d *PS2Sprite;
+    static UInt8& PS2Symbol;
+    static Bool8& NewLine;
+    static CFontDetails& Details;
     static CFontRenderState& RenderState;
 
     // static functions
 
-    // CFont initialisation
     static void Initialise();
-    // CFont closing
+    static void LoadFontValues();
     static void Shutdown();
-    // this adds a single character into rendering buffer
-    static void PrintChar(float x, float y, char character);
-    // get next ' ' character in a string
+    static void PrintChar(float x, float y, Int16 character);
     static char *GetNextSpace(char *string);
-    // tags processing
-    static char *ParseToken(char *text, CRGBA & color, bool isBlip, char *tag);
-    // text scaling
+    static char *ParseToken(char *text, CRGBA & color, Bool8 isBlip, char *tag);
+    static Int8 FindSubFontCharacter(UInt8 character, Int8 unknown);
+    static UInt8 character_code(UInt8 character);
     static void SetScale(float w, float h);
-    // text scaling depends on current language
-    static void SetScaleForCurrentlanguage(float w, float h);
-    // set text rotation point
+    static void SetScaleLang(float w, float h);
     static void SetSlantRefPoint(float x, float y);
-    // set text rotation angle
     static void SetSlant(float value);
-    // set text color
     static void SetColor(CRGBA color);
-    // set text style
-    static void SetFontStyle(short style);
-    // set line width at right
+    static void SetFontStyle(UInt8 style);
     static void SetWrapx(float value);
-    // set line width at center
     static void SetCentreSize(float value);
     static void SetRightJustifyWrap(float value);
-    // like a 'global' font alpha, multiplied with each text alpha (from SetColor)
     static void SetAlphaFade(float alpha);
-    // drop color is used for text shadow and text outline
     static void SetDropColor(CRGBA color);
-    // set shadow size
-    static void SetDropShadowPosition(short value);
-    // set outline size
-    static void SetEdge(short value);
-    // toggles character proportions in text
+    static void SetDropShadowPosition(Int8 value);
+    static void SetEdge(Int8 value);
 #ifdef SetProp
 #undef SetProp
 #endif
-    static void SetProportional(bool on);
-    // setups text background
-    static void SetBackground(bool enable, bool includeWrap);
-    // sets background color
+    static void SetProportional(Bool8 on);
+    static void SetBackground(Bool8 enable, Bool8 includeWrap);
     static void SetBackgroundColor(CRGBA color);
-    static void SetJustify(bool on);
+    static void SetJustify(Bool8 on);
     static void SetOrientation(eFontAlignment alignment);
-    // need to call this each frame
+    static UInt8 RemapCharacterWithoutGraphic(UInt8 character);
+    static float GetCharacterSize(UInt16 character);
     static void InitPerFrame();
-    // draw text we have in buffer
     static void RenderFontBuffer();
-    static float GetStringWidth(const char *string, bool spaces, bool scriptValues = false);
-    // same as RenderFontBuffer()
+    static float GetStringWidth(const char *string, Bool8 spaces, Bool8 scriptValues = false);
     static void DrawFonts();
-    static short ProcessCurrentString(bool print, float x, float y, const char *text);
-    static short GetNumberLines(float x, float y, const char *text);
-    static short ProcessStringToDisplay(float x, float y, const char *text);
+    static Int16 ProcessCurrentString(Bool8 print, float x, float y, const char *text);
+    static Int16 GetNumberLines(float x, float y, const char *text);
+    static Int16 ProcessStringToDisplay(float x, float y, const char *text);
     static void GetTextRect(CRect *rect, float x, float y, const char *text);
     static void PrintString(float x, float y, const char *text);
     static void PrintStringFromBottom(float x, float y, const char *text);
 };
 VALIDATE_SIZE(CFont, 0x1);
-
-extern tFontData *gFontData;

@@ -190,6 +190,23 @@
     *   `LoadMissionTable` renamed to `LoadMissionText`, `LoadMpack` to `LoadMissionPackText`, `getMissionTableName` to `GetNameOfLoadedMissionText`
     *   `Load` now takes a `UInt8` flag
 
+- SA **CFont** refactor
+	- Names follow the Android debug symbols: the per-text state statics (`m_Color`, `m_Scale`, `m_fSlant`, ... `m_nFontOutline`) are now one **CFontDetails** `CFont::Details` (same addresses, 0xC71A60 .. 0xC71AA0, size 0x40).
+	- `m_dwFontAlpha` was a copy of the value instead of a reference; it is now `Details.AlphaFade` (a float).
+
+*   **Statics: `CFont`**
+    *   `ButtonSprite` renamed to `PS2Sprite`, `m_nExtraFontSymbolId` to `PS2Symbol`, `m_bNewLine` to `NewLine`; `gFontData` is now `CFont::Size`
+    *   `m_Color` -> `Details.Color`, `m_Scale` -> `Details.ScaleX/ScaleY`, `m_fSlant` -> `Details.Slope`, `m_fSlantRefPoint` -> `Details.SlopeRefX/SlopeRefY`
+    *   `m_bFontJustify` -> `Details.Justify`, `m_bFontCentreAlign` -> `Details.Centre`, `m_bFontRightAlign` -> `Details.RightJustify`, `m_bFontBackground` -> `Details.Background`, `m_bEnlargeBackgroundBox` -> `Details.BackgroundOutline`, `m_bFontPropOn` -> `Details.Proportional`, `m_bFontIsBlip` -> `Details.Shadow`
+    *   `m_dwFontAlpha` -> `Details.AlphaFade`, `m_FontBackgroundColor` -> `Details.BGColor`, `m_fWrapx` -> `Details.WrapEnd`, `m_fFontCentreSize` -> `Details.Centrex`, `m_fRightJustifyWrap` -> `Details.RightJustifyWrap`
+    *   `m_FontTextureId` -> `Details.ExtraFont`, `m_FontStyle` -> `Details.Style`, `m_nFontShadow` -> `Details.DropAmount`, `m_FontDropColor` -> `Details.DropColor`, `m_nFontOutlineSize` -> `Details.EdgeAmount`, `m_nFontOutline` -> `Details.EdgeSpace`
+    *   `ExtraFont` is at 0x34 and `Style` at 0x35 in the PC exe (`SetFontStyle` writes the texture index first), the opposite order of the Android struct
+
+*   **Functions: `CFont`**
+    *   `SetScaleForCurrentlanguage` renamed to `SetScaleLang`
+    *   `SetFontStyle`, `SetDropShadowPosition` and `SetEdge` take `UInt8`/`Int8`; flag parameters are `Bool8`; `PrintChar` takes an `Int16`
+    *   added `LoadFontValues`, `FindSubFontCharacter`, `character_code`, `RemapCharacterWithoutGraphic`, `GetCharacterSize`
+
 ## v.1005 from 2026-08-10
 
 - CAERadioTrackManager refector

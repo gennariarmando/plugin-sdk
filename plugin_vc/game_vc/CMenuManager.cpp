@@ -10,17 +10,17 @@
 CMenuManager& FrontEndMenuManager = *(CMenuManager *)0x869630;
 CMenuScreen* aScreens = (CMenuScreen*)0x6D8B70;
 
-void CMenuManager::MessageScreen(const char* pText, bool bFullscreen) {
-    plugin::CallMethod<0x498943, CMenuManager*, const char*, bool>(this, pText, bFullscreen);
+void CMenuManager::MessageScreen(const char* pText, Bool8 bFullscreen) {
+    plugin::CallMethod<0x498943, CMenuManager*, const char*, Bool8>(this, pText, bFullscreen);
 }
 
-int CMenuManager::FadeIn(int alpha) {
+Int32 CMenuManager::FadeIn(Int32 alpha) {
     return std::min(m_nMenuFadeAlpha, alpha);
 }
 
-bool CMenuManager::CheckHover(int x1, int x2, int y1, int y2) {
-    bool x = m_nMousePosX > x1 && m_nMousePosX < x2;
-    bool y = m_nMousePosY > y1 && m_nMousePosY < y2;
+Bool8 CMenuManager::CheckHover(Int32 x1, Int32 x2, Int32 y1, Int32 y2) {
+    Bool8 x = m_nMousePosX > x1 && m_nMousePosX < x2;
+    Bool8 y = m_nMousePosY > y1 && m_nMousePosY < y2;
     return x && y;
 }
 
@@ -28,8 +28,8 @@ void CMenuManager::DisplayHelperText(const char* text) {
     plugin::CallMethod<0x48F429, CMenuManager*>(this, text);
 }
 
-void CMenuManager::SwitchToNewScreen(int screen) {
-    plugin::CallMethod<0x4983EF, CMenuManager*, int>(this, screen);
+void CMenuManager::SwitchToNewScreen(Int32 screen) {
+    plugin::CallMethod<0x4983EF, CMenuManager*, Int32>(this, screen);
 }
 
 void CMenuManager::RequestFrontEndShutDown() {
@@ -52,7 +52,7 @@ void CMenuManager::ChangeRadioStation(char value) {
     plugin::CallMethod<0x4982D3, CMenuManager*>(this, value);
 }
 
-void CMenuManager::Draw(int unk) {
+void CMenuManager::Draw(Int32 unk) {
     plugin::CallMethod<0x49DF40, CMenuManager*>(this, unk);
 }
 

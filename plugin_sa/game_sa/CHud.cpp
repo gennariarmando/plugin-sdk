@@ -7,71 +7,71 @@
 #include "CHud.h"
 
 char (*CHud::m_BigMessage)[128] = (char (*)[128])0xBAACC0;
-bool &CHud::bScriptDontDisplayAreaName = *(bool *)0xBAA3F8;
-bool &CHud::bScriptDontDisplayVehicleName = *(bool *)0xBAA3F9;
-bool &CHud::bScriptForceDisplayWithCounters = *(bool *)0xBAA3FA;
-bool &CHud::bScriptDontDisplayRadar = *(bool *)0xBAA3FB;
-int &CHud::m_LastBreathTime = *(int *)0xBAA3FC;
-bool &CHud::bDrawClock = *(bool *)0xBAA400;
-int &CHud::m_WeaponState = *(int *)0xBAA404;
-int &CHud::m_WeaponFadeTimer = *(int *)0xBAA408;
-int &CHud::m_WeaponTimer = *(int *)0xBAA40C;
-int &CHud::m_LastWeapon = *(int *)0xBAA410;
-int &CHud::m_WantedState = *(int *)0xBAA414;
-int &CHud::m_WantedFadeTimer = *(int *)0xBAA418;
-int &CHud::m_WantedTimer = *(int *)0xBAA41C;
-int &CHud::m_LastWanted = *(int *)0xBAA420;
-int &CHud::m_DisplayScoreState = *(int *)0xBAA424;
-int &CHud::m_DisplayScoreFadeTimer = *(int *)0xBAA428;
-int &CHud::m_DisplayScoreTimer = *(int *)0xBAA42C;
-int &CHud::m_LastDisplayScore = *(int *)0xBAA430;
-int &CHud::m_EnergyLostState = *(int *)0xBAA434;
-int &CHud::m_EnergyLostFadeTimer = *(int *)0xBAA438;
-int &CHud::m_EnergyLostTimer = *(int *)0xBAA43C;
-int &CHud::m_LastTimeEnergyLost = *(int *)0xBAA440;
+Bool8 &CHud::bScriptDontDisplayAreaName = *(Bool8 *)0xBAA3F8;
+Bool8 &CHud::bScriptDontDisplayVehicleName = *(Bool8 *)0xBAA3F9;
+Bool8 &CHud::bScriptForceDisplayWithCounters = *(Bool8 *)0xBAA3FA;
+Bool8 &CHud::bScriptDontDisplayRadar = *(Bool8 *)0xBAA3FB;
+Int32 &CHud::m_LastBreathTime = *(Int32 *)0xBAA3FC;
+Bool8 &CHud::bDrawClock = *(Bool8 *)0xBAA400;
+Int32 &CHud::m_WeaponState = *(Int32 *)0xBAA404;
+Int32 &CHud::m_WeaponFadeTimer = *(Int32 *)0xBAA408;
+Int32 &CHud::m_WeaponTimer = *(Int32 *)0xBAA40C;
+Int32 &CHud::m_LastWeapon = *(Int32 *)0xBAA410;
+Int32 &CHud::m_WantedState = *(Int32 *)0xBAA414;
+Int32 &CHud::m_WantedFadeTimer = *(Int32 *)0xBAA418;
+Int32 &CHud::m_WantedTimer = *(Int32 *)0xBAA41C;
+Int32 &CHud::m_LastWanted = *(Int32 *)0xBAA420;
+Int32 &CHud::m_DisplayScoreState = *(Int32 *)0xBAA424;
+Int32 &CHud::m_DisplayScoreFadeTimer = *(Int32 *)0xBAA428;
+Int32 &CHud::m_DisplayScoreTimer = *(Int32 *)0xBAA42C;
+Int32 &CHud::m_LastDisplayScore = *(Int32 *)0xBAA430;
+Int32 &CHud::m_EnergyLostState = *(Int32 *)0xBAA434;
+Int32 &CHud::m_EnergyLostFadeTimer = *(Int32 *)0xBAA438;
+Int32 &CHud::m_EnergyLostTimer = *(Int32 *)0xBAA43C;
+Int32 &CHud::m_LastTimeEnergyLost = *(Int32 *)0xBAA440;
 char *&CHud::m_pVehicleNameToPrint = *(char **)0xBAA444;
-int &CHud::m_VehicleState = *(int *)0xBAA448;
-int &CHud::m_VehicleFadeTimer = *(int *)0xBAA44C;
-int &CHud::m_VehicleNameTimer = *(int *)0xBAA450;
+Int32 &CHud::m_VehicleState = *(Int32 *)0xBAA448;
+Int32 &CHud::m_VehicleFadeTimer = *(Int32 *)0xBAA44C;
+Int32 &CHud::m_VehicleNameTimer = *(Int32 *)0xBAA450;
 char *&CHud::m_pLastVehicleName = *(char **)0xBAA454;
 char *&CHud::m_pVehicleName = *(char **)0xBAA458;
-bool &CHud::m_bDraw3dMarkers = *(bool *)0xBAA45C;
-bool &CHud::m_Wants_To_Draw_Hud = *(bool *)0xBAA45D;
+Bool8 &CHud::m_Wants_To_Draw_3dMarkers = *(Bool8 *)0xBAA45C;
+Bool8 &CHud::m_Wants_To_Draw_Hud = *(Bool8 *)0xBAA45D;
 float &CHud::m_fHelpMessageTime = *(float *)0xBAA460;
 float &CHud::m_fHelpMessageBoxWidth = *(float *)0x8D0934;
-bool &CHud::m_bHelpMessagePermanent = *(bool *)0xBAA464;
+Bool8 &CHud::m_bHelpMessagePermanent = *(Bool8 *)0xBAA464;
 float &CHud::m_fHelpMessageStatUpdateValue = *(float *)0xBAA468;
-unsigned short &CHud::m_nHelpMessageMaxStatValue = *(unsigned short *)0xBAA46C;
-unsigned short &CHud::m_nHelpMessageStatId = *(unsigned short *)0xBAA470;
-bool &CHud::m_bHelpMessageQuick = *(bool *)0xBAA472;
-int &CHud::m_nHelpMessageState = *(int *)0xBAA474;
-int &CHud::m_nHelpMessageFadeTimer = *(int *)0xBAA478;
-int &CHud::m_nHelpMessageTimer = *(int *)0xBAA47C;
-char *CHud::m_pHelpMessageToPrint = (char *)0xBAA480;
-char *CHud::m_pLastHelpMessage = (char *)0xBAA610;
-char *CHud::m_pHelpMessage = (char *)0xBAA7A0;
-int &CHud::m_ZoneState = *(int *)0xBAA930;
-int &CHud::m_ZoneFadeTimer = *(int *)0xBAA934;
-int &CHud::m_ZoneNameTimer = *(int *)0xBAA938;
+UInt16 &CHud::m_nHelpMessageMaxStatValue = *(UInt16 *)0xBAA46C;
+UInt16 &CHud::m_nHelpMessageStatId = *(UInt16 *)0xBAA470;
+Bool8 &CHud::m_bHelpMessageSound = *(Bool8 *)0xBAA472;
+Int32 &CHud::m_HelpMessageState = *(Int32 *)0xBAA474;
+Int32 &CHud::m_HelpMessageTimer = *(Int32 *)0xBAA478;
+Int32 &CHud::m_HelpMessageQuick = *(Int32 *)0xBAA47C;
+char *CHud::m_HelpMessageToPrint = (char *)0xBAA480;
+char *CHud::m_LastHelpMessage = (char *)0xBAA610;
+char *CHud::m_HelpMessage = (char *)0xBAA7A0;
+Int32 &CHud::m_ZoneState = *(Int32 *)0xBAA930;
+Int32 &CHud::m_ZoneFadeTimer = *(Int32 *)0xBAA934;
+Int32 &CHud::m_ZoneNameTimer = *(Int32 *)0xBAA938;
 char *CHud::m_Message = (char *)0xBAB040;
 char *&CHud::m_ZoneToPrint = *(char **)0xBAB1D0;
 char *&CHud::m_pLastZoneName = *(char **)0xBAB1D4;
 char *&CHud::m_pZoneName = *(char **)0xBAB1D8;
-short &CHud::m_ItemToFlash = *(short *)0xBAB1DC;
-bool &CHud::bDrawingVitalStats = *(bool *)0xBAB1DE;
+Int16 &CHud::m_ItemToFlash = *(Int16 *)0xBAB1DC;
+Bool8 &CHud::bDrawingVitalStats = *(Bool8 *)0xBAB1DE;
 CSprite2d *CHud::Sprites = (CSprite2d *)0xBAB1FC;
-short &TimerMainCounterHideState = *(short *)0xBAA388;
-bool &TimerMainCounterWasDisplayed = *(bool *)0xBAA38A;
-short *TimerCounterHideState = (short *)0xBAA38C;
-short *TimerCounterWasDisplayed = (short *)0xBAA394;
-int &OddJob2OffTimer = *(int *)0xBAA398;
+Int16 &TimerMainCounterHideState = *(Int16 *)0xBAA388;
+Bool8 &TimerMainCounterWasDisplayed = *(Bool8 *)0xBAA38A;
+UInt16 *TimerCounterHideState = (UInt16 *)0xBAA38C;
+Bool8 *TimerCounterWasDisplayed = (Bool8 *)0xBAA394;
+Int32 &OddJob2OffTimer = *(Int32 *)0xBAA398;
 float &OddJob2XOffset = *(float *)0xBAA39C;
-int &OddJob2Timer = *(int *)0xBAA3A0;
+Int32 &OddJob2Timer = *(Int32 *)0xBAA3A0;
 float *BigMessageAlpha = (float *)0xBAA3A4;
 float *BigMessageInUse = (float *)0xBAA3C0;
 float *BigMessageX = (float *)0xBAA3DC;
 char *LastBigMessage = (char *)0xBAABC0;
-unsigned short &OddJob2On = *(unsigned short *)0xBAB1E0;
+UInt16 &OddJob2On = *(UInt16 *)0xBAB1E0;
 float &PagerXOffset = *(float *)0x8D0938;
 
 // Converted from cdecl void CHud::Draw(void) 0x58FAE0
@@ -99,9 +99,9 @@ void CHud::DrawCrossHairs() {
     plugin::Call<0x58E020>();
 }
 
-// Converted from cdecl float CHud::DrawFadeState(DRAW_FADE_STATE fadeState,int) 0x58D580
-float CHud::DrawFadeState(DRAW_FADE_STATE fadeState, int arg1) {
-    return plugin::CallAndReturn<float, 0x58D580, DRAW_FADE_STATE, int>(fadeState, arg1);
+// Converted from cdecl float CHud::DrawFadeState(DRAW_FADE_STATE fadeState,Int32) 0x58D580
+float CHud::DrawFadeState(DRAW_FADE_STATE fadeState, Int32 arg1) {
+    return plugin::CallAndReturn<float, 0x58D580, DRAW_FADE_STATE, Int32>(fadeState, arg1);
 }
 
 // Converted from cdecl void CHud::DrawHelpText(void) 0x58B6E0
@@ -120,8 +120,8 @@ void CHud::DrawMissionTitle() {
 }
 
 // Converted from cdecl void CHud::DrawOddJobMessage(uchar priority) 0x58CC80
-void CHud::DrawOddJobMessage(unsigned char priority) {
-    plugin::Call<0x58CC80, unsigned char>(priority);
+void CHud::DrawOddJobMessage(UInt8 priority) {
+    plugin::Call<0x58CC80, UInt8>(priority);
 }
 
 // Converted from cdecl void CHud::DrawRadar(void) 0x58A330
@@ -130,8 +130,8 @@ void CHud::DrawRadar() {
 }
 
 // Converted from cdecl void CHud::DrawScriptText(uchar priority) 0x58C080
-void CHud::DrawScriptText(unsigned char priority) {
-    plugin::Call<0x58C080, unsigned char>(priority);
+void CHud::DrawScriptText(UInt8 priority) {
+    plugin::Call<0x58C080, UInt8>(priority);
 }
 
 // Converted from cdecl void CHud::DrawSubtitles(void) 0x58C250
@@ -155,17 +155,17 @@ void CHud::DrawVitalStats() {
 }
 
 // Converted from cdecl void CHud::GetRidOfAllHudMessages(uchar) 0x588A50
-void CHud::GetRidOfAllHudMessages(unsigned char arg0) {
-    plugin::Call<0x588A50, unsigned char>(arg0);
+void CHud::GetRidOfAllHudMessages(UInt8 arg0) {
+    plugin::Call<0x588A50, UInt8>(arg0);
 }
 
 // Converted from cdecl float CHud::GetYPosBasedOnHealth(uchar playerId,float pos,signed char offset) 0x588B60
-float CHud::GetYPosBasedOnHealth(unsigned char playerId, float pos, char offset) {
-    return plugin::CallAndReturn<float, 0x588B60, unsigned char, float, signed>(playerId, pos, offset);
+float CHud::GetYPosBasedOnHealth(UInt8 playerId, float pos, Int8 offset) {
+    return plugin::CallAndReturn<float, 0x588B60, UInt8, float, Int8>(playerId, pos, offset);
 }
 
-bool CHud::HelpMessageDisplayed() {
-    return plugin::CallAndReturn<bool, 0x588B50>();
+Bool8 CHud::HelpMessageDisplayed() {
+    return plugin::CallAndReturn<Bool8, 0x588B50>();
 }
 
 // Converted from cdecl void CHud::Initialise(void) 0x5BA850
@@ -184,22 +184,22 @@ void CHud::ResetWastedText() {
 }
 
 // Converted from cdecl void CHud::SetBigMessage(char *text,ushort style) 0x588FC0
-void CHud::SetBigMessage(char* text, unsigned short style) {
-    plugin::Call<0x588FC0, char*, unsigned short>(text, style);
+void CHud::SetBigMessage(char* text, UInt16 style) {
+    plugin::Call<0x588FC0, char*, UInt16>(text, style);
 }
 
-// Converted from cdecl void CHud::SetHelpMessage(char const*text,bool quickMessage,bool permanent,bool addToBrief) 0x588BE0
-void CHud::SetHelpMessage(char const* text, bool quickMessage, bool permanent, bool addToBrief) {
-    plugin::Call<0x588BE0, char const*, bool, bool, bool>(text, quickMessage, permanent, addToBrief);
+// Converted from cdecl void CHud::SetHelpMessage(char const*text,Bool8 quickMessage,Bool8 permanent,Bool8 addToBrief) 0x588BE0
+void CHud::SetHelpMessage(const char* text, Bool8 quickMessage, Bool8 permanent, Bool8 addToBrief) {
+    plugin::Call<0x588BE0, const char*, Bool8, Bool8, Bool8>(text, quickMessage, permanent, addToBrief);
 }
 
 // Converted from cdecl void CHud::SetHelpMessageStatUpdate(uchar state,ushort statId,float diff,float max) 0x588D40
-void CHud::SetHelpMessageStatUpdate(unsigned char state, unsigned short statId, float diff, float max) {
-    plugin::Call<0x588D40, unsigned char, unsigned short, float, float>(state, statId, diff, max);
+void CHud::SetHelpMessageStatUpdate(UInt8 state, UInt16 statId, float diff, float max) {
+    plugin::Call<0x588D40, UInt8, UInt16, float, float>(state, statId, diff, max);
 }
 
-void CHud::SetHelpMessageWithNumber(char const* text, int number, bool quickMessage, bool permanent) {
-    plugin::Call<0x588E30, char const*, int, bool, bool>(text, number, quickMessage, permanent);
+void CHud::SetHelpMessageWithNumber(const char* text, Int32 number, Bool8 quickMessage, Bool8 permanent) {
+    plugin::Call<0x588E30, const char*, Int32, Bool8, Bool8>(text, number, quickMessage, permanent);
 }
 
 // Converted from cdecl void CHud::SetMessage(char *text) 0x588F60
@@ -213,8 +213,8 @@ void CHud::SetVehicleName(char* name) {
 }
 
 // Converted from cdecl void CHud::SetZoneName(char *name,uchar displayState) 0x588BB0
-void CHud::SetZoneName(char* name, unsigned char displayState) {
-    plugin::Call<0x588BB0, char*, unsigned char>(name, displayState);
+void CHud::SetZoneName(char* name, UInt8 displayState) {
+    plugin::Call<0x588BB0, char*, UInt8>(name, displayState);
 }
 
 // Converted from cdecl void CHud::Shutdown(void) 0x588850
@@ -222,9 +222,9 @@ void CHud::Shutdown() {
     plugin::Call<0x588850>();
 }
 
-// Converted from cdecl void CHud::DrawAmmo(CPed *ped, int x, int y, float alpha) 0x5893B0
-void CHud::DrawAmmo(CPed* ped, int x, int y, float alpha) {
-    plugin::Call<0x5893B0, CPed*, int, int, float>(ped, x, y, alpha);
+// Converted from cdecl void CHud::DrawAmmo(CPed *ped, Int32 x, Int32 y, float alpha) 0x5893B0
+void CHud::DrawAmmo(CPed* ped, Int32 x, Int32 y, float alpha) {
+    plugin::Call<0x5893B0, CPed*, Int32, Int32, float>(ped, x, y, alpha);
 }
 
 // Converted from cdecl void CHud::DrawPlayerInfo(void) 0x58EAF0
@@ -242,22 +242,22 @@ void CHud::DrawWanted() {
     plugin::Call<0x58D9A0>();
 }
 
-// Converted from cdecl void CHud::DrawWeaponIcon(CPed *ped, int x, int y, float alpha) 0x58D7D0
-void CHud::DrawWeaponIcon(CPed* ped, int x, int y, float alpha) {
-    plugin::Call<0x58D7D0, CPed*, int, int, float>(ped, x, y, alpha);
+// Converted from cdecl void CHud::DrawWeaponIcon(CPed *ped, Int32 x, Int32 y, float alpha) 0x58D7D0
+void CHud::DrawWeaponIcon(CPed* ped, Int32 x, Int32 y, float alpha) {
+    plugin::Call<0x58D7D0, CPed*, Int32, Int32, float>(ped, x, y, alpha);
 }
 
-// Converted from cdecl void CHud::RenderArmorBar(int playerId, int x, int y) 0x5890A0
-void CHud::RenderArmorBar(int playerId, int x, int y) {
-    plugin::Call<0x5890A0, int, int, int>(playerId, x, y);
+// Converted from cdecl void CHud::RenderArmorBar(Int32 playerId, Int32 x, Int32 y) 0x5890A0
+void CHud::RenderArmorBar(Int32 playerId, Int32 x, Int32 y) {
+    plugin::Call<0x5890A0, Int32, Int32, Int32>(playerId, x, y);
 }
 
-// Converted from cdecl void CHud::RenderBreathBar(int playerId, int x, int y) 0x589190
-void CHud::RenderBreathBar(int playerId, int x, int y) {
-    plugin::Call<0x589190, int, int, int>(playerId, x, y);
+// Converted from cdecl void CHud::RenderBreathBar(Int32 playerId, Int32 x, Int32 y) 0x589190
+void CHud::RenderBreathBar(Int32 playerId, Int32 x, Int32 y) {
+    plugin::Call<0x589190, Int32, Int32, Int32>(playerId, x, y);
 }
 
-// Converted from cdecl void CHud::RenderHealthBar(int playerId, int x, int y) 0x589270
-void CHud::RenderHealthBar(int playerId, int x, int y) {
-    plugin::Call<0x589270, int, int, int>(playerId, x, y);
+// Converted from cdecl void CHud::RenderHealthBar(Int32 playerId, Int32 x, Int32 y) 0x589270
+void CHud::RenderHealthBar(Int32 playerId, Int32 x, Int32 y) {
+    plugin::Call<0x589270, Int32, Int32, Int32>(playerId, x, y);
 }

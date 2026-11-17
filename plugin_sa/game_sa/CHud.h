@@ -33,59 +33,68 @@ class CPed;
 
 class PLUGIN_API CHud {
 public:
+    enum {
+        ZONE_OFF,
+        ZONE_ON,
+        ZONE_FADEIN,
+        ZONE_FADEOUT,
+        ZONE_FADEOUT_NEW_WAITING,
+        ZONE_FORCE_ON
+    };
+
     static char(*m_BigMessage)[128]; // static char m_BigMessage[7][128]
-    static bool &bScriptDontDisplayAreaName;
-    static bool &bScriptDontDisplayVehicleName;
-    static bool &bScriptForceDisplayWithCounters;
-    static bool &bScriptDontDisplayRadar;
-    static int &m_LastBreathTime;
-    static bool &bDrawClock;
-    static int &m_WeaponState;
-    static int &m_WeaponFadeTimer;
-    static int &m_WeaponTimer;
-    static int &m_LastWeapon;
-    static int &m_WantedState;
-    static int &m_WantedFadeTimer;
-    static int &m_WantedTimer;
-    static int &m_LastWanted;
-    static int &m_DisplayScoreState;
-    static int &m_DisplayScoreFadeTimer;
-    static int &m_DisplayScoreTimer;
-    static int &m_LastDisplayScore;
-    static int &m_EnergyLostState;
-    static int &m_EnergyLostFadeTimer;
-    static int &m_EnergyLostTimer;
-    static int &m_LastTimeEnergyLost;
+    static Bool8 &bScriptDontDisplayAreaName;
+    static Bool8 &bScriptDontDisplayVehicleName;
+    static Bool8 &bScriptForceDisplayWithCounters;
+    static Bool8 &bScriptDontDisplayRadar;
+    static Int32 &m_LastBreathTime;
+    static Bool8 &bDrawClock;
+    static Int32 &m_WeaponState;
+    static Int32 &m_WeaponFadeTimer;
+    static Int32 &m_WeaponTimer;
+    static Int32 &m_LastWeapon;
+    static Int32 &m_WantedState;
+    static Int32 &m_WantedFadeTimer;
+    static Int32 &m_WantedTimer;
+    static Int32 &m_LastWanted;
+    static Int32 &m_DisplayScoreState;
+    static Int32 &m_DisplayScoreFadeTimer;
+    static Int32 &m_DisplayScoreTimer;
+    static Int32 &m_LastDisplayScore;
+    static Int32 &m_EnergyLostState;
+    static Int32 &m_EnergyLostFadeTimer;
+    static Int32 &m_EnergyLostTimer;
+    static Int32 &m_LastTimeEnergyLost;
     static char *&m_pVehicleNameToPrint;
-    static int &m_VehicleState;
-    static int &m_VehicleFadeTimer;
-    static int &m_VehicleNameTimer;
+    static Int32 &m_VehicleState;
+    static Int32 &m_VehicleFadeTimer;
+    static Int32 &m_VehicleNameTimer;
     static char *&m_pLastVehicleName;
     static char *&m_pVehicleName;
-    static bool &m_bDraw3dMarkers;
-    static bool &m_Wants_To_Draw_Hud;
+    static Bool8 &m_Wants_To_Draw_3dMarkers;
+    static Bool8 &m_Wants_To_Draw_Hud;
     static float &m_fHelpMessageTime; // in seconds
     static float &m_fHelpMessageBoxWidth; // default 200.0
-    static bool &m_bHelpMessagePermanent;
+    static Bool8 &m_bHelpMessagePermanent;
     static float &m_fHelpMessageStatUpdateValue;
-    static unsigned short &m_nHelpMessageMaxStatValue;
-    static unsigned short &m_nHelpMessageStatId;
-    static bool &m_bHelpMessageQuick;
-    static int &m_nHelpMessageState;
-    static int &m_nHelpMessageFadeTimer;
-    static int &m_nHelpMessageTimer;
-    static char *m_pHelpMessageToPrint; // static char m_pHelpMessageToPrint[400]
-    static char *m_pLastHelpMessage; // static char m_pLastHelpMessage[400]
-    static char *m_pHelpMessage; // static char m_pHelpMessage[400]
-    static int &m_ZoneState;
-    static int &m_ZoneFadeTimer;
-    static int &m_ZoneNameTimer;
+    static UInt16 &m_nHelpMessageMaxStatValue;
+    static UInt16 &m_nHelpMessageStatId;
+    static Bool8 &m_bHelpMessageSound;
+    static Int32 &m_HelpMessageState;
+    static Int32 &m_HelpMessageTimer;
+    static Int32 &m_HelpMessageQuick;
+    static char *m_HelpMessageToPrint; // static char m_HelpMessageToPrint[400]
+    static char *m_LastHelpMessage; // static char m_LastHelpMessage[400]
+    static char *m_HelpMessage; // static char m_HelpMessage[400]
+    static Int32 &m_ZoneState;
+    static Int32 &m_ZoneFadeTimer;
+    static Int32 &m_ZoneNameTimer;
     static char *m_Message; // static char m_Message[400]
     static char *&m_ZoneToPrint;
     static char *&m_pLastZoneName;
     static char *&m_pZoneName;
-    static short &m_ItemToFlash; // -1 - no item
-    static bool &bDrawingVitalStats;
+    static Int16 &m_ItemToFlash; // -1 - no item
+    static Bool8 &bDrawingVitalStats;
     static CSprite2d *Sprites; // static CSprite2d Sprites[6]
 
     static void Draw(); // called each frame from Render2dStuff()
@@ -93,52 +102,52 @@ public:
     static void DrawAreaName();
     static void DrawBustedWastedMessage();
     static void DrawCrossHairs();
-    static float DrawFadeState(DRAW_FADE_STATE fadeState, int arg1);
+    static float DrawFadeState(DRAW_FADE_STATE fadeState, Int32 arg1);
     static void DrawHelpText();
     static void DrawMissionTimers();
     static void DrawMissionTitle();
-    static void DrawOddJobMessage(unsigned char priority);
+    static void DrawOddJobMessage(UInt8 priority);
     static void DrawRadar();
-    static void DrawScriptText(unsigned char priority);
+    static void DrawScriptText(UInt8 priority);
     static void DrawSubtitles();
     static void DrawSuccessFailedMessage();
     static void DrawVehicleName();
     static void DrawVitalStats();
-    static void GetRidOfAllHudMessages(unsigned char arg0);
-    static float GetYPosBasedOnHealth(unsigned char playerId, float pos, char offset);
-    static bool HelpMessageDisplayed();
+    static void GetRidOfAllHudMessages(UInt8 arg0);
+    static float GetYPosBasedOnHealth(UInt8 playerId, float pos, char offset);
+    static Bool8 HelpMessageDisplayed();
     static void Initialise();
     static void ReInitialise();
     static void ResetWastedText();
-    static void SetBigMessage(char* text, unsigned short style);
-    static void SetHelpMessage(char const* text, bool quickMessage, bool permanent, bool addToBrief);
-    static void SetHelpMessageStatUpdate(unsigned char state, unsigned short statId, float diff, float max); // for 'state', see enum eStatUpdateState (CStats.h)
-    static void SetHelpMessageWithNumber(char const* text, int number, bool quickMessage, bool permanent);
+    static void SetBigMessage(char* text, UInt16 style);
+    static void SetHelpMessage(const char* text, Bool8 quickMessage, Bool8 permanent, Bool8 addToBrief);
+    static void SetHelpMessageStatUpdate(UInt8 state, UInt16 statId, float diff, float max); // for 'state', see enum eStatUpdateState (CStats.h)
+    static void SetHelpMessageWithNumber(const char* text, Int32 number, Bool8 quickMessage, Bool8 permanent);
     static void SetMessage(char* text);
     static void SetVehicleName(char* name);
-    static void SetZoneName(char* name, unsigned char displayState);
+    static void SetZoneName(char* name, UInt8 displayState);
     static void Shutdown();
-    static void DrawAmmo(CPed* ped, int x, int y, float alpha);
+    static void DrawAmmo(CPed* ped, Int32 x, Int32 y, float alpha);
     static void DrawPlayerInfo();
     static void DrawTripSkip();
     static void DrawWanted();
-    static void DrawWeaponIcon(CPed* ped, int x, int y, float alpha);
-    static void RenderArmorBar(int playerId, int x, int y);
-    static void RenderBreathBar(int playerId, int x, int y);
-    static void RenderHealthBar(int playerId, int x, int y);
+    static void DrawWeaponIcon(CPed* ped, Int32 x, Int32 y, float alpha);
+    static void RenderArmorBar(Int32 playerId, Int32 x, Int32 y);
+    static void RenderBreathBar(Int32 playerId, Int32 x, Int32 y);
+    static void RenderHealthBar(Int32 playerId, Int32 x, Int32 y);
 };
 VALIDATE_SIZE(CHud, 0x1);
 
-extern short &TimerMainCounterHideState;
-extern bool &TimerMainCounterWasDisplayed;
-extern short *TimerCounterHideState;  // short TimerCounterHideState[4]
-extern short *TimerCounterWasDisplayed;  // short TimerCounterWasDisplayed[4]
-extern int &OddJob2OffTimer;
+extern Int16 &TimerMainCounterHideState;
+extern Bool8 &TimerMainCounterWasDisplayed;
+extern UInt16 *TimerCounterHideState;  // UInt16 TimerCounterHideState[2]
+extern Bool8 *TimerCounterWasDisplayed;  // Bool8 TimerCounterWasDisplayed[4]
+extern Int32 &OddJob2OffTimer;
 extern float &OddJob2XOffset;
-extern int &OddJob2Timer;
+extern Int32 &OddJob2Timer;
 extern float *BigMessageAlpha;  // float BigMessageAlpha[7]
 extern float *BigMessageInUse;  // float BigMessageInUse[7]
 extern float *BigMessageX;  // float BigMessageX[7]
 extern char *LastBigMessage;  // char LastBigMessage[256]
-extern unsigned short &OddJob2On;
+extern UInt16 &OddJob2On;
 extern float &PagerXOffset; // default 150.0

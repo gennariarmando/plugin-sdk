@@ -1,3 +1,160 @@
+## Unreleased
+
+- SA **CMenuManager** refactor
+	- Member names now follow the Android debug symbols and the layout was re-verified against the PC 1.0 executable (offsets and size unchanged).
+	- Method signatures use the shared types (**Int8**, **UInt8**, **Int32**, **Bool8**, ...) and match the PC calling conventions.
+	- `field_XX` members that were only padding are now `pad_XX`. Members still unidentified keep their `field_XX` name: `field_8`, `field_28`, `field_35`, `field_1B38`, `field_1B40`, `field_1B48`, `field_1B4C`, `field_1B51`, `field_1B54`, `field_1B5C`, `field_1B60`, `field_1B64`, `field_1B70`, `field_1B74`.
+
+*   **Structure: `CMenuManager` renamed members**
+    *   `m_nStatsScrollDir` renamed to `m_StatsScrollDirection`
+    *   `m_fStatsScrollSpeed` renamed to `m_StatsScrollSpeed`
+    *   `m_bPrefsUseVibration` renamed to `m_PrefsUseVibration`
+    *   `m_bPrefsShowHud` renamed to `m_PrefsShowHud`
+    *   `m_nPrefsRadarMode` renamed to `m_PrefsRadarMode`
+    *   `m_nTargetBlipIndex` renamed to `waypoint_blip`
+    *   `n_nMenuSystemPanelId` renamed to `CurrentMenuSystem`
+    *   `field_31` renamed to `m_DisplayControllerOnFoot`
+    *   `m_nKeyPressedCode` renamed to `m_KeyPressedCode`
+    *   `m_nPrefsBrightness` renamed to `m_PrefsBrightness`
+    *   `m_fPrefsLOD` renamed to `m_PrefsLOD`
+    *   `m_bPrefsShowSubtitles` renamed to `m_PrefsShowSubtitles`
+    *   `m_bPrefsShowLocations` renamed to `m_PrefsShowLocations`
+    *   `m_bPrefsShowContacts` renamed to `m_PrefsShowContacts`
+    *   `m_bPrefsShowMission` renamed to `m_PrefsShowMission`
+    *   `m_bPrefsShowOther` renamed to `m_PrefsShowOther`
+    *   `m_bPrefsShowGangArea` renamed to `m_PrefsShowGangArea`
+    *   `m_bPrefsShowLegends` renamed to `m_PrefsShowLegend`
+    *   `m_bPrefsUseWideScreen` renamed to `m_PrefsUseWideScreen`
+    *   `m_bPrefsVsync` renamed to `m_PrefsFrameLimiter`
+    *   `m_bPrefsRadioAutoSelect` renamed to `m_PrefsAutoRetune`
+    *   `field_4E` renamed to `m_PrefsAudioOutputMode`
+    *   `m_nPrefsSfxVolume` renamed to `m_PrefsSfxVolume`
+    *   `m_nPrefsMusicVolume` renamed to `m_PrefsMusicVolume`
+    *   `m_bPrefsRadioEq` renamed to `m_PrefsUseBass`
+    *   `m_nPrefsRadioStation` renamed to `m_PrefsRadioStation`
+    *   `m_bRecheckNumPhotos` renamed to `recheckNumPhotos`
+    *   `m_nCurrentMenuEntry` renamed to `CurrentOption`
+    *   `m_bQuitGameNoCD` renamed to `ExitToOS`
+    *   `m_nTitleLanguage` renamed to `OS_Language`
+    *   `m_nTextLanguage` renamed to `m_PrefsKeyboardLanguage`
+    *   `m_nPrefsLanguage` renamed to `m_PrefsLanguage`
+    *   `m_nPrefsPrevLanguage` renamed to `m_previousLanguage`
+    *   `field_88` renamed to `m_SystemLanguage`
+    *   `m_bLanguageLoaded` renamed to `LoadedLanguage`
+    *   `field_90` renamed to `ListSelection`
+    *   `field_94` renamed to `RenderScreenOnce`
+    *   `m_pJPegBuffer` renamed to `gallery_image_buffer`
+    *   `field_9C` renamed to `gpJpgTex`
+    *   `field_AC` renamed to `m_PrefsLastUserTrackID`
+    *   `m_nPrefsRadioMode` renamed to `m_PrefsPlayMode`
+    *   `m_bPrefsInvertPadX1` renamed to `m_PrefsJoyLeftXInvert`
+    *   `m_bPrefsInvertPadY1` renamed to `m_PrefsJoyLeftYInvert`
+    *   `m_bPrefsInvertPadX2` renamed to `m_PrefsJoyRightXInvert`
+    *   `m_bPrefsInvertPadY2` renamed to `m_PrefsJoyRightYInvert`
+    *   `m_bPrefsSwapPadAxis1` renamed to `m_PrefsJoyLeftAxisInvert`
+    *   `m_bPrefsSwapPadAxis2` renamed to `m_PrefsJoyRightAxisInvert`
+    *   `m_bInVehicleControlsScreen` renamed to `RedefiningControls`
+    *   `m_bShowMouse` renamed to `DisplayTheMouse`
+    *   `m_nMousePosX` renamed to `MousePosX`
+    *   `m_nMousePosY` renamed to `MousePosY`
+    *   `m_bPrefsMipMapping` renamed to `m_PrefsMipMap`
+    *   `m_bPrefsTracksAutoScan` renamed to `m_PrefsAutoMediaScan`
+    *   `m_nPrefsAntiAliasing` renamed to `m_PrefsAntiAliasing`
+    *   `m_nPrefsAntiAliasingDisp` renamed to `m_PrefsAntiAliasingDisp`
+    *   `m_nController` renamed to `m_ControlMethod`
+    *   `m_nPrefsVideoMode` renamed to `m_PrefsResolution`
+    *   `m_nDisplayVideoMode` renamed to `m_PrefsResolutionDisp`
+    *   `field_DC` renamed to `m_PrefsSubSystem`
+    *   `m_nMouseTempPosX` renamed to `WinMousePosX`
+    *   `m_nMouseTempPosY` renamed to `WinMousePosY`
+    *   `m_bPrefsSavePhotos` renamed to `m_PrefsSavePhotosToGallery`
+    *   `m_bGameNotLoaded` renamed to `m_MainMenu`
+    *   `m_nPlayerNumber` renamed to `CurrentPadInUse`
+    *   `m_bReinitLanguageSettings` renamed to `bFrontEnd_ReloadObrTxtGxt`
+    *   `field_EC` renamed to `pEditString`
+    *   `m_bTexturesLoaded` renamed to `TexturesLoaded`
+    *   `m_nCurrentMenuPage` renamed to `CurrentScreen`
+    *   `m_nPreviousMenuPage` renamed to `PreviousScreen`
+    *   `m_nSelectedSaveGame` renamed to `CurrentSaveSlot`
+    *   `m_nSelectedMissionPack` renamed to `CurrentSelectedMissionPack`
+    *   `m_MissionPacks` renamed to `MissionPack`
+    *   `m_bChangeVideoMode` renamed to `m_ChangeVideoMode`
+    *   `field_1AE0` renamed to `MouseButtonJustClicked`
+    *   `field_1AE4` renamed to `JoyButtonJustClicked`
+    *   `field_1AE8` renamed to `DisplayComboButtonErrMsg`
+    *   `field_1AEA` renamed to `DisplayWarningScreenForUnboundControls`
+    *   `m_bScanningUserTracks` renamed to `DisplayWarningScreenForUserTrackScanning`
+    *   `m_nHelperTextFadingAlpha` renamed to `DefaultsFadeCounter`
+    *   `field_1AF0` renamed to `key_pressed`
+    *   `m_nMouseOldPosX` renamed to `oldMousePosX`
+    *   `m_nMouseOldPosY` renamed to `oldMousePosY`
+    *   `m_nHoverOption` renamed to `CurrentMouseOption`
+    *   `field_1B04` renamed to `MouseInBounds`
+    *   `field_1B08` renamed to `m_bJustEnteredOption`
+    *   `field_1B09` renamed to `m_EditingControlOptions`
+    *   `field_1B0A` renamed to `m_DeleteAllBoundControls`
+    *   `field_1B0B` renamed to `m_DeleteAllNextDefine`
+    *   `field_1B0C` renamed to `OptionToChange`
+    *   `field_1B10` renamed to `OptionProcessing`
+    *   `field_1B14` renamed to `CanBeDefined`
+    *   `field_1B15` renamed to `JustExitedRedefine`
+    *   `m_nHelperTextIndex` renamed to `CurrentHelperMessage`
+    *   `field_1B1C` renamed to `TimeToStopPadShaking`
+    *   `m_nTexturesRound` renamed to `m_TexturesRound`
+    *   `m_nNumberOfMenuOptions` renamed to `m_NumberOfMenuOptions`
+    *   `m_nStatBarPerformanceTimer` renamed to `m_StatBarPerformanceTimer`
+    *   `m_bUpdateMap` renamed to `m_UpdateMap`
+    *   `m_nMapTimer` renamed to `m_MapTimer`
+    *   `m_nBriefHistoryTimer` renamed to `m_BriefHistoryTimer`
+    *   `m_nSavedPlayerControlsDisabledFlag` renamed to `m_SavedPlayerControlsDisabledFlag`
+    *   `field_1B3C` renamed to `m_CurrentlyLoading`
+    *   `field_1B3D` renamed to `m_CurrentlyDeleting`
+    *   `field_1B3E` renamed to `m_CurrentlySaving`
+    *   `m_bExitMenu` renamed to `m_ExitMenu`
+    *   `m_nBackgroundSprite` renamed to `m_BackgroundSprite`
+    *   `m_nHelperTextFadingTimer` renamed to `m_HelperTextFadingTimer`
+    *   `m_nTimeSlideLeftMove` renamed to `m_TimeSlideLeftMove`
+    *   `m_nTimeSlideRightMove` renamed to `m_TimeSlideRightMove`
+    *   `field_1AF0`..`field_1AF4` replaced with `key_pressed[5]`, `field_1B10`..`field_1B13` replaced with `OptionProcessing`
+
+*   **Structure: `CMenuManager` members added or split out of padding**
+    *   `m_bStartUpFrontEndRequestedForPads`, `ScreenXOffset`, `ScreenYOffset` (were `field_A0[12]`)
+    *   `m_CurrentGallerySelected`, `m_CurrentMaxGalleryImages`, `m_CurrentMaxRealPhotos`, `m_CurrentSelectedRealPhoto`, `m_ReloadImageTime`, `m_nSelectedRow`
+
+*   **Structure: `CMenuEntry` and `CMenuScreen`**
+    *   `CMenuScreen::CMenuEntry` moved out of `CMenuScreen` to the global `CMenuEntry`
+    *   `m_nAction` renamed to `m_Action`, `m_nSaveSlot` to `m_SaveSlot`, `m_nTargetMenu` to `m_TargetMenu`, `m_nX` to `m_X`, `m_nY` to `m_Y`, `m_nAlign` to `m_Align`
+    *   `CMenuScreen::m_nPreviousPage` renamed to `m_PreviousPage`, `m_nParentEntry` to `m_ParentEntry`
+
+*   **Functions: `CMenuManager`**
+    *   `DrawStandardMenu` renamed to `DrawStandardMenus`, `PrintBriefs` to `PrintBrief`, `DrawControllerScreenExtraText` to `DrawContollerScreenExtraText` (spelling of the symbol)
+    *   `DrawQuitGameScreen` no longer takes a parameter (the extra argument unbalanced the stack)
+    *   `DrawWindowedText` is now static and takes `(float x, float y, float width, char* title, char* key, UInt8 align)`
+    *   `CheckHover` takes four `Int32`, `CheckSliderMovement` takes `Int8`, `DisplaySlider` takes an `Int32` as last parameter instead of `CRGBA`
+    *   `MessageScreen` is now `(char*, Bool8 blackBackground, Bool8 withinFrame)`
+    *   `AdditionalOptionInput` and `RedefineScreenUserInput` take two `UInt8*`
+    *   `ProcessMenuOptions`, `ProcessPCMenuOptions`, `ProcessUserInput`, `SwitchToNewScreen`, `SetDefaultPreferences`, `ScrollRadioStations`, `JumpToGenericMessageScreen` use `Int8`/`UInt8` for the byte parameters
+    *   return types corrected: `void` for `AdditionalOptionInput`, `CheckCodesForControls`, `DoSettingsBeforeStartingAGame`, `DrawBackground`, `DrawContollerScreenExtraText`, `DrawControllerSetupScreen`, `PrintMap`, `Process`, `RedefineScreenUserInput`, `SaveStatsToFile`, `SwitchToNewScreen`; `Bool8` for the `CheckFrontEnd*Input`, `CheckMissionPackValidMenu`, `CheckRedefineControlInput`, `HasLanguageChanged`, `ProcessPCMenuOptions`
+    *   added `DrawControllerBound`
+    *   `nLastMenuPage`, `bInvertMouseX`, `bInvertMouseY` and `bBriefHistoryAllowedToUpdate` use `Int32` and `Bool8`
+
+- SA **CHud** refactor
+	- Statics use the shared types, names follow the Android debug symbols where one exists.
+
+*   **Statics: `CHud`**
+    *   `m_bDraw3dMarkers` renamed to `m_Wants_To_Draw_3dMarkers`
+    *   `m_nHelpMessageState` renamed to `m_HelpMessageState`
+    *   `m_nHelpMessageFadeTimer` renamed to `m_HelpMessageTimer`
+    *   `m_nHelpMessageTimer` renamed to `m_HelpMessageQuick`
+    *   `m_bHelpMessageQuick` renamed to `m_bHelpMessageSound`
+    *   `m_pHelpMessageToPrint` renamed to `m_HelpMessageToPrint`
+    *   `m_pLastHelpMessage` renamed to `m_LastHelpMessage`
+    *   `m_pHelpMessage` renamed to `m_HelpMessage`
+    *   `TimerCounterWasDisplayed` is now `Bool8[4]` and `TimerCounterHideState` is `UInt16[2]`
+    *   added the zone state enum (`ZONE_OFF` .. `ZONE_FORCE_ON`)
+    *   `GetYPosBasedOnHealth` takes `Int8 offset`; `SetHelpMessage` and `SetHelpMessageWithNumber` take `const char*`
+
+
 ## v.1005 from 2026-08-10
 
 - CAERadioTrackManager refector

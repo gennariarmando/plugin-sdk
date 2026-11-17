@@ -34,15 +34,15 @@ public:
         static RwIm2DVertex lineVerts[MAX_NODE_POINTS * 4];
 
         Events::gameProcessEvent += []() {
-            if (FrontEndMenuManager.m_nTargetBlipIndex
-                && CRadar::ms_RadarTrace[LOWORD(FrontEndMenuManager.m_nTargetBlipIndex)].m_nCounter == HIWORD(FrontEndMenuManager.m_nTargetBlipIndex)
-                && CRadar::ms_RadarTrace[LOWORD(FrontEndMenuManager.m_nTargetBlipIndex)].m_nBlipDisplay
+            if (FrontEndMenuManager.waypoint_blip
+                && CRadar::ms_RadarTrace[LOWORD(FrontEndMenuManager.waypoint_blip)].ReferenceIndex == HIWORD(FrontEndMenuManager.waypoint_blip)
+                && CRadar::ms_RadarTrace[LOWORD(FrontEndMenuManager.waypoint_blip)].nBlipDisplayFlag
                 && FindPlayerPed()
                 && DistanceBetweenPoints(CVector2D(FindPlayerCoors(0)), 
-                    CVector2D(CRadar::ms_RadarTrace[LOWORD(FrontEndMenuManager.m_nTargetBlipIndex)].m_vecPos)) < MAX_TARGET_DISTANCE)
+                    CVector2D(CRadar::ms_RadarTrace[LOWORD(FrontEndMenuManager.waypoint_blip)].position)) < MAX_TARGET_DISTANCE)
             {
-                CRadar::ClearBlip(FrontEndMenuManager.m_nTargetBlipIndex);
-                FrontEndMenuManager.m_nTargetBlipIndex = 0;
+                CRadar::ClearBlip(FrontEndMenuManager.waypoint_blip);
+                FrontEndMenuManager.waypoint_blip = 0;
             }
         };
 
@@ -55,11 +55,11 @@ public:
                 && playa->m_pVehicle->m_nVehicleSubClass != VEHICLE_PLANE
                 && playa->m_pVehicle->m_nVehicleSubClass != VEHICLE_HELI
                 && playa->m_pVehicle->m_nVehicleSubClass != VEHICLE_BMX
-                && FrontEndMenuManager.m_nTargetBlipIndex
-                && CRadar::ms_RadarTrace[LOWORD(FrontEndMenuManager.m_nTargetBlipIndex)].m_nCounter == HIWORD(FrontEndMenuManager.m_nTargetBlipIndex)
-                && CRadar::ms_RadarTrace[LOWORD(FrontEndMenuManager.m_nTargetBlipIndex)].m_nBlipDisplay)
+                && FrontEndMenuManager.waypoint_blip
+                && CRadar::ms_RadarTrace[LOWORD(FrontEndMenuManager.waypoint_blip)].ReferenceIndex == HIWORD(FrontEndMenuManager.waypoint_blip)
+                && CRadar::ms_RadarTrace[LOWORD(FrontEndMenuManager.waypoint_blip)].nBlipDisplayFlag)
             {
-                CVector destPosn = CRadar::ms_RadarTrace[LOWORD(FrontEndMenuManager.m_nTargetBlipIndex)].m_vecPos;
+                CVector destPosn = CRadar::ms_RadarTrace[LOWORD(FrontEndMenuManager.waypoint_blip)].position;
                 destPosn.z = CWorld::FindGroundZForCoord(destPosn.x, destPosn.y);
                 
                 short nodesCount = 0;

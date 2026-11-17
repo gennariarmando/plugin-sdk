@@ -73,13 +73,13 @@ public:
     static char *&m_pVehicleName;
     static Bool8 &m_Wants_To_Draw_3dMarkers;
     static Bool8 &m_Wants_To_Draw_Hud;
-    static float &m_fHelpMessageTime; // in seconds
+    static float &HelpMessageDisplayTime; // in seconds
     static float &m_fHelpMessageBoxWidth; // default 200.0
-    static Bool8 &m_bHelpMessagePermanent;
+    static Bool8 &HelpMessagePermanence;
     static float &m_fHelpMessageStatUpdateValue;
     static UInt16 &m_nHelpMessageMaxStatValue;
     static UInt16 &m_nHelpMessageStatId;
-    static Bool8 &m_bHelpMessageSound;
+    static Bool8 &HelpMessageSound;
     static Int32 &m_HelpMessageState;
     static Int32 &m_HelpMessageTimer;
     static Int32 &m_HelpMessageQuick;
@@ -115,7 +115,7 @@ public:
     static void DrawVitalStats();
     static void GetRidOfAllHudMessages(UInt8 arg0);
     static float GetYPosBasedOnHealth(UInt8 playerId, float pos, char offset);
-    static Bool8 HelpMessageDisplayed();
+    static Bool8 HelpMessageShown();
     static void Initialise();
     static void ReInitialise();
     static void ResetWastedText();

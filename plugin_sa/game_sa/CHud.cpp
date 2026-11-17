@@ -37,13 +37,13 @@ char *&CHud::m_pLastVehicleName = *(char **)0xBAA454;
 char *&CHud::m_pVehicleName = *(char **)0xBAA458;
 Bool8 &CHud::m_Wants_To_Draw_3dMarkers = *(Bool8 *)0xBAA45C;
 Bool8 &CHud::m_Wants_To_Draw_Hud = *(Bool8 *)0xBAA45D;
-float &CHud::m_fHelpMessageTime = *(float *)0xBAA460;
+float &CHud::HelpMessageDisplayTime = *(float *)0xBAA460;
 float &CHud::m_fHelpMessageBoxWidth = *(float *)0x8D0934;
-Bool8 &CHud::m_bHelpMessagePermanent = *(Bool8 *)0xBAA464;
+Bool8 &CHud::HelpMessagePermanence = *(Bool8 *)0xBAA464;
 float &CHud::m_fHelpMessageStatUpdateValue = *(float *)0xBAA468;
 UInt16 &CHud::m_nHelpMessageMaxStatValue = *(UInt16 *)0xBAA46C;
 UInt16 &CHud::m_nHelpMessageStatId = *(UInt16 *)0xBAA470;
-Bool8 &CHud::m_bHelpMessageSound = *(Bool8 *)0xBAA472;
+Bool8 &CHud::HelpMessageSound = *(Bool8 *)0xBAA472;
 Int32 &CHud::m_HelpMessageState = *(Int32 *)0xBAA474;
 Int32 &CHud::m_HelpMessageTimer = *(Int32 *)0xBAA478;
 Int32 &CHud::m_HelpMessageQuick = *(Int32 *)0xBAA47C;
@@ -164,7 +164,7 @@ float CHud::GetYPosBasedOnHealth(UInt8 playerId, float pos, Int8 offset) {
     return plugin::CallAndReturn<float, 0x588B60, UInt8, float, Int8>(playerId, pos, offset);
 }
 
-Bool8 CHud::HelpMessageDisplayed() {
+Bool8 CHud::HelpMessageShown() {
     return plugin::CallAndReturn<Bool8, 0x588B50>();
 }
 

@@ -12,53 +12,57 @@
 
 class CFontDetails {
 public:
-    CRGBA m_Color;  
-    CVector2D m_vScale; 
-    float m_fSlant; 
-    CVector2D m_vSlantRefPoint; 
-    bool m_bJustify; 
-    bool m_bCentre; 
-    bool m_bRightJustify; 
-    bool m_bBackground; 
-    bool m_bBackGroundOnlyText; 
-    bool m_bProp; 
+    CRGBA Color;  
+    float ScaleX;
+    float ScaleY; 
+    float Slope; 
+    float SlopeRefX;
+    float SlopeRefY; 
+    Bool8 Justify; 
+    Bool8 Centre; 
+    Bool8 RightJustify; 
+    Bool8 Background; 
+    Bool8 BackgroundOutline; 
+    Bool8 Proportional; 
 private:
     char _pad1E[2]; 
 public:
-    float m_fAlphaFade; 
-    CRGBA m_BackgroundColor; 
-    float m_fWrapX; 
-    float m_fCentreSize; 
-    float m_fRightJustifyWrap; 
-    short m_nStyle; 
+    float AlphaFade; 
+    CRGBA BGColor; 
+    float WrapEnd; 
+    float Centrex; 
+    float RightJustifyWrap; 
+    short Style; 
 private:
     char _pad36[2]; 
 public:
     int field_38; 
-    short m_nDropShadowPosition;
-    CRGBA m_DropColor; 
+    short DropAmount;
+    CRGBA DropColor; 
 
 public:
     //funcs
     ~CFontDetails();
 };
-VALIDATE_OFFSET(CFontDetails, m_Color, 0x0);
-VALIDATE_OFFSET(CFontDetails, m_vScale, 0x4);
-VALIDATE_OFFSET(CFontDetails, m_fSlant, 0xC);
-VALIDATE_OFFSET(CFontDetails, m_vSlantRefPoint, 0x10);
-VALIDATE_OFFSET(CFontDetails, m_bJustify, 0x18);
-VALIDATE_OFFSET(CFontDetails, m_bCentre, 0x19);
-VALIDATE_OFFSET(CFontDetails, m_bRightJustify, 0x1A);
-VALIDATE_OFFSET(CFontDetails, m_bBackground, 0x1B);
-VALIDATE_OFFSET(CFontDetails, m_bBackGroundOnlyText, 0x1C);
-VALIDATE_OFFSET(CFontDetails, m_bProp, 0x1D);
-VALIDATE_OFFSET(CFontDetails, m_fAlphaFade, 0x20);
-VALIDATE_OFFSET(CFontDetails, m_BackgroundColor, 0x24);
-VALIDATE_OFFSET(CFontDetails, m_fWrapX, 0x28);
-VALIDATE_OFFSET(CFontDetails, m_fCentreSize, 0x2C);
-VALIDATE_OFFSET(CFontDetails, m_fRightJustifyWrap, 0x30);
-VALIDATE_OFFSET(CFontDetails, m_nStyle, 0x34);
+VALIDATE_OFFSET(CFontDetails, Color, 0x0);
+VALIDATE_OFFSET(CFontDetails, ScaleX, 0x4);
+VALIDATE_OFFSET(CFontDetails, ScaleY, 0x8);
+VALIDATE_OFFSET(CFontDetails, Slope, 0xC);
+VALIDATE_OFFSET(CFontDetails, SlopeRefX, 0x10);
+VALIDATE_OFFSET(CFontDetails, SlopeRefY, 0x14);
+VALIDATE_OFFSET(CFontDetails, Justify, 0x18);
+VALIDATE_OFFSET(CFontDetails, Centre, 0x19);
+VALIDATE_OFFSET(CFontDetails, RightJustify, 0x1A);
+VALIDATE_OFFSET(CFontDetails, Background, 0x1B);
+VALIDATE_OFFSET(CFontDetails, BackgroundOutline, 0x1C);
+VALIDATE_OFFSET(CFontDetails, Proportional, 0x1D);
+VALIDATE_OFFSET(CFontDetails, AlphaFade, 0x20);
+VALIDATE_OFFSET(CFontDetails, BGColor, 0x24);
+VALIDATE_OFFSET(CFontDetails, WrapEnd, 0x28);
+VALIDATE_OFFSET(CFontDetails, Centrex, 0x2C);
+VALIDATE_OFFSET(CFontDetails, RightJustifyWrap, 0x30);
+VALIDATE_OFFSET(CFontDetails, Style, 0x34);
 VALIDATE_OFFSET(CFontDetails, field_38, 0x38);
-VALIDATE_OFFSET(CFontDetails, m_nDropShadowPosition, 0x3C);
-VALIDATE_OFFSET(CFontDetails, m_DropColor, 0x3E);
+VALIDATE_OFFSET(CFontDetails, DropAmount, 0x3C);
+VALIDATE_OFFSET(CFontDetails, DropColor, 0x3E);
 VALIDATE_SIZE(CFontDetails, 0x44);

@@ -13,9 +13,9 @@
 #include "CSprite2d.h"
 
 struct tFontTable {
-    unsigned short prop[208];
-    unsigned short space;
-    unsigned short unprop;
+    UInt16 prop[208];
+    UInt16 space;
+    UInt16 unprop;
 };
 VALIDATE_OFFSET(tFontTable, prop, 0x0);
 VALIDATE_OFFSET(tFontTable, space, 0x1A0);
@@ -24,19 +24,19 @@ VALIDATE_SIZE(tFontTable, 0x1A4);
 
 struct tFontSize {
     tFontTable fonts[3];
-    unsigned short ftable[338];
+    UInt16 ftable[338];
 };
 VALIDATE_OFFSET(tFontSize, fonts, 0x0);
 VALIDATE_OFFSET(tFontSize, ftable, 0x4EC);
 VALIDATE_SIZE(tFontSize, 0x790);
 
-enum eFontAlignment : unsigned char {
+enum eFontAlignment : UInt8 {
     ALIGN_CENTER,
     ALIGN_LEFT,
     ALIGN_RIGHT
 };
 
-enum eFontStyle : unsigned char {
+enum eFontStyle : UInt8 {
     FONT_BANK,
     FONT_STANDARD,
     FONT_HEADING,
@@ -60,7 +60,7 @@ public:
     char bFontHalfTexture;
     char bProp;
     char anonymous_14;
-    short FontStyle;
+    Int16 FontStyle;
 };
 VALIDATE_OFFSET(CFontRenderState, anonymous_0, 0x0);
 VALIDATE_OFFSET(CFontRenderState, fTextPosX, 0x4);
@@ -85,13 +85,13 @@ public:
     static CFontRenderState &RenderState;
     static CSprite2d(&Sprite)[3];
 
-    static short character_code(unsigned char character);
-    static int FindNewCharacter(short character);
-    static void SetDropShadowPosition(short position);
+    static Int16 character_code(UInt8 character);
+    static Int32 FindNewCharacter(Int16 character);
+    static void SetDropShadowPosition(Int16 position);
     static void SetDropColor(CRGBA color);
     static void SetAlphaFade(float fade);
     static void SetRightJustifyWrap(float wrap);
-    static void SetFontStyle(short style);
+    static void SetFontStyle(Int16 style);
     static void SetPropOn();
     static void SetPropOff();
     static void SetRightJustifyOff();
@@ -114,15 +114,15 @@ public:
     static void DrawFonts();
     static void FilterOutTokensFromString(const wchar_t* str);
     static wchar_t* ParseToken(wchar_t* str);
-    static wchar_t* ParseToken(wchar_t* str, CRGBA& color, bool& flashing, bool& bold);
-    static float GetStringWidth(const wchar_t* str, bool sentence);
+    static wchar_t* ParseToken(wchar_t* str, CRGBA& color, Bool8& flashing, Bool8& bold);
+    static float GetStringWidth(const wchar_t* str, Bool8 sentence);
     static void GetTextRect(CRect* rect_out, float x, float y, const wchar_t* text);
-    static int GetNumberLines(float x, float y, const wchar_t* text);
+    static Int32 GetNumberLines(float x, float y, const wchar_t* text);
     static void PrintString(float x, float y, const wchar_t* text);
     static void PrintStringFromBottom(float x, float y, const wchar_t* text);
-    static void PrintString(float x, float y, unsigned int arg2, const wchar_t* arg3, const wchar_t* arg4, float arg5);
+    static void PrintString(float x, float y, UInt32 arg2, const wchar_t* arg3, const wchar_t* arg4, float arg5);
     static void RenderFontBuffer();
-    static void PrintChar(float x, float y, short character);
+    static void PrintChar(float x, float y, Int16 character);
     static void InitPerFrame();
     static void Shutdown();
     static void Initialise();
@@ -138,14 +138,14 @@ public:
             SetRightJustifyOn();
     }
 
-    static inline void SetProportional(bool on) {
+    static inline void SetProportional(Bool8 on) {
         if (on)
             SetPropOn();
         else
             SetPropOff();
     }
 
-    static inline void SetBackground(bool on) {
+    static inline void SetBackground(Bool8 on) {
         if (on)
             SetBackgroundOn();
         else
@@ -155,5 +155,5 @@ public:
 VALIDATE_SIZE(CFont, 0x1);
 
 void UnicodeMakeUpperCase(wchar_t* str_out, wchar_t const* str_in);
-int UnicodeStrlen(wchar_t const* str);
+Int32 UnicodeStrlen(wchar_t const* str);
 void AsciiToUnicode(char const* str_ascii, wchar_t* str_unicode);

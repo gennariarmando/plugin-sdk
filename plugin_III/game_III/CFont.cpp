@@ -10,7 +10,7 @@
 
 CFontDetails &CFont::Details = *(CFontDetails *)0x8F317C;
 CSprite2d *CFont::Sprite = (CSprite2d *)0x95CC04;
-short &CFont::NewLine = *(short *)0x95CC94;
+Int16 &CFont::NewLine = *(Int16 *)0x95CC94;
 tFontSize& CFont::Size = *(tFontSize*)0x5FD120; // [3][193]
 
 char *aStr = (char *)0x64C624;
@@ -29,14 +29,14 @@ wchar_t* CFont::GetNextSpace(const wchar_t* str) {
     return plugin::CallAndReturn<wchar_t*, 0x501960, const wchar_t*>(str);
 }
 
-// Converted from cdecl int CFont::GetNumberLines(float x,float y,wchar_t *text) 0x501260
-int CFont::GetNumberLines(float x, float y, const wchar_t* text) {
-    return plugin::CallAndReturn<int, 0x501260, float, float, const wchar_t*>(x, y, text);
+// Converted from cdecl Int32 CFont::GetNumberLines(float x,float y,wchar_t *text) 0x501260
+Int32 CFont::GetNumberLines(float x, float y, const wchar_t* text) {
+    return plugin::CallAndReturn<Int32, 0x501260, float, float, const wchar_t*>(x, y, text);
 }
 
-// Converted from cdecl float CFont::GetStringWidth(wchar_t *str,bool sentence) 0x5018A0
-float CFont::GetStringWidth(const wchar_t* str, bool sentence) {
-    return plugin::CallAndReturn<float, 0x5018A0, const wchar_t*, bool>(str, sentence);
+// Converted from cdecl float CFont::GetStringWidth(wchar_t *str,Bool8 sentence) 0x5018A0
+float CFont::GetStringWidth(const wchar_t* str, Bool8 sentence) {
+    return plugin::CallAndReturn<float, 0x5018A0, const wchar_t*, Bool8>(str, sentence);
 }
 
 // Converted from cdecl CRect* CFont::GetTextRect(CRect *rect_out,float x,float y,wchar_t *text) 0x5013B0
@@ -59,9 +59,9 @@ wchar_t* CFont::ParseToken(const wchar_t* str) {
     return plugin::CallAndReturn<wchar_t*, 0x5019A0, const wchar_t*>(str);
 }
 
-// Converted from cdecl void CFont::PrintChar(float x,float y,short character) 0x500C30
-void CFont::PrintChar(float x, float y, short character) {
-    plugin::Call<0x500C30, float, float, short>(x, y, character);
+// Converted from cdecl void CFont::PrintChar(float x,float y,Int16 character) 0x500C30
+void CFont::PrintChar(float x, float y, Int16 character) {
+    plugin::Call<0x500C30, float, float, Int16>(x, y, character);
 }
 
 // Converted from cdecl void CFont::PrintString(float x,float y,wchar_t *text) 0x500F50
@@ -129,14 +129,14 @@ void CFont::SetDropColor(CRGBA color) {
     plugin::Call<0x501DE0, CRGBA*>(&color);
 }
 
-// Converted from cdecl void CFont::SetDropShadowPosition(short value) 0x501E70
-void CFont::SetDropShadowPosition(short value) {
-    plugin::Call<0x501E70, short>(value);
+// Converted from cdecl void CFont::SetDropShadowPosition(Int16 value) 0x501E70
+void CFont::SetDropShadowPosition(Int16 value) {
+    plugin::Call<0x501E70, Int16>(value);
 }
 
-// Converted from cdecl void CFont::SetFontStyle(short style) 0x501DB0
-void CFont::SetFontStyle(short style) {
-    plugin::Call<0x501DB0, short>(style);
+// Converted from cdecl void CFont::SetFontStyle(Int16 style) 0x501DB0
+void CFont::SetFontStyle(Int16 style) {
+    plugin::Call<0x501DB0, Int16>(style);
 }
 
 // Converted from cdecl void CFont::SetJustifyOff(void) 0x501C80 
@@ -199,9 +199,9 @@ void CFont::Shutdown() {
     plugin::Call<0x500BA0>();
 }
 
-// Converted from cdecl short CFont::character_code(uchar character) 0x501E80
-short CFont::character_code(unsigned char character) {
-    return plugin::CallAndReturn<short, 0x501E80, unsigned char>(character);
+// Converted from cdecl Int16 CFont::character_code(uchar character) 0x501E80
+Int16 CFont::character_code(UInt8 character) {
+    return plugin::CallAndReturn<Int16, 0x501E80, UInt8>(character);
 }
 
 char* CFont::GetNextSpace(const char* str) {
@@ -210,12 +210,12 @@ char* CFont::GetNextSpace(const char* str) {
     return const_cast<char *>(&str[result - _SWSTRING(1)]);
 }
 
-int CFont::GetNumberLines(float x, float y, const char* text) {
+Int32 CFont::GetNumberLines(float x, float y, const char* text) {
     _SWSTRING_INIT(text, 1);
     return GetNumberLines(x, y, _SWSTRING(1));
 }
 
-float CFont::GetStringWidth(const char* str, bool sentence) {
+float CFont::GetStringWidth(const char* str, Bool8 sentence) {
     _SWSTRING_INIT(str, 1);
     return GetStringWidth(_SWSTRING(1), sentence);
 }
@@ -232,7 +232,7 @@ char* CFont::ParseToken(const char* str) {
 }
 
 void CFont::PrintChar(float x, float y, char character) {
-    PrintChar(x, y, static_cast<short>(character));
+    PrintChar(x, y, static_cast<Int16>(character));
 }
 
 void CFont::PrintString(float x, float y, const char* text) {
@@ -250,8 +250,8 @@ void AsciiToUnicode(char const* str_ascii, wchar_t* str_unicode) {
     plugin::Call<0x5009C0, char const*, wchar_t*>(str_ascii, str_unicode);
 }
 
-// Converted from cdecl int UnicodeStrlen(wchar_t const* str) 0x500A20 
-int UnicodeStrlen(wchar_t const* str) {
-    return plugin::CallAndReturn<int, 0x500A20, wchar_t const*>(str);
+// Converted from cdecl Int32 UnicodeStrlen(wchar_t const* str) 0x500A20 
+Int32 UnicodeStrlen(wchar_t const* str) {
+    return plugin::CallAndReturn<Int32, 0x500A20, wchar_t const*>(str);
 }
 

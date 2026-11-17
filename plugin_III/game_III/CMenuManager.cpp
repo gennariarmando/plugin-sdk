@@ -7,54 +7,54 @@
 #include "CMenuManager.h"
 
 CMenuManager &FrontEndMenuManager = *(CMenuManager*)0x8F59D8;
-int &CMenuManager::OS_Language = *(int*)0x5F2F78;
-bool &CMenuManager::m_bPrefsUseVibration = *(bool*)0x95CD92;
-bool &CMenuManager::m_bDisplayControllerOnFoot = *(bool*)0x95CD8D;
-bool &CMenuManager::m_bPrefsVsync = *(bool*)0x5F2E58;
-bool &CMenuManager::m_bPrefsVsyncDisp = *(bool*)0x5F2E5C;
-bool &CMenuManager::m_bPrefsFrameLimiter = *(bool*)0x5F2E60;
-bool &CMenuManager::m_bPrefsShowSubtitles = *(bool*)0x5F2E54;
-char &CMenuManager::m_nPrefsSpeakers = *(char*)0x95CD7E;
-char &CMenuManager::m_nControlMethod = *(char*)0x8F5F7C;
-bool &CMenuManager::m_bPrefsDMA = *(bool*)0x5F2F74;
-char &CMenuManager::m_nPrefsLanguage = *(char*)0x941238;
-bool &CMenuManager::m_bPrefsAllowNastyGame = *(bool*)0x5F2E64;
-bool &CMenuManager::m_bStartUpFrontEndRequested = *(bool*)0x95CCF4;
-bool &CMenuManager::m_bShutDownFrontEndRequested = *(bool*)0x95CD6A;
-bool&CMenuManager::m_bPrefsUseWideScreen = *(bool*)0x95CD23;
-char &CMenuManager::m_nPrefsRadioStation = *(char*)0x95CDA4;
-bool&CMenuManager::m_bDisableMouseSteering = *(bool*)0x60252C;
-int &CMenuManager::m_nPrefsBrightness = *(int*)0x5F2E50;
-float &CMenuManager::m_fPrefsLOD = *(float*)0x8F42C4;
-bool&CMenuManager::m_bFrontEnd_ReloadObrTxtGxt = *(bool*)0x628CFC;
-int &CMenuManager::m_nPrefsMusicVolume = *(int*)0x5F2E4C;
-int &CMenuManager::m_nPrefsSfxVolume = *(int*)0x5F2E48;
-char *CMenuManager::m_nPrefsSkinFile = (char*)0x5F2E74;
-int &CMenuManager::m_nKeyPressedCode = *(int*)0x5F2E70;
+Int32 &CMenuManager::OS_Language = *(Int32*)0x5F2F78;
+Bool8 &CMenuManager::m_PrefsUseVibration = *(Bool8*)0x95CD92;
+Bool8 &CMenuManager::m_DisplayControllerOnFoot = *(Bool8*)0x95CD8D;
+Bool8 &CMenuManager::m_PrefsVsync = *(Bool8*)0x5F2E58;
+Bool8 &CMenuManager::m_PrefsVsyncDisp = *(Bool8*)0x5F2E5C;
+Bool8 &CMenuManager::m_PrefsFrameLimiter = *(Bool8*)0x5F2E60;
+Bool8 &CMenuManager::m_PrefsShowSubtitles = *(Bool8*)0x5F2E54;
+char &CMenuManager::m_PrefsSpeakers = *(char*)0x95CD7E;
+char &CMenuManager::m_ControlMethod = *(char*)0x8F5F7C;
+Bool8 &CMenuManager::m_PrefsDMA = *(Bool8*)0x5F2F74;
+char &CMenuManager::m_PrefsLanguage = *(char*)0x941238;
+Bool8 &CMenuManager::m_PrefsAllowNastyGame = *(Bool8*)0x5F2E64;
+Bool8 &CMenuManager::m_bStartUpFrontEndRequested = *(Bool8*)0x95CCF4;
+Bool8 &CMenuManager::m_bShutDownFrontEndRequested = *(Bool8*)0x95CD6A;
+Bool8&CMenuManager::m_PrefsUseWideScreen = *(Bool8*)0x95CD23;
+char &CMenuManager::m_PrefsRadioStation = *(char*)0x95CDA4;
+Bool8&CMenuManager::m_bDisableMouseSteering = *(Bool8*)0x60252C;
+Int32 &CMenuManager::m_PrefsBrightness = *(Int32*)0x5F2E50;
+float &CMenuManager::m_PrefsLOD = *(float*)0x8F42C4;
+Bool8&CMenuManager::m_bFrontEnd_ReloadObrTxtGxt = *(Bool8*)0x628CFC;
+Int32 &CMenuManager::m_PrefsMusicVolume = *(Int32*)0x5F2E4C;
+Int32 &CMenuManager::m_PrefsSfxVolume = *(Int32*)0x5F2E48;
+char *CMenuManager::m_PrefsSkinFile = (char*)0x5F2E74;
+Int32 &CMenuManager::m_KeyPressedCode = *(Int32*)0x5F2E70;
 CMenuScreen* aScreens = (CMenuScreen*)0x611930;
 
-void CMenuManager::BuildStatLine(char *text, float *stat, bool aFloat, float* stat2) {
-	plugin::CallMethod<0x483870, CMenuManager *, char *, float *, bool, float*>(this, text, stat, aFloat, stat2);
+void CMenuManager::BuildStatLine(char *text, float *stat, Bool8 aFloat, float* stat2) {
+	plugin::CallMethod<0x483870, CMenuManager *, char *, float *, Bool8, float*>(this, text, stat, aFloat, stat2);
 }
 
 void CMenuManager::CentreMousePointer() {
 	plugin::Call<0x48ACE0>();
 }
 
-int CMenuManager::CheckCodesForControls(int type) {
-	return plugin::CallMethodAndReturn<int, 0x483870, CMenuManager *, int>(this, type);
+Int32 CMenuManager::CheckCodesForControls(Int32 type) {
+	return plugin::CallMethodAndReturn<Int32, 0x483870, CMenuManager *, Int32>(this, type);
 }
 
-bool CMenuManager::CheckHover(int x1, int x2, int y1, int y2) {
-	return plugin::CallMethodAndReturn<bool, 0x48ACA0, CMenuManager *, int, int, int, int>(this, x1, x2, y1, y2);
+Bool8 CMenuManager::CheckHover(Int32 x1, Int32 x2, Int32 y1, Int32 y2) {
+	return plugin::CallMethodAndReturn<Bool8, 0x48ACA0, CMenuManager *, Int32, Int32, Int32, Int32>(this, x1, x2, y1, y2);
 }
 
-void CMenuManager::CheckSliderMovement(int direction) {
-	plugin::CallMethod<0x48B210, CMenuManager *, int>(this, direction);
+void CMenuManager::CheckSliderMovement(Int32 direction) {
+	plugin::CallMethod<0x48B210, CMenuManager *, Int32>(this, direction);
 }
 
-int CMenuManager::CostructStatLine(int line) {
-	return plugin::CallMethodAndReturn<int, 0x482800, CMenuManager *, int>(this, line);
+Int32 CMenuManager::CostructStatLine(Int32 line) {
+	return plugin::CallMethodAndReturn<Int32, 0x482800, CMenuManager *, Int32>(this, line);
 }
 
 void CMenuManager::DisplayHelperText() {
@@ -73,12 +73,12 @@ void CMenuManager::Draw() {
 	plugin::CallMethod<0x47AE00, CMenuManager *>(this);
 }
 
-void CMenuManager::DrawControllerBound(int arg0, int arg1, int arg2, char arg3) {
-	plugin::CallMethod<0x489710, CMenuManager *, int, int, int, char>(this, arg0, arg1, arg2, arg3);
+void CMenuManager::DrawControllerBound(Int32 arg0, Int32 arg1, Int32 arg2, char arg3) {
+	plugin::CallMethod<0x489710, CMenuManager *, Int32, Int32, Int32, char>(this, arg0, arg1, arg2, arg3);
 }
 
-void CMenuManager::DrawControllerScreenExtraText(int arg0, int arg1, int arg2) {
-	plugin::CallMethod<0x4892F0, CMenuManager *, int, int, int>(this, arg0, arg1, arg2);
+void CMenuManager::DrawControllerScreenExtraText(Int32 arg0, Int32 arg1, Int32 arg2) {
+	plugin::CallMethod<0x4892F0, CMenuManager *, Int32, Int32, Int32>(this, arg0, arg1, arg2);
 }
 
 void CMenuManager::DrawControllerSetupScreen() {
@@ -97,16 +97,16 @@ void CMenuManager::DrawPlayerSetupScreen() {
 	plugin::CallMethod<0x47F2B0, CMenuManager *>(this);
 }
 
-int CMenuManager::FadeIn(int alpha) {
-	return plugin::CallMethodAndReturn<int, 0x48AC60, CMenuManager *, int>(this, alpha);
+Int32 CMenuManager::FadeIn(Int32 alpha) {
+	return plugin::CallMethodAndReturn<Int32, 0x48AC60, CMenuManager *, Int32>(this, alpha);
 }
 
 void CMenuManager::FilterOutColorMarkersFromString(char s, CRGBA &color) {
 	plugin::CallMethod<0x4889C0, CMenuManager *, char, CRGBA &>(this, s, color);
 }
 
-int CMenuManager::GetStartOptionsCntrlConfigScreens() {
-	return plugin::CallMethodAndReturn<int, 0x489270, CMenuManager *>(this);
+Int32 CMenuManager::GetStartOptionsCntrlConfigScreens() {
+	return plugin::CallMethodAndReturn<Int32, 0x489270, CMenuManager *>(this);
 }
 
 void CMenuManager::InitialiseChangedLanguageSettings() {
@@ -173,8 +173,8 @@ void CMenuManager::SaveSettings() {
 	plugin::CallMethod<0x488CC0, CMenuManager *>(this);
 }
 
-void CMenuManager::SetHelperText(int text) {
-	plugin::CallMethod<0x48B450, CMenuManager *, int>(this, text);
+void CMenuManager::SetHelperText(Int32 text) {
+	plugin::CallMethod<0x48B450, CMenuManager *, Int32>(this, text);
 }
 
 void CMenuManager::ShutdownJustMenu() {

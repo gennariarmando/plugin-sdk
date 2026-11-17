@@ -10,16 +10,16 @@
 
 CMenuManager &FrontEndMenuManager = *(CMenuManager *)0xBA6748;
 
-bool& CMenuManager::bInvertMouseX = *(bool*)0xBA6744;
-bool& CMenuManager::bInvertMouseY = *(bool*)0xBA6745;
-int& CMenuManager::nLastMenuPage = *(int*)0x8CDFF0;
+Bool8& CMenuManager::bInvertMouseX = *(Bool8*)0xBA6744;
+Bool8& CMenuManager::bInvertMouseY = *(Bool8*)0xBA6745;
+Int32& CMenuManager::nLastMenuPage = *(Int32*)0x8CDFF0;
 
 char** frontend1TexNames = (char**)0x8CDF28;
 char** frontend2TexNames = (char**)0x8CDF90;
 char** frontend3TexNames = (char**)0x8CDFD0;
 char** frontend4TexNames = (char**)0x8CDFE0;
 
-bool& bBriefHistoryAllowedToUpdate = *(bool*)0x8CDFF9;
+Bool8& bBriefHistoryAllowedToUpdate = *(Bool8*)0x8CDFF9;
 
 CMenuScreen* aScreens = (CMenuScreen*)0x8CE008;
 
@@ -31,112 +31,116 @@ CMenuManager::~CMenuManager() {
     plugin::CallMethod<0x579440, CMenuManager*>(this);
 }
 
-char CMenuManager::AdditionalOptionInput(char input, char enter) {
-    return plugin::CallMethodAndReturn<char, 0x5773D0, CMenuManager*, char, char>(this, input, enter);
+void CMenuManager::AdditionalOptionInput(UInt8* upPressed, UInt8* downPressed) {
+    plugin::CallMethod<0x5773D0, CMenuManager*, UInt8*, UInt8*>(this, upPressed, downPressed);
 }
 
 void CMenuManager::CentreMousePointer() {
     plugin::CallMethod<0x57C520, CMenuManager*>(this);
 }
 
-bool CMenuManager::CheckCodesForControls(int code) {
-    return plugin::CallMethodAndReturn<char, 0x57DB20, CMenuManager*, int>(this, code);
+void CMenuManager::CheckCodesForControls(Int32 type) {
+    plugin::CallMethod<0x57DB20, CMenuManager*, Int32>(this, type);
 }
 
-bool CMenuManager::CheckFrontEndDownInput() {
-    return plugin::CallMethodAndReturn<char, 0x5738B0, CMenuManager*>(this);
+Bool8 CMenuManager::CheckFrontEndDownInput() {
+    return plugin::CallMethodAndReturn<Bool8, 0x5738B0, CMenuManager*>(this);
 }
 
-bool CMenuManager::CheckFrontEndLeftInput() {
-    return plugin::CallMethodAndReturn<char, 0x573920, CMenuManager*>(this);
+Bool8 CMenuManager::CheckFrontEndLeftInput() {
+    return plugin::CallMethodAndReturn<Bool8, 0x573920, CMenuManager*>(this);
 }
 
-bool CMenuManager::CheckFrontEndRightInput() {
-    return plugin::CallMethodAndReturn<char, 0x573990, CMenuManager*>(this);
+Bool8 CMenuManager::CheckFrontEndRightInput() {
+    return plugin::CallMethodAndReturn<Bool8, 0x573990, CMenuManager*>(this);
 }
 
-bool CMenuManager::CheckFrontEndUpInput() {
-    return plugin::CallMethodAndReturn<char, 0x573840, CMenuManager*>(this);
+Bool8 CMenuManager::CheckFrontEndUpInput() {
+    return plugin::CallMethodAndReturn<Bool8, 0x573840, CMenuManager*>(this);
 }
 
-bool CMenuManager::CheckHover(float x1, float x2, float y1, float y2) {
-    return plugin::CallMethodAndReturn<bool, 0x57C4F0, CMenuManager*>(this, x1, x2, y1, y2);
+Bool8 CMenuManager::CheckHover(Int32 x1, Int32 x2, Int32 y1, Int32 y2) {
+    return plugin::CallMethodAndReturn<Bool8, 0x57C4F0, CMenuManager*, Int32, Int32, Int32, Int32>(this, x1, x2, y1, y2);
 }
 
-bool CMenuManager::CheckMissionPackValidMenu() {
-    return plugin::CallMethodAndReturn<char, 0x57D720, CMenuManager*>(this);
+Bool8 CMenuManager::CheckMissionPackValidMenu() {
+    return plugin::CallMethodAndReturn<Bool8, 0x57D720, CMenuManager*>(this);
 }
 
-bool CMenuManager::CheckRedefineControlInput() {
-    return plugin::CallMethodAndReturn<char, 0x57E4D0, CMenuManager*>(this);
+Bool8 CMenuManager::CheckRedefineControlInput() {
+    return plugin::CallMethodAndReturn<Bool8, 0x57E4D0, CMenuManager*>(this);
 }
 
-void CMenuManager::CheckSliderMovement(float input) {
-    plugin::CallMethod<0x573440, CMenuManager*>(this, input);
+void CMenuManager::CheckSliderMovement(Int8 direction) {
+    plugin::CallMethod<0x573440, CMenuManager*, Int8>(this, direction);
 }
 
 void CMenuManager::DisplayHelperText(char* text) {
-    plugin::CallMethod<0x57E240, CMenuManager*>(this, text);
+    plugin::CallMethod<0x57E240, CMenuManager*, char*>(this, text);
 }
 
-int CMenuManager::DisplaySlider(float posX, float posY, float beginHeight, float endHeight, float distBetweenRects, float filledAmount, CRGBA const& colour) {
-    return plugin::CallMethodAndReturn<int, 0x576860, CMenuManager*>(this, posX, posY, beginHeight, endHeight, distBetweenRects, filledAmount, colour);
+Int32 CMenuManager::DisplaySlider(float posX, float posY, float beginHeight, float endHeight, float distBetweenRects, float filledAmount, Int32 spacing) {
+    return plugin::CallMethodAndReturn<Int32, 0x576860, CMenuManager*, float, float, float, float, float, float, Int32>(this, posX, posY, beginHeight, endHeight, distBetweenRects, filledAmount, spacing);
 }
 
-signed int CMenuManager::DoSettingsBeforeStartingAGame() {
-    return plugin::CallMethodAndReturn<signed int, 0x573330, CMenuManager*>(this);
+void CMenuManager::DoSettingsBeforeStartingAGame() {
+    plugin::CallMethod<0x573330, CMenuManager*>(this);
 }
 
-char CMenuManager::DrawBackground() {
-    return plugin::CallMethodAndReturn<char, 0x57B750, CMenuManager*>(this);
+void CMenuManager::DrawBackground() {
+    plugin::CallMethod<0x57B750, CMenuManager*>(this);
 }
 
-char CMenuManager::DrawControllerScreenExtraText(int unk) {
-    return plugin::CallMethodAndReturn<char, 0x57D8D0, CMenuManager*>(this, unk);
+void CMenuManager::DrawContollerScreenExtraText(Int32 unk) {
+    plugin::CallMethod<0x57D8D0, CMenuManager*, Int32>(this, unk);
 }
 
-char CMenuManager::DrawControllerSetupScreen() {
-    return plugin::CallMethodAndReturn<char, 0x57F300, CMenuManager*>(this);
+void CMenuManager::DrawControllerBound(UInt16 offset, Bool8 flag) {
+    plugin::CallMethod<0x57E6E0, CMenuManager*, UInt16, Bool8>(this, offset, flag);
+}
+
+void CMenuManager::DrawControllerSetupScreen() {
+    plugin::CallMethod<0x57F300, CMenuManager*>(this);
 }
 
 void CMenuManager::DrawFrontEnd() {
     plugin::CallMethod<0x57C290, CMenuManager*>(this);
 }
 
-void CMenuManager::DrawQuitGameScreen(int unused) {
-    plugin::CallMethod<0x57D860, CMenuManager*>(this, unused);
+void CMenuManager::DrawQuitGameScreen() {
+    plugin::CallMethod<0x57D860, CMenuManager*>(this);
 }
 
-void CMenuManager::DrawStandardMenu(bool header) {
-    plugin::CallMethod<0x5794A0, CMenuManager*>(this, header);
+void CMenuManager::DrawStandardMenus(Bool8 header) {
+    plugin::CallMethod<0x5794A0, CMenuManager*, Bool8>(this, header);
 }
 
-void CMenuManager::DrawWindow(const CRect& coords, const char* pKey, unsigned char nColour, CRGBA backColor, bool Unused, bool bBackground) {
-    plugin::CallMethod<0x573EE0, CMenuManager*>(this, coords, pKey, nColour, backColor, Unused, bBackground);
+void CMenuManager::DrawWindow(const CRect& coords, char* key, UInt8 colour, CRGBA backColour, UInt8 unused, UInt8 background) {
+    plugin::CallMethod<0x573EE0, CMenuManager*, const CRect&, char*, UInt8, CRGBA, UInt8, UInt8>(this, coords, key, colour, backColour, unused, background);
 }
 
-void CMenuManager::DrawWindowedText(float x1, float y1, float x2, float y2, char* gxt, int align) {
-    plugin::CallMethod<0x578F50, CMenuManager*>(this, x1, y1, x2, y2, gxt, align);
+void CMenuManager::DrawWindowedText(float x, float y, float width, char* title, char* key, UInt8 align) {
+    plugin::CallStd<0x578F50, float, float, float, char*, char*, UInt8>(x, y, width, title, key, align);
 }
 
-unsigned char CMenuManager::GetNumberOfMenuOptions() {
-    return plugin::CallMethodAndReturn<unsigned char, 0x573E70, CMenuManager*>(this);
+UInt8 CMenuManager::GetNumberOfMenuOptions() {
+    return plugin::CallMethodAndReturn<UInt8, 0x573E70, CMenuManager*>(this);
 }
 
-bool CMenuManager::HasLanguageChanged() {
-    return plugin::CallMethodAndReturn<bool, 0x573CD0, CMenuManager*>(this);
+Bool8 CMenuManager::HasLanguageChanged() {
+    return plugin::CallMethodAndReturn<Bool8, 0x573CD0, CMenuManager*>(this);
 }
 
 void CMenuManager::Initialise() {
     plugin::CallMethod<0x5744D0, CMenuManager*>(this);
 }
 
-void CMenuManager::InitialiseChangedLanguageSettings(bool reInitControls) {
-    plugin::CallMethod<0x573260, CMenuManager*>(this, reInitControls);
+void CMenuManager::InitialiseChangedLanguageSettings(Bool8 remapButtons) {
+    plugin::CallMethod<0x573260, CMenuManager*, Bool8>(this, remapButtons);
 }
 
-int CMenuManager::JumpToGenericMessageScreen(char screen, char* header, char* action) {
-    return plugin::CallMethodAndReturn<int, 0x576AE0, CMenuManager*>(this, screen, header, action);
+void CMenuManager::JumpToGenericMessageScreen(Int8 screen, const char* header, const char* action) {
+    plugin::CallMethod<0x576AE0, CMenuManager*, Int8, const char*, const char*>(this, screen, header, action);
 }
 
 void CMenuManager::LoadAllTextures() {
@@ -147,56 +151,56 @@ void CMenuManager::LoadSettings() {
     plugin::CallMethod<0x57C8F0, CMenuManager*>(this);
 }
 
-void CMenuManager::MessageScreen(char* message, CRGBA const& col, bool frame) {
-    plugin::CallMethod<0x579330, CMenuManager*>(this, message, col, frame);
+void CMenuManager::MessageScreen(char* message, Bool8 blackBackground, Bool8 withinFrame) {
+    plugin::CallMethod<0x579330, CMenuManager*, char*, Bool8, Bool8>(this, message, blackBackground, withinFrame);
 }
 
-float CMenuManager::PrintBriefs() {
-    return plugin::CallMethodAndReturn<float, 0x576320, CMenuManager*>(this);
+void CMenuManager::PrintBrief() {
+    plugin::CallMethod<0x576320, CMenuManager*>(this);
 }
 
-char CMenuManager::PrintMap() {
-    return plugin::CallMethodAndReturn<char, 0x575130, CMenuManager*>(this);
+void CMenuManager::PrintMap() {
+    plugin::CallMethod<0x575130, CMenuManager*>(this);
 }
 
-char CMenuManager::PrintRadioStationList() {
-    return plugin::CallMethodAndReturn<char, 0x5746F0, CMenuManager*>(this);
+void CMenuManager::PrintRadioStationList() {
+    plugin::CallMethod<0x5746F0, CMenuManager*>(this);
 }
 
-char CMenuManager::PrintStats() {
-    return plugin::CallMethodAndReturn<char, 0x574900, CMenuManager*>(this);
+void CMenuManager::PrintStats() {
+    plugin::CallMethod<0x574900, CMenuManager*>(this);
 }
 
-int CMenuManager::Process() {
-    return plugin::CallMethodAndReturn<int, 0x57B440, CMenuManager*>(this);
+void CMenuManager::Process() {
+    plugin::CallMethod<0x57B440, CMenuManager*>(this);
 }
 
 void CMenuManager::ProcessFileActions() {
     plugin::CallMethod<0x578D60, CMenuManager*>(this);
 }
 
-void CMenuManager::ProcessMenuOptions(char input, char* exit, char enter) {
-    plugin::CallMethod<0x576FE0, CMenuManager*>(this, input, exit, enter);
+void CMenuManager::ProcessMenuOptions(Int8 arrows, UInt8* exit, UInt8 enter) {
+    plugin::CallMethod<0x576FE0, CMenuManager*, Int8, UInt8*, UInt8>(this, arrows, exit, enter);
 }
 
 void CMenuManager::ProcessMissionPackNewGame() {
     plugin::CallMethod<0x57D520, CMenuManager*>(this);
 }
 
-char CMenuManager::ProcessPCMenuOptions(char input, char enter) {
-    return plugin::CallMethodAndReturn<char, 0x57CD50, CMenuManager*>(this, input, enter);
+Bool8 CMenuManager::ProcessPCMenuOptions(Int8 arrows, UInt8 enter) {
+    return plugin::CallMethodAndReturn<Bool8, 0x57CD50, CMenuManager*, Int8, UInt8>(this, arrows, enter);
 }
 
-void CMenuManager::ProcessStreaming(bool all) {
-    plugin::CallMethod<0x573CF0, CMenuManager*>(this, all);
+void CMenuManager::ProcessStreaming(Bool8 all) {
+    plugin::CallMethod<0x573CF0, CMenuManager*, Bool8>(this, all);
 }
 
-void CMenuManager::ProcessUserInput(char down, char up, char enter, char exit, char input) {
-    plugin::CallMethod<0x57B480, CMenuManager*>(this, down, up, enter, exit, input);
+void CMenuManager::ProcessUserInput(UInt8 down, UInt8 up, UInt8 enter, UInt8 exit, Int8 input) {
+    plugin::CallMethod<0x57B480, CMenuManager*, UInt8, UInt8, UInt8, UInt8, Int8>(this, down, up, enter, exit, input);
 }
 
-char CMenuManager::RedefineScreenUserInput(int enter, int exit) {
-    return plugin::CallMethodAndReturn<char, 0x57EF50, CMenuManager*>(this, enter, exit);
+void CMenuManager::RedefineScreenUserInput(UInt8* enter, UInt8* exit) {
+    plugin::CallMethod<0x57EF50, CMenuManager*, UInt8*, UInt8*>(this, enter, exit);
 }
 
 void CMenuManager::ResetHelperText() {
@@ -211,48 +215,48 @@ void CMenuManager::SaveSettings() {
     plugin::CallMethod<0x57C660, CMenuManager*>(this);
 }
 
-int CMenuManager::SaveStatsToFile() {
-    return plugin::CallMethodAndReturn<int, 0x57DDE0, CMenuManager*>(this);
+void CMenuManager::SaveStatsToFile() {
+    plugin::CallMethod<0x57DDE0, CMenuManager*>(this);
 }
 
-void CMenuManager::ScrollRadioStations(char input) {
-    plugin::CallMethod<0x573A00, CMenuManager*>(this, input);
+void CMenuManager::ScrollRadioStations(Int8 stations) {
+    plugin::CallMethod<0x573A00, CMenuManager*, Int8>(this, stations);
 }
 
-char CMenuManager::SetDefaultPreferences(char page) {
-    return plugin::CallMethodAndReturn<char, 0x573AE0, CMenuManager*>(this, page);
+void CMenuManager::SetDefaultPreferences(Int8 page) {
+    plugin::CallMethod<0x573AE0, CMenuManager*, Int8>(this, page);
 }
 
 void CMenuManager::SetFrontEndRenderStates() {
     plugin::CallMethod<0x573A60, CMenuManager*>(this);
 }
 
-int CMenuManager::SetHelperText(int index) {
-    return plugin::CallMethodAndReturn<int, 0x57CD10, CMenuManager*>(this, index);
+void CMenuManager::SetHelperText(Int32 index) {
+    plugin::CallMethod<0x57CD10, CMenuManager*, Int32>(this, index);
 }
 
-void CMenuManager::SmallMessageScreen(char* message) {
-    plugin::CallMethod<0x574010, CMenuManager*>(this, message);
+void CMenuManager::SmallMessageScreen(const char* message) {
+    plugin::CallMethod<0x574010, CMenuManager*, const char*>(this, message);
 }
 
 float CMenuManager::StretchX(float x) {
-    return plugin::CallMethodAndReturn<float, 0x5733E0, CMenuManager*>(this, x);
+    return plugin::CallMethodAndReturn<float, 0x5733E0, CMenuManager*, float>(this, x);
 }
 
 float CMenuManager::StretchY(float y) {
-    return plugin::CallMethodAndReturn<float, 0x573410, CMenuManager*>(this, y);
+    return plugin::CallMethodAndReturn<float, 0x573410, CMenuManager*, float>(this, y);
 }
 
-void CMenuManager::SwapTexturesRound(bool force) {
-    plugin::CallMethod<0x5730A0, CMenuManager*>(this, force);
+void CMenuManager::SwapTexturesRound(Bool8 force) {
+    plugin::CallMethod<0x5730A0, CMenuManager*, Bool8>(this, force);
 }
 
 void CMenuManager::SwitchMenuOnAndOff() {
     plugin::CallMethod<0x576B70, CMenuManager*>(this);
 }
 
-char CMenuManager::SwitchToNewScreen(char page) {
-    return plugin::CallMethodAndReturn<char, 0x573680, CMenuManager*>(this, page);
+void CMenuManager::SwitchToNewScreen(Int8 page) {
+    plugin::CallMethod<0x573680, CMenuManager*, Int8>(this, page);
 }
 
 void CMenuManager::UnloadTextures() {

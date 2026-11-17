@@ -18,38 +18,38 @@ VALIDATE_SIZE(CKeyEntry, 0xC);
 
 class PLUGIN_API CKeyArray {
 public:
-    CKeyEntry *m_pEntries;
-    int m_nNumEntries;
+    CKeyEntry *pBuffer;
+    Int32 Count;
 
-    SUPPORTED_10EN_11EN_STEAM CKeyEntry *BinarySearch(char const *key, CKeyEntry *entries, short low, short high);
-    SUPPORTED_10EN_11EN_STEAM void Load(unsigned int length, unsigned char *data, unsigned int *offset);
+    SUPPORTED_10EN_11EN_STEAM CKeyEntry *BinarySearch(char const *key, CKeyEntry *entries, Int16 low, Int16 high);
+    SUPPORTED_10EN_11EN_STEAM void Load(UInt32 length, UInt8 *data, UInt32 *offset);
     SUPPORTED_10EN_11EN_STEAM wchar_t *Search(char const *key);
     SUPPORTED_10EN_11EN_STEAM void Unload();
-    SUPPORTED_10EN_11EN_STEAM void Update(wchar_t *chars);
+    SUPPORTED_10EN_11EN_STEAM void Update(wchar_t *pBuffer);
 };
-VALIDATE_OFFSET(CKeyArray, m_pEntries, 0x0);
-VALIDATE_OFFSET(CKeyArray, m_nNumEntries, 0x4);
+VALIDATE_OFFSET(CKeyArray, pBuffer, 0x0);
+VALIDATE_OFFSET(CKeyArray, Count, 0x4);
 VALIDATE_SIZE(CKeyArray, 0x8);
 
 class PLUGIN_API CData {
 public:
-    wchar_t *chars;
-    int numChars;
+    wchar_t *pBuffer;
+    Int32 Count;
 
-    SUPPORTED_10EN_11EN_STEAM void Load(unsigned int length, char *data, int *offset);
+    SUPPORTED_10EN_11EN_STEAM void Load(UInt32 length, char *data, Int32 *offset);
     SUPPORTED_10EN_11EN_STEAM void Unload();
 };
-VALIDATE_OFFSET(CData, chars, 0x0);
-VALIDATE_OFFSET(CData, numChars, 0x4);
+VALIDATE_OFFSET(CData, pBuffer, 0x0);
+VALIDATE_OFFSET(CData, Count, 0x4);
 VALIDATE_SIZE(CData, 0x8);
 
 class PLUGIN_API CText {
     PLUGIN_NO_DEFAULT_CONSTRUCTION(CText)
 
 public:
-    CKeyArray keyArray;
-    CData data;
-    char encoding;
+    CKeyArray KeyArray;
+    CData Data;
+    char LanguageCode;
 
     SUPPORTED_10EN_11EN_STEAM wchar_t *Get(char const *key);
     SUPPORTED_10EN_11EN_STEAM wchar_t GetUpperCase(wchar_t c);
@@ -57,9 +57,9 @@ public:
     SUPPORTED_10EN_11EN_STEAM void Unload();
     SUPPORTED_10EN_11EN_STEAM void UpperCase(wchar_t *s);
 };
-VALIDATE_OFFSET(CText, keyArray, 0x0);
-VALIDATE_OFFSET(CText, data, 0x8);
-VALIDATE_OFFSET(CText, encoding, 0x10);
+VALIDATE_OFFSET(CText, KeyArray, 0x0);
+VALIDATE_OFFSET(CText, Data, 0x8);
+VALIDATE_OFFSET(CText, LanguageCode, 0x10);
 VALIDATE_SIZE(CText, 0x14);
 
 SUPPORTED_10EN_11EN_STEAM extern CText &TheText;

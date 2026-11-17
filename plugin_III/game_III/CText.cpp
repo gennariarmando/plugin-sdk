@@ -14,15 +14,15 @@ PLUGIN_VARIABLE wchar_t(&WideErrorString)[25] = *reinterpret_cast<wchar_t(*)[25]
 int addrof(CKeyArray::BinarySearch) = ADDRESS_BY_VERSION(0x52C060, 0x52C2A0, 0x52C230);
 int gaddrof(CKeyArray::BinarySearch) = GLOBAL_ADDRESS_BY_VERSION(0x52C060, 0x52C2A0, 0x52C230);
 
-CKeyEntry *CKeyArray::BinarySearch(char const *key, CKeyEntry *entries, short low, short high) {
-    return plugin::CallMethodAndReturnDynGlobal<CKeyEntry *, CKeyArray *, char const *, CKeyEntry *, short, short>(gaddrof(CKeyArray::BinarySearch), this, key, entries, low, high);
+CKeyEntry *CKeyArray::BinarySearch(char const *key, CKeyEntry *entries, Int16 low, Int16 high) {
+    return plugin::CallMethodAndReturnDynGlobal<CKeyEntry *, CKeyArray *, char const *, CKeyEntry *, Int16, Int16>(gaddrof(CKeyArray::BinarySearch), this, key, entries, low, high);
 }
 
 int addrof(CKeyArray::Load) = ADDRESS_BY_VERSION(0x52BE70, 0x52C0B0, 0x52C040);
 int gaddrof(CKeyArray::Load) = GLOBAL_ADDRESS_BY_VERSION(0x52BE70, 0x52C0B0, 0x52C040);
 
-void CKeyArray::Load(unsigned int length, unsigned char *data, unsigned int *offset) {
-    plugin::CallMethodDynGlobal<CKeyArray *, unsigned int, unsigned char *, unsigned int *>(gaddrof(CKeyArray::Load), this, length, data, offset);
+void CKeyArray::Load(UInt32 length, UInt8 *data, UInt32 *offset) {
+    plugin::CallMethodDynGlobal<CKeyArray *, UInt32, UInt8 *, UInt32 *>(gaddrof(CKeyArray::Load), this, length, data, offset);
 }
 
 int addrof(CKeyArray::Search) = ADDRESS_BY_VERSION(0x52BFB0, 0x52C1F0, 0x52C180);
@@ -42,15 +42,15 @@ void CKeyArray::Unload() {
 int addrof(CKeyArray::Update) = ADDRESS_BY_VERSION(0x52BF80, 0x52C1C0, 0x52C150);
 int gaddrof(CKeyArray::Update) = GLOBAL_ADDRESS_BY_VERSION(0x52BF80, 0x52C1C0, 0x52C150);
 
-void CKeyArray::Update(wchar_t *chars) {
-    plugin::CallMethodDynGlobal<CKeyArray *, wchar_t *>(gaddrof(CKeyArray::Update), this, chars);
+void CKeyArray::Update(wchar_t *pBuffer) {
+    plugin::CallMethodDynGlobal<CKeyArray *, wchar_t *>(gaddrof(CKeyArray::Update), this, pBuffer);
 }
 
 int addrof(CData::Load) = ADDRESS_BY_VERSION(0x52C120, 0x52C360, 0x52C2F0);
 int gaddrof(CData::Load) = GLOBAL_ADDRESS_BY_VERSION(0x52C120, 0x52C360, 0x52C2F0);
 
-void CData::Load(unsigned int length, char *data, int *offset) {
-    plugin::CallMethodDynGlobal<CData *, unsigned int, char *, int *>(gaddrof(CData::Load), this, length, data, offset);
+void CData::Load(UInt32 length, char *data, Int32 *offset) {
+    plugin::CallMethodDynGlobal<CData *, UInt32, char *, Int32 *>(gaddrof(CData::Load), this, length, data, offset);
 }
 
 int addrof(CData::Unload) = ADDRESS_BY_VERSION(0x52C200, 0x52C440, 0x52C3D0);
@@ -60,11 +60,11 @@ void CData::Unload() {
     plugin::CallMethodDynGlobal<CData *>(gaddrof(CData::Unload), this);
 }
 
-int ctor_addr(CText) = ADDRESS_BY_VERSION(0x52C5B0, 0x52C7F0, 0x52C780);
-int ctor_gaddr(CText) = GLOBAL_ADDRESS_BY_VERSION(0x52C5B0, 0x52C7F0, 0x52C780);
+Int32 ctor_addr(CText) = ADDRESS_BY_VERSION(0x52C5B0, 0x52C7F0, 0x52C780);
+Int32 ctor_gaddr(CText) = GLOBAL_ADDRESS_BY_VERSION(0x52C5B0, 0x52C7F0, 0x52C780);
 
-int dtor_addr(CText) = ADDRESS_BY_VERSION(0x52C620, 0x52C860, 0x52C7F0);
-int dtor_gaddr(CText) = GLOBAL_ADDRESS_BY_VERSION(0x52C620, 0x52C860, 0x52C7F0);
+Int32 dtor_addr(CText) = ADDRESS_BY_VERSION(0x52C620, 0x52C860, 0x52C7F0);
+Int32 dtor_gaddr(CText) = GLOBAL_ADDRESS_BY_VERSION(0x52C620, 0x52C860, 0x52C7F0);
 
 int addrof(CText::Get) = ADDRESS_BY_VERSION(0x52C5A0, 0x52C7E0, 0x52C770);
 int gaddrof(CText::Get) = GLOBAL_ADDRESS_BY_VERSION(0x52C5A0, 0x52C7E0, 0x52C770);

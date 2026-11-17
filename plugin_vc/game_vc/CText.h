@@ -17,40 +17,40 @@ VALIDATE_SIZE(CKeyEntry, 0xC);
 
 class CKeyArray {
 public:
-	CKeyEntry* entries;
-	int numEntries;
+	CKeyEntry* pBuffer;
+	Int32 Count;
 };
-VALIDATE_OFFSET(CKeyArray, entries, 0x0);
-VALIDATE_OFFSET(CKeyArray, numEntries, 0x4);
+VALIDATE_OFFSET(CKeyArray, pBuffer, 0x0);
+VALIDATE_OFFSET(CKeyArray, Count, 0x4);
 VALIDATE_SIZE(CKeyArray, 0x8);
 
 class CData {
 public:
-	wchar_t* chars;
-	int numChars;
+	wchar_t* pBuffer;
+	Int32 Count;
 };
-VALIDATE_OFFSET(CData, chars, 0x0);
-VALIDATE_OFFSET(CData, numChars, 0x4);
+VALIDATE_OFFSET(CData, pBuffer, 0x0);
+VALIDATE_OFFSET(CData, Count, 0x4);
 VALIDATE_SIZE(CData, 0x8);
 
 class CMissionTextOffsets {
 public:
 	struct Entry {
-		char szMissionName[8];
-		unsigned int offset;
+		char KeyStem[8];
+		UInt32 Offset;
 	};
 
 	static constexpr auto MAX_MISSION_TEXTS = 90;
-	Entry data[MAX_MISSION_TEXTS];
-	unsigned short size;
+	Entry OffsetEntries[MAX_MISSION_TEXTS];
+	UInt16 NumberOfEntries;
 };
-VALIDATE_OFFSET(CMissionTextOffsets, data, 0x0);
-VALIDATE_OFFSET(CMissionTextOffsets, size, 0x438);
+VALIDATE_OFFSET(CMissionTextOffsets, OffsetEntries, 0x0);
+VALIDATE_OFFSET(CMissionTextOffsets, NumberOfEntries, 0x438);
 VALIDATE_SIZE(CMissionTextOffsets, 0x43C);
 
 struct ChunkHeader {
 	char magic[4];
-	int size;
+	Int32 size;
 };
 VALIDATE_OFFSET(ChunkHeader, magic, 0x0);
 VALIDATE_OFFSET(ChunkHeader, size, 0x4);
@@ -58,28 +58,28 @@ VALIDATE_SIZE(ChunkHeader, 0x8);
 
 class CText {
 public:
-	CKeyArray keyArray;
-	CData data;
-	CKeyArray mission_keyArray;
-	CData mission_data;
-	char encoding;
-	bool bHasMissionTextOffsets;
-	bool bIsMissionTextLoaded;
-	char szMissionTableName[8];
+	CKeyArray KeyArray;
+	CData Data;
+	CKeyArray MissionTextKeyArray;
+	CData MissionTextData;
+	char LanguageCode;
+	Bool8 bUsesMultipleTextChunks;
+	Bool8 bMissionTextIsLoaded;
+	char LoadedMissionTextName[8];
 	CMissionTextOffsets MissionTextOffsets;
 
 public:
     wchar_t* Get(char const* key);
 
 };
-VALIDATE_OFFSET(CText, keyArray, 0x0);
-VALIDATE_OFFSET(CText, data, 0x8);
-VALIDATE_OFFSET(CText, mission_keyArray, 0x10);
-VALIDATE_OFFSET(CText, mission_data, 0x18);
-VALIDATE_OFFSET(CText, encoding, 0x20);
-VALIDATE_OFFSET(CText, bHasMissionTextOffsets, 0x21);
-VALIDATE_OFFSET(CText, bIsMissionTextLoaded, 0x22);
-VALIDATE_OFFSET(CText, szMissionTableName, 0x23);
+VALIDATE_OFFSET(CText, KeyArray, 0x0);
+VALIDATE_OFFSET(CText, Data, 0x8);
+VALIDATE_OFFSET(CText, MissionTextKeyArray, 0x10);
+VALIDATE_OFFSET(CText, MissionTextData, 0x18);
+VALIDATE_OFFSET(CText, LanguageCode, 0x20);
+VALIDATE_OFFSET(CText, bUsesMultipleTextChunks, 0x21);
+VALIDATE_OFFSET(CText, bMissionTextIsLoaded, 0x22);
+VALIDATE_OFFSET(CText, LoadedMissionTextName, 0x23);
 VALIDATE_OFFSET(CText, MissionTextOffsets, 0x2C);
 VALIDATE_SIZE(CText, 0x468);
 

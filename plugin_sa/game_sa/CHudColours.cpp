@@ -18,29 +18,29 @@ CHudColours::~CHudColours()
     ((void (__thiscall *)(CHudColours *))0x58FD90)(this);
 }
 
-void CHudColours::SetRGBAValue(unsigned char color, unsigned char red, unsigned char green, 
-							   unsigned char blue, unsigned char alpha)
+void CHudColours::SetRGBAValue(UInt8 color, UInt8 red, UInt8 green, 
+							   UInt8 blue, UInt8 alpha)
 {
-	((void (__thiscall *)(CHudColours *, unsigned char, unsigned char, unsigned char, unsigned char, 
-		unsigned char))0x58FD20)(this, color, red, green, blue, alpha);
+	((void (__thiscall *)(CHudColours *, UInt8, UInt8, UInt8, UInt8, 
+		UInt8))0x58FD20)(this, color, red, green, blue, alpha);
 }
 
-unsigned int CHudColours::GetIntColour(unsigned char color)
+UInt32 CHudColours::GetIntColour(UInt8 color)
 {
-	return ((unsigned int (__thiscall *)(CHudColours *, unsigned char))0x58FD50)(this, color);
+	return ((UInt32 (__thiscall *)(CHudColours *, UInt8))0x58FD50)(this, color);
 }
 
-CRGBA CHudColours::GetRGB(unsigned char color, unsigned char alpha)
+CRGBA CHudColours::GetRGB(UInt8 color, UInt8 alpha)
 {
 	CRGBA result;
-	((void (__thiscall *)(CHudColours *, CRGBA *, unsigned char, unsigned char))0x58FEE0)(this,
+	((void (__thiscall *)(CHudColours *, CRGBA *, UInt8, UInt8))0x58FEE0)(this,
 		&result, color, alpha);
 	return result;
 }
 
-CRGBA CHudColours::GetRGBA(unsigned char color)
+CRGBA CHudColours::GetRGBA(UInt8 color)
 {
 	CRGBA result;
-	((void (__thiscall *)(CHudColours *, CRGBA *, unsigned char))0x58FEA0)(this, &result, color);
+	((void (__thiscall *)(CHudColours *, CRGBA *, UInt8))0x58FEA0)(this, &result, color);
 	return result;
 }

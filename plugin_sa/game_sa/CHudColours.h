@@ -32,7 +32,7 @@ enum eHudColours
 class PLUGIN_API CHudColour
 {
 public:
-	unsigned char red, green, blue, alpha;
+	UInt8 red, green, blue, alpha;
 };
 VALIDATE_OFFSET(CHudColour, red, 0x0);
 VALIDATE_OFFSET(CHudColour, green, 0x1);
@@ -50,16 +50,16 @@ public:
 	~CHudColours();
 	// setup the color in color table. "color" parameter - index of color in the table, see eHudColours 
 	// enum.
-	void SetRGBAValue(unsigned char color, unsigned char red, unsigned char green, unsigned char blue,
-		unsigned char alpha);
+	void SetRGBAValue(UInt8 color, UInt8 red, UInt8 green, UInt8 blue,
+		UInt8 alpha);
 	// get color from color table as integer value. "color" parameter - index of color in the table, 
 	// see eHudColours enum.
-	unsigned int GetIntColour(unsigned char color);
+	UInt32 GetIntColour(UInt8 color);
 	// get color RGB and set alpha manually. "color" parameter - index of color in the table, see 
 	// eHudColours enum.
-	CRGBA GetRGB(unsigned char color, unsigned char alpha);
+	CRGBA GetRGB(UInt8 color, UInt8 alpha);
 	// get color RGBA. "color" parameter - index of color in the table, see eHudColours enum.
-	CRGBA GetRGBA(unsigned char color);
+	CRGBA GetRGBA(UInt8 color);
 };
 VALIDATE_OFFSET(CHudColours, m_aColours, 0x0);
 VALIDATE_SIZE(CHudColours, 0x3C);

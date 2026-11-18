@@ -60,6 +60,7 @@ namespace plugin {
             int32_t loopEnd;
             BassSampleManager* owner;
             int32_t freq;
+            BASS_3DVECTOR pos;
 
             BassStream() {
                 channelId = 0;
@@ -74,6 +75,7 @@ namespace plugin {
                 loopEnd = -1;
                 owner = nullptr;
                 freq = 0;
+                pos = {0.0f, 0.0f, 0.0f};
             }
         };
         
@@ -120,6 +122,7 @@ namespace plugin {
             std::function<uint8_t()> masterVolume;
             std::function<bool()> playPause;
             std::function<bool()> stop;
+            std::function<void(const char*)> report;
         } settings;
 
         BassSample* GetSample(uint32_t sample) {
@@ -144,6 +147,7 @@ namespace plugin {
             settings.masterVolume = [] { return 127; };
             settings.playPause = [] { return true; };
             settings.stop = [] { return false; };
+            settings.report = [](const char*) {};
         }
 
         inline ~BassSampleManager() {

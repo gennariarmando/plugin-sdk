@@ -55,7 +55,7 @@ namespace plugin
 
         s.name = plugin::RemoveExtension(plugin::RemovePath(file));
         s.sample = samples.size();
-        s.handle = BASS_SampleLoad(FALSE, file.c_str(), 0, 0, 32, BASS_SAMPLE_MONO | BASS_SAMPLE_3D);
+        s.handle = BASS_SampleLoad(FALSE, file.c_str(), 0, 0, 32, BASS_SAMPLE_MONO | BASS_SAMPLE_3D | BASS_SAMPLE_OVER_POS);
         s.loopStart = loopStart;
         s.loopEnd = loopEnd;
         samples.push_back(s);
@@ -125,11 +125,37 @@ namespace plugin
         if (channel == 0)
             return;
 
-        BASS_3DVECTOR pos = {x, y, z};
-        BASS_ChannelSet3DPosition(streams[channel].handle, &pos, NULL, NULL);
-        BASS_Set3DFactors(1.0f, 1.0f, 1.0f);
+        streams[channel].pos = {x, y, z};
 
-        BASS_Set3DPosition(&listener.pos, nullptr, &listener.forward, &listener.up);
+        BASS_3DVECTOR devicePos = {0.0f, 0.0f, 0.0f};
+        BASS_3DVECTOR deviceFront = {0.0f, 0.0f, 1.0f};
+        BASS_3DVECTOR deviceTop = {0.0f, 1.0f, 0.0f};
+        BASS_Get3DPosition(&devicePos, nullptr, &deviceFront, &deviceTop);
+
+        const float ox = x - listener.pos.x;
+        const float oy = y - listener.pos.y;
+        const float oz = z - listener.pos.z;
+
+        const BASS_3DVECTOR right = {
+            listener.forward.y * listener.up.z - listener.forward.z * listener.up.y,
+            listener.forward.z * listener.up.x - listener.forward.x * listener.up.z,
+            listener.forward.x * listener.up.y - listener.forward.y * listener.up.x};
+
+        const float localRight = ox * right.x + oy * right.y + oz * right.z;
+        const float localUp = ox * listener.up.x + oy * listener.up.y + oz * listener.up.z;
+        const float localFront = ox * listener.forward.x + oy * listener.forward.y + oz * listener.forward.z;
+
+        const BASS_3DVECTOR deviceRight = {
+            deviceTop.y * deviceFront.z - deviceTop.z * deviceFront.y,
+            deviceTop.z * deviceFront.x - deviceTop.x * deviceFront.z,
+            deviceTop.x * deviceFront.y - deviceTop.y * deviceFront.x};
+
+        BASS_3DVECTOR pos = {
+            devicePos.x + localRight * deviceRight.x + localUp * deviceTop.x + localFront * deviceFront.x,
+            devicePos.y + localRight * deviceRight.y + localUp * deviceTop.y + localFront * deviceFront.y,
+            devicePos.z + localRight * deviceRight.z + localUp * deviceTop.z + localFront * deviceFront.z};
+
+        BASS_ChannelSet3DPosition(streams[channel].handle, &pos, NULL, NULL);
         BASS_Apply3D();
     }
 
@@ -139,10 +165,7 @@ namespace plugin
             return;
 
         BASS_3DVECTOR pos = {0.0f, 0.0f, 0.0f};
-        BASS_ChannelSet3DPosition(streams[channel].handle, &listener.pos, NULL, NULL);
-        BASS_Set3DFactors(1.0f, 1.0f, 1.0f);
-
-        BASS_Set3DPosition(&listener.pos, nullptr, &listener.forward, &listener.up);
+        BASS_ChannelSet3DPosition(streams[channel].handle, &pos, NULL, NULL);
         BASS_Apply3D();
     }
 
@@ -164,7 +187,7 @@ namespace plugin
             return true;
 
         auto res = BASS_ChannelIsActive(streams[channel].handle);
-        return res == BASS_ACTIVE_PLAYING;
+        return res == BASS_ACTIVE_PLAYING || res == BASS_ACTIVE_PAUSED;
     }
 
     void BassSampleManager::SetChannelLoopCount(uint32_t channel, uint32_t count)
@@ -177,7 +200,7 @@ namespace plugin
         {
             flags = BASS_ChannelFlags(streams[channel].handle, BASS_SAMPLE_LOOP, BASS_SAMPLE_LOOP);
         }
-        else if (BASS_ChannelFlags(channel, 0, 0) & BASS_SAMPLE_LOOP)
+        else if (BASS_ChannelFlags(streams[channel].handle, 0, 0) & BASS_SAMPLE_LOOP)
         {
             flags = BASS_ChannelFlags(streams[channel].handle, 0, BASS_SAMPLE_LOOP);
         }
@@ -345,7 +368,16 @@ namespace plugin
             if (streams[channel].handle == 0)
             {
                 DWORD err = BASS_ErrorGetCode();
-                std::cout << "BassSampleManager error code " << err << std::endl;
+                settings.report(("BassSampleManager: BASS_SampleGetChannel failed, BASS error " + std::to_string(err)).c_str());
+            }
+        }
+
+        if (!samples[sample].isStream && streams[channel].handle)
+        {
+            for (auto &other : streams)
+            {
+                if (&other != &streams[channel] && other.handle == streams[channel].handle)
+                    other = BassStream();
             }
         }
 
@@ -432,6 +464,9 @@ namespace plugin
             else
                 BASS_ChannelSetAttribute(it.handle, BASS_ATTRIB_VOL, 0.0f);
 
+            if (it.is3d)
+                SetChannel3DPosition(it.channelId, it.pos.x, it.pos.y, it.pos.z);
+
             auto a = BASS_ChannelIsActive(it.handle);
             if (settings.playPause() && a == BASS_ACTIVE_PAUSED)
             {
@@ -449,6 +484,8 @@ namespace plugin
 
             if (!GetChannelUsedFlag(it.channelId) && settings.playPause())
             {
+                if (!samples[it.sampleId].isStream)
+                    BASS_ChannelStop(it.handle);
                 it = BassStream();
                 continue;
             }
@@ -482,8 +519,12 @@ namespace plugin
                     it->framesToPlay = (it->loopCount * GetSampleLength(it->sample)) / samplesPerFrame + 1.0f;
                 }
 
-                auto a = std::find_if(streams.begin(), streams.end(), [&](const BassStream &item)
-                                      { return item.channelId != 0 && item.sampleId == it->sample; });
+                // A looping sound queued again keeps its channel; a one-shot always gets its own so
+                // repeats overlap instead of being swallowed while the earlier one still plays.
+                auto a = it->loopCount == 0
+                             ? std::find_if(streams.begin(), streams.end(), [&](const BassStream &item)
+                                            { return item.channelId != 0 && item.sampleId == it->sample; })
+                             : streams.end();
 
                 uint32_t channel = 0;
 

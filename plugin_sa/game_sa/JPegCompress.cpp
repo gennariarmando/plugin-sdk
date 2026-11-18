@@ -41,7 +41,7 @@ void JPegCompressScreenToBuffer(char ** pBuffer, unsigned int * pSize) {
 RwBool JPegDecompressToVramFromBuffer(RwRaster * pRaster, char ** pBuffer) {
 	assert(pRaster);
 	assert(pBuffer && *pBuffer);
-	assert(pBuffer == &FrontEndMenuManager.m_pJPegBuffer && "Required due to dirty Rockstar implementation");
+	assert(static_cast<void*>(pBuffer) == static_cast<void*>(&FrontEndMenuManager.gallery_image_buffer) && "Required due to dirty Rockstar implementation");
 	return plugin::CallAndReturn<RwBool, 0x005D07A0>(pRaster, pBuffer);
 }
 

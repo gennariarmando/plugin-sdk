@@ -12,6 +12,7 @@
 
 #if defined(GTA3) || defined(GTAVC) || defined(GTASA) || defined(GTAIV)
 #include "CTxdStore.h"
+#include <vector>
 
 #ifdef GTASA
 #define SPRITE2D_TEXTURE mpTexture
@@ -132,6 +133,49 @@ namespace plugin {
     }
 
 
+#ifdef RW
+    void SpriteLoader::BuildMipLevels(RwRaster* raster, uint8_t* pixels, uint32_t width, uint32_t height) {
+        const RwInt32 levels = RwRasterGetNumLevels(raster);
+        if (levels <= 1)
+            return;
+
+        std::vector<uint8_t> source(pixels, pixels + width * height * 4);
+        uint32_t w = width;
+        uint32_t h = height;
+
+        for (RwInt32 level = 1; level < levels; level++) {
+            const uint32_t nw = w > 1 ? w / 2 : 1;
+            const uint32_t nh = h > 1 ? h / 2 : 1;
+            std::vector<uint8_t> target(nw * nh * 4);
+
+            for (uint32_t y = 0; y < nh; y++) {
+                for (uint32_t x = 0; x < nw; x++) {
+                    const uint32_t x0 = w > 1 ? x * 2 : 0;
+                    const uint32_t y0 = h > 1 ? y * 2 : 0;
+                    const uint32_t x1 = w > 1 ? x0 + 1 : x0;
+                    const uint32_t y1 = h > 1 ? y0 + 1 : y0;
+
+                    for (uint32_t channel = 0; channel < 4; channel++) {
+                        const uint32_t sum =
+                            source[(y0 * w + x0) * 4 + channel] + source[(y0 * w + x1) * 4 + channel] +
+                            source[(y1 * w + x0) * 4 + channel] + source[(y1 * w + x1) * 4 + channel];
+                        target[(y * nw + x) * 4 + channel] = static_cast<uint8_t>(sum / 4);
+                    }
+                }
+            }
+
+            if (uint8_t* dest = RwRasterLock(raster, static_cast<RwUInt8>(level), rwRASTERLOCKWRITE)) {
+                memcpy(dest, target.data(), target.size());
+                RwRasterUnlock(raster);
+            }
+
+            source.swap(target);
+            w = nw;
+            h = nh;
+        }
+    }
+#endif
+
     texClass* SpriteLoader::LoadSpriteFromFolder(std::string const& file) {
         std::string fileNoExt = RemovePath(file);
         fileNoExt = RemoveExtension(fileNoExt);
@@ -167,8 +211,11 @@ namespace plugin {
         memcpy(pixels, p, w * h * 4);
         RwRasterUnlock(raster);
 
+        if (mipMap)
+            BuildMipLevels(raster, p, w, h);
+
         tex = RwTextureCreate(raster);
-        RwTextureSetFilterMode(tex, rwFILTERLINEAR);
+        RwTextureSetFilterMode(tex, mipMap ? rwFILTERLINEARMIPLINEAR : rwFILTERLINEAR);
 
         RwTextureSetMipmapping(mipMap);
         RwTextureSetAutoMipmapping(mipMap);

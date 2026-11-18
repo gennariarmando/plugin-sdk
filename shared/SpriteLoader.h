@@ -64,6 +64,11 @@ namespace plugin {
         CSprite2d GetSprite(uint32_t id);
         texClass* GetTex(std::string const& name);
         void SetMipMapOn(bool on);
+#ifdef RW
+    private:
+        void BuildMipLevels(RwRaster* raster, uint8_t* pixels, uint32_t width, uint32_t height);
+    public:
+#endif
         void SetExtension(std::string const& ext);
         uint32_t GetMemoryUsed();
     };

@@ -15,6 +15,13 @@ void CSprite::FlushSpriteBuffer() {
 	plugin::Call<0x70CF20>();
 }
 
+void CSprite::RenderBufferedOneXLUSprite(float x, float y, float z, float w, float h, uint8_t r, uint8_t g, uint8_t b, int16_t intens, float recipz, uint8_t a)
+{
+	((void(__cdecl*)(float, float, float, float, float, uint8_t, uint8_t, uint8_t,
+		int16_t, float, uint8_t))0x70E4A0)(x, y, z, w, h,
+			r, g, b, intens, recipz, a);
+}
+
 void CSprite::RenderBufferedOneXLUSprite_Rotate_Aspect(float x, float y, float z, float w, float h, uint8_t r, uint8_t g, uint8_t b, int16_t intens, float recipz, float rotation, uint8_t a)
 {
 	((void(__cdecl*)(float, float, float, float, float, uint8_t, uint8_t, uint8_t,

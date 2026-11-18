@@ -6,13 +6,20 @@
 */
 #include "CWaterLevel.h"
 
-int& CWaterLevel::m_nNumOfWaterTriangles = *(int*)0xC22884;
-int& CWaterLevel::m_nNumOfWaterQuads = *(int*)0xC22888;
-int& CWaterLevel::m_nNumOfWaterVertices = *(int*)0xC2288C;
-int& CWaterLevel::m_nWaterConfiguration = *(int*)0xC228A0;
-int& CWaterLevel::m_nNumWaterZonePolys = *(int*)0xC215F0;
+Int32& CWaterLevel::m_nNumOfWaterTriangles = *(Int32*)0xC22884;
+Int32& CWaterLevel::m_nNumOfWaterQuads = *(Int32*)0xC22888;
+Int32& CWaterLevel::m_nNumOfWaterVertices = *(Int32*)0xC2288C;
+Int32& CWaterLevel::m_nWaterConfiguration = *(Int32*)0xC228A0;
+Int32& CWaterLevel::m_nNumWaterZonePolys = *(Int32*)0xC215F0;
 std::array<CWaterVertex, 1021>& CWaterLevel::m_aVertices = *(std::array<CWaterVertex, 1021>*)0xC22910;
-int& DETAILEDWATERDIST = *(int*)0x8D37D0; // Default: 48
+std::array<CWaterQuad, 301>& CWaterLevel::m_aQuads = *(std::array<CWaterQuad, 301>*)0xC21C90;
+std::array<CWaterTriangle, 6>& CWaterLevel::m_aTriangles = *(std::array<CWaterTriangle, 6>*)0xC22854;
+UInt32& CWaterLevel::m_nWaterTimeOffset = *(UInt32*)0xC228A4;
+float& CWaterLevel::m_CurrentFlowX = *(float*)0xC22890;
+float& CWaterLevel::m_CurrentFlowY = *(float*)0xC22894;
+float& CWaterLevel::m_CurrentDesiredFlowX = *(float*)0xC22898;
+float& CWaterLevel::m_CurrentDesiredFlowY = *(float*)0xC2289C;
+Int32& CWaterLevel::DETAILEDWATERDIST = *(Int32*)0x8D37D0;
 
 void CWaterLevel::AddWaveToResult(float x, float y, float* pWaterZ, float BigWavesAmpl, float SmallWavesAmpl, CVector* pNormal) {
     plugin::CallDynGlobal(0x6E81E0, x, y, pWaterZ, BigWavesAmpl, SmallWavesAmpl, pNormal);

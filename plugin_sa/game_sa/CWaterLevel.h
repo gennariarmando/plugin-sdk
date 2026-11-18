@@ -12,29 +12,59 @@
 
 struct CRenPar
 {
-    float z;
-    float bigWaves;
-    float smallWaves;
-    char flowX;
-    char flowY;
+    float m_Z;
+    float m_BigWaves;
+    float m_SmallWaves;
+    Int8 m_FlowX;
+    Int8 m_FlowY;
 };
-VALIDATE_OFFSET(CRenPar, z, 0x0);
-VALIDATE_OFFSET(CRenPar, bigWaves, 0x4);
-VALIDATE_OFFSET(CRenPar, smallWaves, 0x8);
-VALIDATE_OFFSET(CRenPar, flowX, 0xC);
-VALIDATE_OFFSET(CRenPar, flowY, 0xD);
+VALIDATE_OFFSET(CRenPar, m_Z, 0x0);
+VALIDATE_OFFSET(CRenPar, m_BigWaves, 0x4);
+VALIDATE_OFFSET(CRenPar, m_SmallWaves, 0x8);
+VALIDATE_OFFSET(CRenPar, m_FlowX, 0xC);
+VALIDATE_OFFSET(CRenPar, m_FlowY, 0xD);
 VALIDATE_SIZE(CRenPar, 0x10);
 
 struct CWaterVertex
 {
-    short x;
-    short y;
-    CRenPar rp;
+    Int16 m_X;
+    Int16 m_Y;
+    CRenPar m_P;
 };
-VALIDATE_OFFSET(CWaterVertex, x, 0x0);
-VALIDATE_OFFSET(CWaterVertex, y, 0x2);
-VALIDATE_OFFSET(CWaterVertex, rp, 0x4);
+VALIDATE_OFFSET(CWaterVertex, m_X, 0x0);
+VALIDATE_OFFSET(CWaterVertex, m_Y, 0x2);
+VALIDATE_OFFSET(CWaterVertex, m_P, 0x4);
 VALIDATE_SIZE(CWaterVertex, 0x14);
+
+struct CWaterTriangle
+{
+    Int16 Index1;
+    Int16 Index2;
+    Int16 Index3;
+    UInt16 bToBeRendered : 1;
+    UInt16 bInvisible : 1;
+    UInt16 bLimitedDepth : 1;
+};
+VALIDATE_OFFSET(CWaterTriangle, Index1, 0x0);
+VALIDATE_OFFSET(CWaterTriangle, Index2, 0x2);
+VALIDATE_OFFSET(CWaterTriangle, Index3, 0x4);
+VALIDATE_SIZE(CWaterTriangle, 0x8);
+
+struct CWaterQuad
+{
+    Int16 Index1;
+    Int16 Index2;
+    Int16 Index3;
+    Int16 Index4;
+    UInt16 bToBeRendered : 1;
+    UInt16 bInvisible : 1;
+    UInt16 bLimitedDepth : 1;
+};
+VALIDATE_OFFSET(CWaterQuad, Index1, 0x0);
+VALIDATE_OFFSET(CWaterQuad, Index2, 0x2);
+VALIDATE_OFFSET(CWaterQuad, Index3, 0x4);
+VALIDATE_OFFSET(CWaterQuad, Index4, 0x6);
+VALIDATE_SIZE(CWaterQuad, 0xA);
 
 enum eBeachToy : int32_t
 {
@@ -54,13 +84,20 @@ enum eBeachToy : int32_t
 class CWaterLevel
 {
 public:
-    static int &m_nNumOfWaterTriangles;
-    static int &m_nNumOfWaterQuads;
-    static int &m_nNumOfWaterVertices;
-    static int &m_nWaterConfiguration;
-    static int &m_nNumWaterZonePolys;
+    static Int32 &m_nNumOfWaterTriangles;
+    static Int32 &m_nNumOfWaterQuads;
+    static Int32 &m_nNumOfWaterVertices;
+    static Int32 &m_nWaterConfiguration;
+    static Int32 &m_nNumWaterZonePolys;
     static std::array<CWaterVertex, 1021> &m_aVertices;
-    static int &DETAILEDWATERDIST;
+    static std::array<CWaterQuad, 301> &m_aQuads;
+    static std::array<CWaterTriangle, 6> &m_aTriangles;
+    static UInt32 &m_nWaterTimeOffset;
+    static float &m_CurrentFlowX;
+    static float &m_CurrentFlowY;
+    static float &m_CurrentDesiredFlowX;
+    static float &m_CurrentDesiredFlowY;
+    static Int32 &DETAILEDWATERDIST;
 
 public:
     static void AddWaveToResult(float x, float y, float *pWaterZ, float BigWavesAmpl, float SmallWavesAmpl, CVector *pNormal);

@@ -8,21 +8,15 @@
 
 #include "PluginBase.h"
 
-/**
- * Double linked list item base class
- *
- * You should inherit this class to use it in List_c lists!
- */
-class PLUGIN_API ListItem_c
-{
-protected:
-	ListItem_c *next;
-	ListItem_c *prev;
+class PLUGIN_API ListItem_c {
+public:
+	ListItem_c* m_prev;
+	ListItem_c* m_next;
 
 protected:
-	ListItem_c(void);
-	~ListItem_c(void);
-
-friend class List_c;
+	ListItem_c();
+	~ListItem_c();
 };
+VALIDATE_OFFSET(ListItem_c, m_prev, 0x0);
+VALIDATE_OFFSET(ListItem_c, m_next, 0x4);
 VALIDATE_SIZE(ListItem_c, 0x8);

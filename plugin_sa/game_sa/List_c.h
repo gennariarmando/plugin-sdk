@@ -9,92 +9,63 @@
 #include "PluginBase.h"
 #include "ListItem_c.h"
 
-/**
- * Double linked list base implemantation
- * 
- * NOTE: You should not use this class directly, use TList_c template instead.
- */
-class PLUGIN_API List_c
-{
+class PLUGIN_API List_c {
 public:
-	ListItem_c *last;
-	ListItem_c *first;
-	unsigned int count;
+	ListItem_c* m_head;
+	ListItem_c* m_tail;
+	Int32 m_numItems;
 
-	List_c(void);
-	~List_c(void);
+	List_c();
+	~List_c();
 
-	/**
-	 * Add new item to the head
-	 */
-	void AddItem(ListItem_c * pItem);
-
-	/**
-	 * Remove given item from the list and decrease counter
-	 */
-	void RemoveItem(ListItem_c * pItem);
-
-	/**
-	 * Get list head
-	 */
-	ListItem_c * GetHead(void);
-
-	/**
-	 * Remove heading item and return it's pointer
-	 */
-	ListItem_c * RemoveHead(void);
-
-	/**
-	 * Get next item in a list
-	 */
-	ListItem_c * GetNext(ListItem_c * pItem);
-
-	/**
-	 * Get previous item
-	 */
-	ListItem_c * GetPrev(ListItem_c * pItem);
-
-	/**
-	 * Get N-th item from list head/tail
-	 */
-	ListItem_c * GetItemOffset(bool bFromHead, int iOffset);
+	void AddItem(ListItem_c* item);
+	void RemoveItem(ListItem_c* item);
+	ListItem_c* GetHead();
+	ListItem_c* RemoveHead();
+	void RemoveAll();
+	Int32 GetNumItems();
+	void AppendItem(ListItem_c* item);
+	void InsertAfterItem(ListItem_c* item, ListItem_c* existing);
+	void InsertBeforeItem(ListItem_c* item, ListItem_c* existing);
+	ListItem_c* RemoveTail();
+	ListItem_c* GetTail();
+	ListItem_c* GetNext(ListItem_c* item);
+	ListItem_c* GetPrev(ListItem_c* item);
+	ListItem_c* GetItemOffset(Bool8 fromHead, Int32 offset);
 };
-VALIDATE_OFFSET(List_c, last, 0x0);
-VALIDATE_OFFSET(List_c, first, 0x4);
-VALIDATE_OFFSET(List_c, count, 0x8);
+VALIDATE_OFFSET(List_c, m_head, 0x0);
+VALIDATE_OFFSET(List_c, m_tail, 0x4);
+VALIDATE_OFFSET(List_c, m_numItems, 0x8);
 VALIDATE_SIZE(List_c, 0xC);
 
-
-/**
- * Double linked list template wrapper
- * (not an original game class name)
- */
-template <
-	typename ItemType
->
-class TList_c : public List_c
-{
+template <typename ItemType>
+class TList_c : public List_c {
 public:
-	ItemType * GetHead(void) {
-		return static_cast<ItemType *>(List_c::GetHead());
+	ItemType* GetHead() {
+		return static_cast<ItemType*>(List_c::GetHead());
 	}
 
-	ItemType * RemoveHead(void) {
-		return static_cast<ItemType *>(List_c::RemoveHead());
+	ItemType* RemoveHead() {
+		return static_cast<ItemType*>(List_c::RemoveHead());
 	}
 
-	ItemType * GetNext(ItemType * pItem) {
-		return static_cast<ItemType *>(List_c::GetNext(pItem));
+	ItemType* RemoveTail() {
+		return static_cast<ItemType*>(List_c::RemoveTail());
 	}
 
-	ItemType * GetPrev(ItemType * pItem) {
-		return static_cast<ItemType *>(List_c::GetPrev(pItem));
+	ItemType* GetTail() {
+		return static_cast<ItemType*>(List_c::GetTail());
 	}
 
-	ItemType * GetItemOffset(bool bFromHead, int iOffset) {
-		return static_cast<ItemType *>(List_c::GetItemOffset(bFromHead, iOffset));
+	ItemType* GetNext(ItemType* item) {
+		return static_cast<ItemType*>(List_c::GetNext(item));
+	}
+
+	ItemType* GetPrev(ItemType* item) {
+		return static_cast<ItemType*>(List_c::GetPrev(item));
+	}
+
+	ItemType* GetItemOffset(Bool8 fromHead, Int32 offset) {
+		return static_cast<ItemType*>(List_c::GetItemOffset(fromHead, offset));
 	}
 };
-
-
-VALIDATE_SIZE(List_c, 0xC);

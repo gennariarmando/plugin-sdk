@@ -975,7 +975,7 @@ RwTexture* RwTextureSetRaster(RwTexture* texture, RwRaster* raster) {
 
 RwTexture *RwTextureRead(const char *name, const char *Maskname)
 {
-    return ((RwTexture * (__cdecl *)(char const *, char const *))0x4C7510)(name, Maskname);
+    return ((RwTexture * (__cdecl *)(char const *, char const *))0x7F3AC0)(name, Maskname);
 }
 
 RwTexture* RwTexDictionaryAddTexture(RwTexDictionary* dict, RwTexture* texture) {

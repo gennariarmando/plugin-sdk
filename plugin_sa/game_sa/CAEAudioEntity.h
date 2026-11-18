@@ -13,14 +13,14 @@ class CEntity;
 
 class PLUGIN_API CAEAudioEntity {
 protected:
-    void **vtable;          // TODO take care of this vtable
+    void** vtable;          // TODO take care of this vtable
 public:
-    CEntity *m_pEntity;
-    CAESound m_tempSound;
+    CEntity* m_pGameEntity;
+    CAESound ScratchSound;
 
     // vtable
-    void UpdateParameters(CAESound *sound, short arg2);
+    void UpdateParameters(CAESound* sound, short arg2);
 };
-VALIDATE_OFFSET(CAEAudioEntity, m_pEntity, 0x4);
-VALIDATE_OFFSET(CAEAudioEntity, m_tempSound, 0x8);
+VALIDATE_OFFSET(CAEAudioEntity, m_pGameEntity, 0x4);
+VALIDATE_OFFSET(CAEAudioEntity, ScratchSound, 0x8);
 VALIDATE_SIZE(CAEAudioEntity, 0x7C);

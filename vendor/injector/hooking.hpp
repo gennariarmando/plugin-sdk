@@ -29,7 +29,7 @@
 #include <functional>
 #include <memory>       // for std::shared_ptr
 #include <list>
-#include "../shared/DynAddress.h"
+#include "../../shared/DynAddress.h"
 
 #pragma warning(disable: 26439) // nothrow tip
 

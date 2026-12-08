@@ -7,8 +7,8 @@
 #pragma once
 #include <cstdint>
 
-#include "../injector/assembly.hpp"
-#include "../injector/injector.hpp"
+#include "../vendor/injector/assembly.hpp"
+#include "../vendor/injector/injector.hpp"
 #include "DynAddress.h"
 #include <vector>
 #include <memory>

@@ -94,7 +94,7 @@ function pluginSdkStaticLibProject(projectName, sdkdir, outName, isPluginProject
     print("Generating project \"" .. projectName .. "\"...")
     
     local folderName, gameFolder = getCorrectFolderNames(projectName, gameName)
-    local projectPath = path.translate(sdkdir .. "/" .. folderName, "/")
+    local projectPath = path.translate(sdkdir .. "/games/" .. folderName, "/")
     
     local origProjectName = projectName
     projectName = folderName
@@ -122,7 +122,7 @@ function pluginSdkStaticLibProject(projectName, sdkdir, outName, isPluginProject
     fatalwarnings "4996" -- "This function or variable may be unsafe. Consider using *_s"
 
     if isPluginProject then
-        externalincludedirs { "$(IncludePath)", "$(PLUGIN_SDK_DIR)\\shared\\dxsdk" }
+        externalincludedirs { "$(IncludePath)", "$(PLUGIN_SDK_DIR)\\vendor\\dxsdk" }
         defines "_DX9_SDK_INSTALLED"
     end
 
@@ -177,11 +177,12 @@ function pluginSdkStaticLibProject(projectName, sdkdir, outName, isPluginProject
         location (projectPath)
 
         includedirs {
-            ("$(PLUGIN_SDK_DIR)/" .. projectName),
-            ("$(PLUGIN_SDK_DIR)/" .. projectName .. "/" .. gameName),
-            ("$(PLUGIN_SDK_DIR)/" .. projectName .. "/" .. gameName .. "/enums"),
-            ("$(PLUGIN_SDK_DIR)/" .. projectName .. "/" .. gameName .. "/rw"),
-            "$(PLUGIN_SDK_DIR)/safetyhook",
+            ("$(PLUGIN_SDK_DIR)/games/" .. projectName),
+            ("$(PLUGIN_SDK_DIR)/games/" .. projectName .. "/" .. gameName),
+            ("$(PLUGIN_SDK_DIR)/games/" .. projectName .. "/" .. gameName .. "/enums"),
+            ("$(PLUGIN_SDK_DIR)/games/" .. projectName .. "/" .. gameName .. "/rw"),
+            "$(PLUGIN_SDK_DIR)/vendor",
+            "$(PLUGIN_SDK_DIR)/vendor/safetyhook",
             "$(PLUGIN_SDK_DIR)/shared",
             "$(PLUGIN_SDK_DIR)/shared/game"
         }
@@ -192,12 +193,12 @@ function pluginSdkStaticLibProject(projectName, sdkdir, outName, isPluginProject
             (projectPath .. "/**.cpp"),
             (sdkdir .. "/shared/**.h"),
             (sdkdir .. "/shared/**.cpp"),
-            (sdkdir .. "/hooking/**.cpp"),
-            (sdkdir .. "/hooking/**.h"),
-            (sdkdir .. "/injector/**.hpp"),
-            (sdkdir .. "/safetyhook/**.cpp"),
-            (sdkdir .. "/safetyhook/**.hpp"),
-            (sdkdir .. "/safetyhook/**.c"),
+            (sdkdir .. "/vendor/hooking/**.cpp"),
+            (sdkdir .. "/vendor/hooking/**.h"),
+            (sdkdir .. "/vendor/injector/**.hpp"),
+            (sdkdir .. "/vendor/safetyhook/**.cpp"),
+            (sdkdir .. "/vendor/safetyhook/**.hpp"),
+            (sdkdir .. "/vendor/safetyhook/**.c"),
         }
 
         -- game files
@@ -315,7 +316,7 @@ function pluginSdkStaticLibProject(projectName, sdkdir, outName, isPluginProject
         filter "files:**stdafx.cpp"
             defines "USE_PCH"
 
-        local projDir = path.getrelative(path.getabsolute("."), sdkdir .. "/" .. projectName)
+        local projDir = path.getrelative(path.getabsolute("."), sdkdir .. "/games/" .. projectName)
         local gameFiles = projDir .. "/" .. gameName .. "/**"
         local attractorFiles = projDir .. "/game_vc/CPed*Attractor*" -- files using _HAS_ITERATOR_DEBUGGING macro
 
@@ -385,12 +386,13 @@ function generatePrecompiledHeader(directory, create)
             end
         end
     end
-    collect("hooking", {})
-    collect("injector", {"/gvm/"})
-    collect("modutils", {})
-    collect("safetyhook", {})
-    collect("shared", {"dxsdk/","rwd3d9.h"})
-    collect("stb", {})
+    collect("vendor/hooking", {})
+    collect("vendor/injector", {"/gvm/"})
+    collect("vendor/modutils", {})
+    collect("vendor/safetyhook", {})
+    collect("shared", {})
+    collect("vendor/bass", {})
+    collect("vendor/stb", {})
     table.sort(fileList)
 
     local includesList = ""
@@ -414,15 +416,15 @@ end
 
 -- execute
 print("Deleting temporary files...")
-cleanProjectsDirectory(sdkdir .. "\\Plugin_SA")
-cleanProjectsDirectory(sdkdir .. "\\Plugin_VC")
-cleanProjectsDirectory(sdkdir .. "\\Plugin_III")
-cleanProjectsDirectory(sdkdir .. "\\Plugin_II")
-cleanProjectsDirectory(sdkdir .. "\\Plugin_IV")
+cleanProjectsDirectory(sdkdir .. "/games/Plugin_SA")
+cleanProjectsDirectory(sdkdir .. "/games/Plugin_VC")
+cleanProjectsDirectory(sdkdir .. "/games/Plugin_III")
+cleanProjectsDirectory(sdkdir .. "/games/Plugin_II")
+cleanProjectsDirectory(sdkdir .. "/games/Plugin_IV")
 
-cleanProjectsDirectory(sdkdir .. "/Plugin_SA_Unreal")
-cleanProjectsDirectory(sdkdir .. "/Plugin_VC_Unreal")
-cleanProjectsDirectory(sdkdir .. "/Plugin_III_Unreal")
+cleanProjectsDirectory(sdkdir .. "/games/Plugin_SA_Unreal")
+cleanProjectsDirectory(sdkdir .. "/games/Plugin_VC_Unreal")
+cleanProjectsDirectory(sdkdir .. "/games/Plugin_III_Unreal")
 
 os.remove(sdkdir .. "/plugin.sln")
 os.remove(sdkdir .. "/plugin.slnx")

@@ -5,9 +5,9 @@
     Do not delete this comment block. Respect others' work!
 */
 #pragma once
-#include "../injector/hooking.hpp"
-#include "../injector/injector.hpp"
-#include "../injector/utility.hpp"
+#include "../vendor/injector/hooking.hpp"
+#include "../vendor/injector/injector.hpp"
+#include "../vendor/injector/utility.hpp"
 
 #include "ArgPicker.h"
 #include "RefList.h"

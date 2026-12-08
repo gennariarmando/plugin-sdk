@@ -1,5 +1,10 @@
 ## Unreleased
 
+- **Repository layout**
+	- The game libraries moved to `games/` (`games/plugin_sa`, `games/plugin_vc`, `games/plugin_III`, `games/plugin_II`, `games/plugin_IV`, `games/plugin_sa_unreal`, `games/plugin_vc_unreal`, `games/plugin_iii_unreal`). Update include paths from `$(PLUGIN_SDK_DIR)/plugin_sa/...` to `$(PLUGIN_SDK_DIR)/games/plugin_sa/...`.
+	- Third-party code moved to `vendor/`: `hooking`, `injector`, `modutils`, `safetyhook`, `stb`, and `bass`, `dxsdk`, `rwd3d9` (previously under `shared/`). Add `$(PLUGIN_SDK_DIR)/vendor/` to include paths so `bass/bass.h`, `dxsdk/d3dx9.h` and `rwd3d9/rwd3d9.h` keep resolving, and use `$(PLUGIN_SDK_DIR)/vendor/bass` for `bass.lib`/`bass.dll`.
+	- Removed: the examples, the Code::Blocks/MinGW/clang project generation, the `newplugin` generator, the installer, wizard and IDA tools, the source generator, the GitHub workflows and `shared/ObjectInstance`. Only the Visual Studio (premake `vs2026`) solution remains.
+
 - **SA layout and name fixes (offsets checked against the PC 1.0 executable)**
 	- **ListItem_c** / **List_c**: the fields were swapped. `ListItem_c` is now `m_prev` (0x0) and `m_next` (0x4), previously `next` (0x0) and `prev` (0x4). `List_c` is now `m_head` (0x0), `m_tail` (0x4), `m_numItems` (0x8), previously `last`, `first`, `count`. Added `RemoveAll`, `GetNumItems`, `AppendItem`, `InsertAfterItem`, `InsertBeforeItem`, `RemoveTail`, `GetTail`. Fields are public.
 	- **CColPoint**: `m_nSurfaceTypeB`, `m_nPieceTypeB` and `m_nLightingB` are at 0x23, 0x24 and 0x25 (they were declared one byte too far). Size is unchanged.

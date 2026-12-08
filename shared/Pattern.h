@@ -7,9 +7,9 @@
 #pragma once
 #include "DynAddress.h"
 #include "Base.h"
-#include "../injector/assembly.hpp"
-#include "../injector/injector.hpp"
-#include "../hooking/Hooking.Patterns.h"
+#include "../vendor/injector/assembly.hpp"
+#include "../vendor/injector/injector.hpp"
+#include "../vendor/hooking/Hooking.Patterns.h"
 #include <memory>
 
 namespace plugin {

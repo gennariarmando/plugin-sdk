@@ -273,8 +273,9 @@ public:
     CEntity*            m_pLastEntityDamage;
     int field_768;
     CVector             m_vecTurretOffset;
-    float               m_fTurretAngleA;
-    float               m_fTurretAngleB;
+    unsigned short      m_nTurretLookDirection;
+    char                _pad77A[2];
+    float               m_fTurretHeadingLimit;
     int                 m_nTurretPosnMode;
     int                 m_nTurretAmmo;
     void*               m_pCoverPoint; // CCoverPoint *
@@ -405,7 +406,7 @@ public:
     void SetLook(float heading);
     void SetLook(CEntity* entity);
     void Look();
-    CEntity* AttachPedToEntity(CEntity* entity, CVector offset, unsigned short arg2, float arg3, eWeaponType weaponType);
+    CEntity* AttachPedToEntity(CEntity* entity, CVector offset, unsigned short lookDirection, float headingLimit, eWeaponType weaponType);
     CEntity* AttachPedToBike(CEntity* entity, CVector offset, unsigned short arg2, float arg3, float arg4, eWeaponType weaponType);
     void DettachPedFromEntity();
     void SetAimFlag(float heading);
@@ -521,8 +522,8 @@ VALIDATE_OFFSET(CPed, m_nLastWeaponDamage, 0x760);
 VALIDATE_OFFSET(CPed, m_pLastEntityDamage, 0x764);
 VALIDATE_OFFSET(CPed, field_768, 0x768);
 VALIDATE_OFFSET(CPed, m_vecTurretOffset, 0x76C);
-VALIDATE_OFFSET(CPed, m_fTurretAngleA, 0x778);
-VALIDATE_OFFSET(CPed, m_fTurretAngleB, 0x77C);
+VALIDATE_OFFSET(CPed, m_nTurretLookDirection, 0x778);
+VALIDATE_OFFSET(CPed, m_fTurretHeadingLimit, 0x77C);
 VALIDATE_OFFSET(CPed, m_nTurretPosnMode, 0x780);
 VALIDATE_OFFSET(CPed, m_nTurretAmmo, 0x784);
 VALIDATE_OFFSET(CPed, m_pCoverPoint, 0x788);
